@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" id="tc" content="#0A1216">
-<script>try{var _l=matchMedia('(prefers-color-scheme: light)').matches;document.documentElement.dataset.theme=_l?'light':'dark';if(_l)document.getElementById('tc').setAttribute('content','#F3F6F5');}catch(e){}</script>
+<meta name="theme-color" id="tc" content="#0D1530">
+<script>try{var _l=matchMedia('(prefers-color-scheme: light)').matches;document.documentElement.dataset.theme=_l?'light':'dark';if(_l)document.getElementById('tc').setAttribute('content','#E7EEFD');}catch(e){}</script>
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -314,6 +314,68 @@ h1 { margin: 2px 0 0; font-family: var(--font-display); font-weight: 500; font-s
 }
 @media (max-height: 520px) and (min-width: 600px) { .go, .reset { height: 48px; } .reset { width: 48px; } }
 :root[data-motion="reduce"] * { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
+
+/* ===== Calm Blue theme + universal design (last block wins) ===== */
+:root {
+  --bg: #0D1530; --surface: rgba(19,28,60,.9); --card: #161F42; --ink: #EEF2FF; --ink-dim: #B3BEE0;
+  --line: rgba(238,242,255,.3); --line2: rgba(238,242,255,.62);
+  --f1: rgba(160,185,255,.07); --f2: rgba(160,185,255,.13); --f3: rgba(160,185,255,.2); --f4: rgba(238,242,255,.32);
+  --pri: #8FB0FF; --on-pri: #0B1430; --gc: var(--pri); --on-gc: var(--on-pri); --on-ink: #0D1530; --on-ink-dim: #3B4670;
+  --focus: #C9D8FF; --stage: #0B1330; --stage-rgb: 11,19,48; --shadow: 0 8px 24px rgba(0,0,0,.28);
+  --app-bg: radial-gradient(120% 60% at 100% 0%, rgba(255,170,150,.16), transparent 60%), linear-gradient(160deg, #111B3D, #0D1530 55%, #151436);
+}
+:root[data-theme="light"] {
+  --bg: #EEF2FB; --surface: rgba(255,255,255,.94); --card: #FFFFFF; --ink: #17204A; --ink-dim: #4A5478;
+  --line: rgba(23,32,74,.22); --line2: rgba(23,32,74,.56);
+  --f1: rgba(47,91,234,.05); --f2: rgba(47,91,234,.09); --f3: rgba(47,91,234,.16); --f4: rgba(23,32,74,.3);
+  --pri: #2A55D9; --on-pri: #FFFFFF; --on-ink: #FFFFFF; --on-ink-dim: #D5DCF5;
+  --focus: #1C3FB0; --stage: #1F2C63; --stage-rgb: 31,44,99; --shadow: 0 8px 24px rgba(42,85,217,.12);
+  --app-bg: radial-gradient(120% 55% at 100% 0%, rgba(255,186,170,.45), transparent 60%), radial-gradient(90% 50% at 0% 100%, rgba(196,180,255,.35), transparent 60%), linear-gradient(165deg, #E7EEFD, #EEF0FB 50%, #F2ECFA);
+}
+html, body { background: var(--bg); }
+#app { background: var(--app-bg); }
+.stage { background: var(--stage); color: #EEF2FF; --ink: #EEF2FF; --ink-dim: #C3CCEA; --line: rgba(238,242,255,.22); --focus: #C9D8FF; }
+.readout { background: linear-gradient(to bottom, rgba(var(--stage-rgb),0), rgba(var(--stage-rgb),.7) 38%); }
+.count, .phase, .hint { text-shadow: 0 1px 12px rgba(0,0,0,.55); }
+.fb { background: radial-gradient(circle at 35% 30%, #fff 0%, var(--phase) 35%, var(--stage) 100%); }
+.panel { box-shadow: 0 -8px 30px rgba(0,0,0,.12); }
+.sheet { background: rgba(10,16,40,.6); }
+.sheet.center, .sheet.page { background: var(--app-bg), var(--bg); }
+.card, .gd, .pk, .langopt, .row { box-shadow: var(--shadow); }
+.sheet.page .card { box-shadow: none; }
+/* one bright primary action, everything selected in the same blue */
+.go { background: var(--pri); color: var(--on-pri); }
+.chip[aria-checked="true"], .modes .chip[aria-checked="true"] { background: var(--pri); border-color: var(--pri); color: var(--on-pri); }
+.langopt.rec { background: var(--pri); border-color: var(--pri); color: var(--on-pri); } .langopt.rec small { color: var(--on-pri); opacity: .85; }
+.row[aria-checked="true"] .sw { background: var(--pri); }
+.icon-btn { color: var(--ink); border-color: var(--line2); }
+.ghost { color: var(--ink); border-color: var(--line2); }
+.chip, .icon-btn, .go, .ghost, .pk, .langopt, .row, .gd summary { min-height: 44px; }
+.chip { min-width: 44px; }
+@media (max-height: 700px) { .chip { min-height: 44px; } .go, .reset { height: 52px; } .reset { width: 52px; } }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+/* exercise accents: pastel on the dark scene, deep versions on light surfaces (3:1 or better) */
+:root[data-theme="light"] .pk[data-mode="breathe"], :root[data-theme="light"] .modes .chip[data-mode="breathe"] { --a: #0E7490; }
+:root[data-theme="light"] .pk[data-mode="senses"], :root[data-theme="light"] .modes .chip[data-mode="senses"] { --a: #C2410C; }
+:root[data-theme="light"] .pk[data-mode="float"], :root[data-theme="light"] .modes .chip[data-mode="float"] { --a: #15803D; }
+:root[data-theme="light"] .pk[data-mode="scan"], :root[data-theme="light"] .modes .chip[data-mode="scan"] { --a: #6D28D9; }
+:root[data-theme="light"] .pk[data-mode="good"], :root[data-theme="light"] .modes .chip[data-mode="good"] { --a: #B45309; }
+:root[data-theme="light"] .pki svg { stroke: #FFFFFF; }
+.pk { background: var(--card); }
+/* quick display settings on the first page */
+.disp { display: grid; gap: 10px; }
+.disp .seg { grid-template-columns: repeat(3, 1fr); }
+.disp .chip { display: flex; align-items: center; justify-content: center; gap: 6px; }
+.disp svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
+.fsA[data-fs="m"] { font-size: 16px; } .fsA[data-fs="l"] { font-size: 20px; } .fsA[data-fs="xl"] { font-size: 24px; }
+.fsA { font-weight: 700; font-family: Georgia, serif; }
+/* large text: let the header wrap and the mode tabs go two-up so nothing is cut */
+:root[data-fs="xl"] .modes { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.chip { overflow-wrap: anywhere; line-height: 1.2; padding-block: 4px; }
+:root[data-fs="l"] .pk, :root[data-fs="xl"] .pk { grid-template-columns: 48px 1fr; } :root[data-fs="l"] .pkd, :root[data-fs="xl"] .pkd { grid-column: 2; justify-self: start; }
+:root[data-fs="l"] .pki, :root[data-fs="xl"] .pki { width: 48px; height: 48px; align-self: start; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; } }
+:root[data-motion="reduce"] *, :root[data-motion="reduce"] *::before, :root[data-motion="reduce"] *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; }
 </style>
 </head>
 <body>
@@ -444,6 +506,18 @@ h1 { margin: 2px 0 0; font-family: var(--font-display); font-weight: 500; font-s
       <button class="langopt" type="button" data-lang="th"><span lang="th">ไทย</span><small>Thai</small></button>
       <button class="langopt" type="button" data-lang="en"><span lang="en">English</span><small>English</small></button>
       <button class="langopt" type="button" data-lang="zh"><span lang="zh-Hans">中文</span><small>Chinese</small></button>
+    </div>
+    <div class="disp">
+      <div class="seg dTheme" role="radiogroup" aria-label="สี · Theme · 主题">
+        <button class="chip" type="button" role="radio" aria-checked="true" data-theme="auto" aria-label="อัตโนมัติ · Auto · 自动"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4v16" /><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/></svg></button>
+        <button class="chip" type="button" role="radio" aria-checked="false" data-theme="light" aria-label="สว่าง · Light · 浅色"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
+        <button class="chip" type="button" role="radio" aria-checked="false" data-theme="dark" aria-label="มืด · Dark · 深色"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg></button>
+      </div>
+      <div class="seg dFs" role="radiogroup" aria-label="ขนาดตัวอักษร · Text size · 字体大小">
+        <button class="chip fsA" type="button" role="radio" aria-checked="true" data-fs="m" aria-label="ปกติ · Normal · 标准">A</button>
+        <button class="chip fsA" type="button" role="radio" aria-checked="false" data-fs="l" aria-label="ใหญ่ · Large · 大">A+</button>
+        <button class="chip fsA" type="button" role="radio" aria-checked="false" data-fs="xl" aria-label="ใหญ่มาก · Extra large · 特大">A++</button>
+      </div>
     </div>
   </div>
 </div>
@@ -887,10 +961,12 @@ h1 { margin: 2px 0 0; font-family: var(--font-display); font-weight: 500; font-s
   var MINI_OP = { 'in': 1, in2: 0.8, hf: 0.6, out: 0.85, he: 0.4, sit: 0.7 };
   function lightNow() { return root.dataset.theme === 'light'; }
   function tcol(h) { if (!lightNow()) return h; var n = parseInt(h.slice(1), 16); return 'rgb(' + Math.round((n >> 16) * 0.5) + ',' + Math.round(((n >> 8) & 255) * 0.5) + ',' + Math.round((n & 255) * 0.5) + ')'; }
+  var SCENE_LOOK = { dark: [0x0B1330, 0x0A1029], light: [0x1F2C63, 0x1A2556] }, floorMat;   // the stage stays a dusk blue so light effects and text keep their contrast
   function applyLook() {
     var r = theme === 'auto' ? (window.matchMedia && matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark') : theme;
-    root.dataset.theme = r; root.style.setProperty('--fs', FS[fsKey]); root.dataset.motion = RM ? 'reduce' : 'full';
-    var tc = $('tc'); if (tc) tc.setAttribute('content', r === 'light' ? '#F3F6F5' : '#0A1216');
+    root.dataset.theme = r; root.style.setProperty('--fs', FS[fsKey]); root.dataset.fs = fsKey; root.dataset.motion = RM ? 'reduce' : 'full';
+    var tc = $('tc'); if (tc) tc.setAttribute('content', r === 'light' ? '#E7EEFD' : '#0D1530');
+    if (scene) { var sc = SCENE_LOOK[r]; scene.background.setHex(sc[0]); scene.fog.color.setHex(sc[0]); floorMat.color.setHex(sc[1]); fillLight.groundColor.setHex(sc[0]); }
     if (motes) motes.visible = !RM;
   }
   function rgba(hex, a) { var n = parseInt(hex.slice(1), 16); return 'rgba(' + (n >> 16) + ',' + ((n >> 8) & 255) + ',' + (n & 255) + ',' + a + ')'; }
@@ -1063,11 +1139,13 @@ h1 { margin: 2px 0 0; font-family: var(--font-display); font-weight: 500; font-s
     Array.prototype.forEach.call(document.querySelectorAll('#goalSeg .chip'), function (c) {
       c.setAttribute('aria-checked', String(+c.dataset.goal === goal)); c.textContent = +c.dataset.goal ? T('min')(+c.dataset.goal) : T('goalOff');
     });
+    Array.prototype.forEach.call(document.querySelectorAll('.dTheme .chip'), function (c) { c.setAttribute('aria-checked', String(c.dataset.theme === theme)); });
+    Array.prototype.forEach.call(document.querySelectorAll('.dFs .chip'), function (c) { c.setAttribute('aria-checked', String(c.dataset.fs === fsKey)); });
     Array.prototype.forEach.call(document.querySelectorAll('#themeSeg .chip'), function (c) {
       c.setAttribute('aria-checked', String(c.dataset.theme === theme)); c.textContent = T({ auto: 'themeAuto', dark: 'themeDark', light: 'themeLight' }[c.dataset.theme]);
     });
     Array.prototype.forEach.call(document.querySelectorAll('#fsSeg .chip'), function (c) {
-      c.setAttribute('aria-checked', String(c.dataset.fs === fsKey)); c.textContent = T({ m: 'fsM', l: 'fsL', xl: 'fsXL' }[c.dataset.fs]);
+      c.setAttribute('aria-checked', String(c.dataset.fs === fsKey)); c.textContent = { m: 'A', l: 'A+', xl: 'A++' }[c.dataset.fs] + ' ' + T({ m: 'fsM', l: 'fsL', xl: 'fsXL' }[c.dataset.fs]);
     });
     var rv = $('rowVoice'), noTTS = !('speechSynthesis' in window);
     if (rv) { rv.setAttribute('aria-disabled', String(noTTS)); rv.style.opacity = noTTS ? 0.5 : 1; }
@@ -1406,7 +1484,7 @@ h1 { margin: 2px 0 0; font-family: var(--font-display); font-weight: 500; font-s
   function buildEnv() {
     var pm = new THREE.PMREMGenerator(renderer);
     var es = new THREE.Scene();
-    es.add(new THREE.Mesh(new THREE.BoxGeometry(24, 24, 24), new THREE.MeshBasicMaterial({ color: 0x0b1a20, side: THREE.BackSide })));
+    es.add(new THREE.Mesh(new THREE.BoxGeometry(24, 24, 24), new THREE.MeshBasicMaterial({ color: 0x0c1534, side: THREE.BackSide })));
     function soft(w, h, x, y, z, r, g, b, k) {
       var m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ color: new THREE.Color(r * k, g * k, b * k), side: THREE.DoubleSide }));
       m.position.set(x, y, z); m.lookAt(0, 0, 0); es.add(m);
@@ -1431,7 +1509,7 @@ h1 { margin: 2px 0 0; font-family: var(--font-display); font-weight: 500; font-s
     try {
       renderer = new THREE.WebGLRenderer({ canvas: canvas, antialias: true, powerPreference: 'high-performance' });
     } catch (e) { return false; }
-    var BG = 0x0A1216;
+    var BG = 0x0B1330;
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
     // r128 has no colour management: keep linear output so hex colours match the CSS tokens
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
@@ -1446,7 +1524,8 @@ h1 { margin: 2px 0 0; font-family: var(--font-display); font-weight: 500; font-s
 
     camera = new THREE.PerspectiveCamera(38, 1, 0.1, 60);
 
-    var floor = new THREE.Mesh(new THREE.CircleGeometry(14, 72), new THREE.MeshStandardMaterial({ color: 0x091418, roughness: 0.92, metalness: 0, envMapIntensity: 0.1 }));
+    floorMat = new THREE.MeshStandardMaterial({ color: 0x0A1029, roughness: 0.92, metalness: 0, envMapIntensity: 0.1 });
+    var floor = new THREE.Mesh(new THREE.CircleGeometry(14, 72), floorMat);
     floor.rotation.x = -Math.PI / 2; floor.receiveShadow = true; scene.add(floor);
 
     blobMat = new THREE.MeshBasicMaterial({ map: blobTexture(), transparent: true, depthWrite: false, fog: false });
@@ -1544,7 +1623,7 @@ h1 { margin: 2px 0 0; font-family: var(--font-display); font-weight: 500; font-s
     scene.add(keyLight);
 
     rimLight = new THREE.DirectionalLight(0xffffff, 1.5); rimLight.position.set(4, 3, -7); scene.add(rimLight);
-    fillLight = new THREE.HemisphereLight(0x9fcfe0, 0x0a1216, 0.38); scene.add(fillLight);
+    fillLight = new THREE.HemisphereLight(0xa9c2ff, 0x0b1330, 0.4); scene.add(fillLight);
     pointLight = new THREE.PointLight(0xffffff, 1, 6.5, 2); scene.add(pointLight);
 
     if (!RM) {
@@ -1736,10 +1815,10 @@ h1 { margin: 2px 0 0; font-family: var(--font-display); font-weight: 500; font-s
     sound = !sound; syncToggles(); persist();
     if (sound) { ensureAudio(); chime(440, 1.2); }
   });
-  Array.prototype.forEach.call(document.querySelectorAll('#themeSeg .chip'), function (c) {
+  Array.prototype.forEach.call(document.querySelectorAll('#themeSeg .chip, .dTheme .chip'), function (c) {
     c.addEventListener('click', function () { theme = c.dataset.theme; applyLook(); syncPatterns(); syncToggles(); persist(); });
   });
-  Array.prototype.forEach.call(document.querySelectorAll('#fsSeg .chip'), function (c) {
+  Array.prototype.forEach.call(document.querySelectorAll('#fsSeg .chip, .dFs .chip'), function (c) {
     c.addEventListener('click', function () { fsKey = c.dataset.fs; applyLook(); syncToggles(); persist(); });
   });
   $('rowMotion').addEventListener('click', function () { RM = !RM; rmPref = RM; applyLook(); syncToggles(); persist(); });
@@ -1986,7 +2065,7 @@ h1 { margin: 2px 0 0; font-family: var(--font-display); font-weight: 500; font-s
 
   applyLook(); buildSeq(); buildPills(); syncToggles(); setPhaseColor(idleColor());
   applyLang();
-  glOK = initGL();
+  glOK = initGL(); if (glOK) applyLook();
   if (!glOK) document.body.classList.add('no-gl');
   if (glOK) {
     resize();
