@@ -1,0 +1,1963 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" id="tc" content="#0A1216">
+<script>try{var _l=matchMedia('(prefers-color-scheme: light)').matches;document.documentElement.dataset.theme=_l?'light':'dark';if(_l)document.getElementById('tc').setAttribute('content','#F3F6F5');}catch(e){}</script>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="ปล่อยใจ">
+<meta name="description" content="Guided breathing, 5 senses, Let it float, body scan and three good things, with a 3D guide. Thai, English, Chinese. Stores no data.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="icon" type="image/png" href="icons/icon-192.png">
+<title>ปล่อยใจ</title>
+<meta name="claude:search" content="A calm phone-first wellbeing app in Thai, English and Chinese with five short exercises: guided breathing with a glowing 3D orb, 5 senses grounding with a lit stack of pebbles, Let it float with leaves on a 3D stream, a body scan with a rising ring of light, and three good things with lanterns. Opens with a language choice and a short how-to in collapsible sections, on a dark night-water scene, and ends each exercise with a burst of light. Nothing is typed or stored; similar to a meditation app.">
+<style>
+/* Direction: night-water stillness. One luminous pearl orb floats over a dark teal floor;
+   its light takes the colour of the current breath phase. Everything else stays quiet. */
+:root {
+  --bg: #0A1216;
+  --surface: rgba(14, 25, 30, .84);
+  --ink: #E9F1EE;
+  --ink-dim: #9DB4B3;
+  --line: rgba(233, 241, 238, .16);
+  --phase: #9FC7D1;
+  --inhale: #6FD3E6;
+  --hold: #B7A4F2;
+  --exhale: #8FD9A8;
+  --rest: #E8C98A;
+  --font-display: 'Noto Serif Thai', 'Noto Serif SC', 'Noto Serif', Georgia, 'Songti SC', serif;
+  --font-body: 'Noto Sans Thai', 'Noto Sans SC', 'Sarabun', system-ui, -apple-system, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  --line2: rgba(233,241,238,.4); --f1: rgba(255,255,255,.045); --f2: rgba(255,255,255,.11); --f3: rgba(255,255,255,.16); --f4: rgba(233,241,238,.3);
+  --on-ink: #0A1216; --on-ink-dim: #3A4C4E; --card: #0F1C21; --focus: #9FE4F2; --fs: 1;
+  color-scheme: dark;
+}
+:root[data-theme="light"] {
+  --bg: #F3F6F5; --surface: rgba(255,255,255,.92); --ink: #10242B; --ink-dim: #4A6169; --line: rgba(16,36,43,.22); --line2: rgba(16,36,43,.4);
+  --f1: rgba(16,36,43,.05); --f2: rgba(16,36,43,.1); --f3: rgba(16,36,43,.16); --f4: rgba(16,36,43,.3);
+  --on-ink: #F3F6F5; --on-ink-dim: #B9C7C9; --card: #FFFFFF; --focus: #0B5FFF;
+  color-scheme: light;
+}
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html, body { height: 100%; margin: 0; background: var(--bg); color: var(--ink);
+  font-family: var(--font-body); overflow: hidden; overscroll-behavior: none; }
+body { -webkit-user-select: none; user-select: none; touch-action: manipulation; }
+button { font: inherit; color: inherit; }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+
+#app { height: 100%; display: flex; flex-direction: column; }
+
+/* header */
+header { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 8px 12px;
+  padding: max(14px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) 4px max(16px, env(safe-area-inset-left)); position: relative; z-index: 2; }
+.eyebrow { margin: 0; font-size: calc(12px * var(--fs, 1)); letter-spacing: .14em; text-transform: uppercase; color: var(--ink-dim); font-variant-numeric: tabular-nums; }
+h1 { margin: 2px 0 0; font-family: var(--font-display); font-weight: 500; font-size: calc(22px * var(--fs, 1)); line-height: 1.3; text-wrap: balance; }
+.tools { display: flex; gap: 6px; }
+.icon-btn { width: 44px; height: 44px; border-radius: 14px; border: 1px solid var(--line); background: var(--f1);
+  display: grid; place-items: center; cursor: pointer; color: var(--ink-dim);
+  transition: background-color .2s, color .2s, border-color .2s, transform .15s; }
+.icon-btn svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.icon-btn[aria-pressed="true"] { color: var(--ink); background: var(--f2); border-color: var(--line2); }
+.icon-btn:active { transform: scale(.94); }
+.icon-btn.txt { font-size: calc(13px * var(--fs, 1)); font-weight: 600; letter-spacing: .02em; color: var(--ink); }
+
+/* stage */
+.stage { position: relative; flex: 1; min-height: 0; background: #0A1216; color: #E9F1EE;
+  --ink: #E9F1EE; --ink-dim: #9DB4B3; --line: rgba(233,241,238,.16); --focus: #9FE4F2; }   /* the scene stays dark in both themes */
+#fx { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 1; }
+#gl { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.fb { display: none; position: absolute; left: 50%; top: 38%; width: 46vmin; height: 46vmin; max-width: 300px; max-height: 300px;
+  border-radius: 50%; transform: translate(-50%, -50%) scale(var(--fb-s, .7));
+  background: radial-gradient(circle at 35% 30%, #fff 0%, var(--phase) 35%, #0d1c22 100%); box-shadow: 0 0 80px 10px var(--phase); }
+.no-gl .fb { display: block; }
+.no-gl #gl { display: none; }
+
+.restbox { display: grid; gap: 8px; margin-bottom: 12px; }
+.restbox[hidden] { display: none; }
+.restbox h3 { margin: 0; }
+.restbox .note { margin: 0; font-size: calc(12.5px * var(--fs, 1)); color: var(--ink-dim); }
+.resting .status { visibility: hidden; }
+.status { position: absolute; top: 4px; left: 0; right: 0; display: flex; justify-content: center; gap: 10px; align-items: baseline;
+  font-size: calc(14px * var(--fs, 1)); color: var(--ink-dim); font-variant-numeric: tabular-nums; z-index: 1; pointer-events: none; }
+.status b { font-weight: 500; color: var(--ink); font-size: calc(18px * var(--fs, 1)); }
+.status i { width: 3px; height: 3px; border-radius: 50%; background: var(--ink-dim); align-self: center; font-style: normal; }
+
+.readout { position: absolute; left: 0; right: 0; bottom: 0; text-align: center; padding: 28px 16px 10px; pointer-events: none;
+  background: linear-gradient(to bottom, rgba(10,18,22,0), rgba(10,18,22,.62) 38%); }
+.count { font-family: var(--font-display); font-weight: 300; font-size: clamp(44px, 8.5vh, 72px); line-height: 1; min-height: 1em;
+  font-variant-numeric: tabular-nums; color: var(--ink); text-shadow: 0 2px 24px rgba(0,0,0,.5); }
+.phase { margin: 6px 0 0; font-family: var(--font-display); font-weight: 500; font-size: clamp(22px, 4vh, 30px); line-height: 1.3; color: var(--phase);
+  transition: color .6s; text-wrap: balance; }
+.hint { white-space: pre-line; margin: 2px 0 0; font-size: calc(15px * var(--fs, 1)); color: var(--ink-dim); min-height: 1.5em; text-wrap: balance; }
+
+/* panel */
+.panel { position: relative; z-index: 2; background: var(--surface); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px);
+  border-top: 1px solid var(--line); border-radius: 26px 26px 0 0; max-height: 68%; overflow-y: auto;
+  padding: 14px max(16px, env(safe-area-inset-right)) max(16px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left)); }
+.panel-in { max-width: 480px; margin: 0 auto; display: grid; gap: 12px; }
+
+.pills { display: grid; gap: 6px; }
+.pill { position: relative; overflow: hidden; height: 36px; border-radius: 12px; border: 1px solid var(--line);
+  display: flex; align-items: center; justify-content: center; font-size: calc(13.5px * var(--fs, 1)); font-weight: 500; color: var(--ink-dim); transition: color .3s, border-color .3s; white-space: nowrap; }
+.pill .fill { position: absolute; inset: 0; width: 0; background: var(--c); opacity: .3; }
+.pill span { position: relative; font-variant-numeric: tabular-nums; }
+.pill.on { color: var(--ink); border-color: var(--c); }
+
+/* setup block collapses while practising so the orb gets the room */
+.setup { display: grid; grid-template-rows: 1fr; transition: grid-template-rows .3s ease, opacity .3s ease; }
+.setup-in { overflow: hidden; min-height: 0; display: grid; gap: 10px; padding: 1px; }
+.setup.collapsed { grid-template-rows: 0fr; opacity: 0; visibility: hidden; margin-block: -6px; transition: grid-template-rows .3s ease, opacity .3s ease, visibility 0s .3s; }
+
+.eyebrow::before { content: ''; display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--pc, var(--phase)); margin-right: 8px; vertical-align: 1px; }
+.pcards { position: relative; display: flex; gap: 6px; min-width: 0; max-width: 100%; overflow-x: auto; scroll-snap-type: x proximity; scrollbar-width: none; padding: 1px; margin: -1px; -webkit-overflow-scrolling: touch; }
+.pcards::-webkit-scrollbar { display: none; }
+.pcard { flex: 0 0 calc((100% - 18px) / 3.6); scroll-snap-align: start; --c: #9FC7D1; --cbg: var(--f1); text-align: left; display: grid; gap: 6px; align-content: start; min-height: 66px; padding: 10px 8px 8px;
+  border-radius: 16px; border: 1px solid var(--cb0, var(--line)); background: var(--cbg0, var(--f1)); cursor: pointer; position: relative;
+  transition: background-color .25s, border-color .25s, transform .15s; }
+.pcard:active { transform: scale(.98); }
+.pcard .nm { overflow-wrap: anywhere; font-size: calc(13.5px * var(--fs, 1)); font-weight: 600; line-height: 1.25; color: var(--ink-dim); transition: color .25s; text-wrap: balance; }
+.pcard .rh { font-size: calc(11.5px * var(--fs, 1)); line-height: 1.2; color: var(--ink-dim); font-variant-numeric: tabular-nums; }
+.pcard[aria-checked="true"] { background: var(--cbg); border-color: var(--c); box-shadow: 0 0 0 1px var(--c) inset; }
+.pcard[aria-checked="true"] .nm { color: var(--ink); }
+.mini { display: flex; gap: 2px; height: 6px; }
+.mini i { display: block; border-radius: 3px; background: var(--c); }
+.seg { display: grid; gap: 4px; padding: 4px; border-radius: 16px; background: var(--f1); border: 1px solid var(--line); }
+.seg.c3 { grid-template-columns: repeat(3, 1fr); }
+.seg.c4 { grid-template-columns: repeat(4, 1fr); }
+.seg.c5 { grid-template-columns: repeat(5, 1fr); }
+.seg.c5 .chip { font-size: calc(14px * var(--fs, 1)); padding: 0 2px; }
+.custom { display: grid; gap: 8px; }
+.custom[hidden], .pdesc[hidden] { display: none; }
+.custom .tip { font-size: calc(13px * var(--fs, 1)); padding: 0 2px; }
+.cgrid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.cell { display: grid; grid-template-columns: 1fr 44px 30px 44px; align-items: center; min-height: 46px; padding-left: 12px; border: 1px solid var(--line); border-radius: 14px; background: var(--f1); }
+.cell .lbl { font-size: calc(13.5px * var(--fs, 1)); color: var(--ink-dim); }
+.cell b { text-align: center; font-size: calc(17px * var(--fs, 1)); font-weight: 600; font-variant-numeric: tabular-nums; }
+.stp { width: 44px; height: 44px; border: 0; background: transparent; color: var(--ink); font-size: calc(22px * var(--fs, 1)); cursor: pointer; border-radius: 12px; }
+.stp:active { background: var(--f2); }
+.stp:disabled { opacity: .3; }
+.goalbox { border: 1px solid var(--line); border-radius: 16px; padding: 12px 14px; display: grid; gap: 8px; }
+.goalbox span { font-size: calc(14px * var(--fs, 1)); color: var(--ink-dim); }
+.gbar { height: 8px; border-radius: 4px; background: var(--f2); overflow: hidden; }
+.gbar i { display: block; height: 100%; width: 0; border-radius: 4px; background: var(--pc, #6FD3E6); transition: width .4s; }
+.grp { display: grid; gap: 6px; }
+.grp h3 { margin: 0; }
+.chip { min-height: 44px; padding: 0 6px; border: 0; border-radius: 12px; background: transparent; color: var(--ink-dim); font-size: calc(15px * var(--fs, 1)); font-weight: 500; cursor: pointer;
+  transition: background-color .2s, color .2s; }
+.chip[aria-checked="true"] { background: var(--ink); color: var(--on-ink); }
+.pdesc { margin: 0; padding: 0 2px; font-size: calc(13.5px * var(--fs, 1)); line-height: 1.5; color: var(--ink-dim); min-height: 3em; text-wrap: pretty; }
+.pdesc strong { color: var(--ink); font-weight: 600; }
+
+.actions { display: flex; gap: 10px; }
+.go { flex: 1; height: 56px; border-radius: 18px; border: 0; background: var(--ink); color: var(--on-ink); font-size: calc(18px * var(--fs, 1)); font-weight: 600; cursor: pointer;
+  display: flex; align-items: center; justify-content: center; gap: 10px; transition: transform .15s, background-color .2s; }
+.go:active { transform: scale(.98); }
+.go svg { width: 22px; height: 22px; fill: currentColor; }
+.reset { width: 56px; height: 56px; border-radius: 18px; }
+
+/* settings rows, stats */
+.rows { display: grid; gap: 10px; }
+.row { display: grid; grid-template-columns: 1fr auto; gap: 14px; align-items: center; min-height: 64px; padding: 12px 14px; text-align: left; cursor: pointer;
+  border: 1px solid var(--line); border-radius: 16px; background: var(--f1); }
+.row b { display: block; font-size: calc(16px * var(--fs, 1)); font-weight: 600; }
+.row small { display: block; margin-top: 2px; font-size: calc(13px * var(--fs, 1)); line-height: 1.5; color: var(--ink-dim); }
+.sw { position: relative; width: 48px; height: 28px; border-radius: 14px; background: var(--f3); transition: background-color .2s; }
+.sw::after { content: ''; position: absolute; top: 3px; left: 3px; width: 22px; height: 22px; border-radius: 50%; background: var(--ink); transition: transform .2s, background-color .2s; }
+.row[aria-checked="true"] .sw { background: var(--pc, #6FD3E6); }
+.row[aria-checked="true"] .sw::after { transform: translateX(20px); background: var(--on-ink); }
+.tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.tile { border: 1px solid var(--line); border-radius: 16px; padding: 12px 10px; display: grid; gap: 4px; text-align: center; }
+.tile b { font-family: var(--font-display); font-weight: 500; font-size: calc(20px * var(--fs, 1)); line-height: 1.2; font-variant-numeric: tabular-nums; }
+.tile span { font-size: calc(12.5px * var(--fs, 1)); color: var(--ink-dim); }
+.bars { display: grid; grid-template-columns: repeat(7, 1fr); gap: 8px; height: 124px; align-items: end; }
+.bar { display: grid; gap: 6px; justify-items: center; align-content: end; height: 100%; }
+.bar i { display: block; width: 100%; max-width: 30px; border-radius: 7px; background: var(--f4); }
+.bar.today i { background: var(--ink); }
+.bar span { font-size: calc(11.5px * var(--fs, 1)); color: var(--ink-dim); white-space: nowrap; }
+.ghost { min-height: 44px; border-radius: 14px; border: 1px solid var(--line); background: transparent; color: var(--ink-dim); font-size: calc(14px * var(--fs, 1)); cursor: pointer; }
+/* welcome (language first) */
+.sheet.center { align-items: center; padding: 16px; }
+.sheet.center, .sheet.page { background: var(--bg); -webkit-backdrop-filter: none; backdrop-filter: none; }
+.sheet.page { align-items: stretch; }
+.sheet.page .plwrap { display: none !important; }
+.sheet.page .card { max-height: 100%; height: 100%; max-width: 520px; border: 0; border-radius: 0; background: transparent; align-content: start; padding-top: max(24px, env(safe-area-inset-top)); }
+.sheet.center .card { max-width: 440px; border-radius: 26px; border-bottom: 1px solid var(--line); gap: 22px; }
+.card .eyebrow { margin: 0 0 -10px; }
+.langs { display: grid; gap: 10px; }
+.langopt { min-height: 68px; padding: 0 22px; border-radius: 18px; border: 1px solid var(--line); background: var(--f1); color: var(--ink);
+  display: flex; align-items: center; justify-content: space-between; cursor: pointer; font-size: calc(22px * var(--fs, 1)); font-weight: 500; transition: transform .15s; }
+.langopt small { font-size: calc(13px * var(--fs, 1)); font-weight: 400; color: var(--ink-dim); }
+.langopt:active { transform: scale(.98); }
+.langopt.rec { background: var(--ink); border-color: var(--ink); color: var(--on-ink); }
+.langopt.rec small { color: var(--on-ink-dim); }
+/* guide sheet */
+.sheet { position: fixed; inset: 0; z-index: 10; display: flex; align-items: flex-end; justify-content: center;
+  background: rgba(4, 9, 11, .68); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+.sheet[hidden] { display: none; }
+.card { width: 100%; max-width: 520px; max-height: 90%; overflow-y: auto; background: var(--card); border: 1px solid var(--line); border-bottom: 0;
+  border-radius: 26px 26px 0 0; padding: 20px max(20px, env(safe-area-inset-right)) max(20px, env(safe-area-inset-bottom)) max(20px, env(safe-area-inset-left));
+  -webkit-user-select: text; user-select: text; display: grid; gap: 18px; }
+.card:focus { outline: none; }
+.card h2 { margin: 0; font-family: var(--font-display); font-weight: 500; font-size: calc(22px * var(--fs, 1)); line-height: 1.3; text-wrap: balance; }
+.card h3 { margin: 0 0 8px; font-size: calc(12px * var(--fs, 1)); letter-spacing: .14em; text-transform: uppercase; color: var(--ink-dim); font-weight: 500; }
+.steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; counter-reset: s; }
+.steps li { display: grid; grid-template-columns: 28px 1fr; gap: 12px; align-items: start; font-size: calc(15px * var(--fs, 1)); line-height: 1.55; }
+.steps li::before { counter-increment: s; content: counter(s); width: 28px; height: 28px; border-radius: 50%; border: 1px solid var(--line);
+  display: grid; place-items: center; font-size: calc(13px * var(--fs, 1)); font-weight: 600; color: var(--ink); font-variant-numeric: tabular-nums; }
+.plist { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+.plist li { --c: #9FC7D1; border: 1px solid var(--line); border-left: 5px solid var(--c); border-radius: 16px; padding: 12px 14px; display: grid; gap: 6px; }
+.plist .mini { max-width: 160px; }
+.plist .top { display: flex; justify-content: space-between; gap: 10px; align-items: baseline; }
+.plist strong { font-size: calc(16px * var(--fs, 1)); font-weight: 600; }
+.plist .rh { font-size: calc(13px * var(--fs, 1)); color: var(--ink-dim); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.plist p { margin: 0; font-size: calc(14px * var(--fs, 1)); line-height: 1.55; color: var(--ink-dim); }
+.tip { margin: 0; font-size: calc(13.5px * var(--fs, 1)); line-height: 1.55; color: var(--ink-dim); }
+
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+@media (max-height: 740px) {
+  h1 { font-size: calc(19px * var(--fs, 1)); }
+  .panel-in { gap: 9px; } .pill { height: 32px; } .chip { min-height: 40px; } .go, .reset { height: 50px; } .reset { width: 50px; }
+  .hint { font-size: calc(14px * var(--fs, 1)); } .pdesc { font-size: calc(13px * var(--fs, 1)); min-height: 2.9em; }
+}
+@media (min-width: 760px) {
+  .sheet.page { align-items: center; }
+  .sheet.page .card { height: auto; max-height: 92%; border: 1px solid var(--line); border-radius: 26px; background: var(--card); }
+}
+/* Let it float mode */
+:root { --gc: #FFB38A; }
+:root[data-theme="light"] { --gc: #B4541F; }
+.bpanel { display: grid; gap: 12px; }
+.bpanel[hidden], .gpanel[hidden] { display: none; }
+.modes { grid-template-columns: 1fr 1fr; }
+.mode-guided .status { visibility: hidden; }
+.gpanel { display: grid; gap: 12px; }
+.gprog { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; }
+.gprog i { height: 6px; border-radius: 3px; background: var(--f3); transition: background-color .3s; }
+.gprog i.on { background: var(--gc); }
+.gtip { margin: 0; font-size: calc(15px * var(--fs, 1)); line-height: 1.55; color: var(--ink); text-align: center; text-wrap: balance; }
+.gtip:empty { display: none; }
+.leafbtn { height: 54px; border-radius: 18px; border: 1.5px solid var(--gc); background: transparent; color: var(--ink); cursor: pointer;
+  font-size: calc(16px * var(--fs, 1)); font-weight: 600; display: flex; align-items: center; justify-content: center; gap: 10px; transition: transform .15s, background-color .2s; }
+.leafbtn:active { transform: scale(.98); background: var(--f2); }
+.leafbtn svg { width: 22px; height: 22px; fill: var(--gc); }
+.leafbtn[hidden] { display: none; }
+.gcount { margin: 0; text-align: center; font-size: calc(13.5px * var(--fs, 1)); color: var(--ink-dim); font-variant-numeric: tabular-nums; }
+.gcount:empty { display: none; }
+.gback { flex: 0 0 38%; height: 56px; border-radius: 18px; color: var(--ink); font-size: calc(16px * var(--fs, 1)); }
+.gback[hidden] { display: none; }
+.gnote { margin: 0; font-size: calc(13px * var(--fs, 1)); line-height: 1.55; color: var(--ink-dim); }
+.gnote b, .tip b { color: var(--ink); white-space: nowrap; }
+/* contrast pass: every control has a clear edge and readable label in both themes */
+:root { --line: rgba(233,241,238,.3); --line2: rgba(233,241,238,.62); --on-gc: #241005; }
+:root[data-theme="light"] { --line: rgba(16,36,43,.34); --line2: rgba(16,36,43,.62); --on-gc: #FFFFFF; }
+.chip { color: var(--ink); }
+.seg { border: 1.5px solid var(--line2); background: var(--f2); }
+.modes { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; padding: 0; border: 0; background: transparent; }
+.modes .chip { min-height: 46px; padding: 2px 4px; line-height: 1.2; font-size: calc(14px * var(--fs, 1)); font-weight: 600; border: 1.5px solid var(--line2); background: var(--f1); }
+.modes .chip { box-shadow: inset 0 -3px 0 var(--a, transparent); }
+.modes .chip[data-mode="breathe"] { --a: #6FD3E6; } .modes .chip[data-mode="senses"] { --a: #FFB38A; } .modes .chip[data-mode="float"] { --a: #8FD9A8; } .modes .chip[data-mode="scan"] { --a: #B7A4F2; } .modes .chip[data-mode="good"] { --a: #FFC46B; }
+.modes .chip[aria-checked="true"] { background: var(--gc); border-color: var(--gc); color: var(--on-gc); }
+.ghost { border: 1.5px solid var(--line2); color: var(--ink); font-weight: 600; }
+.icon-btn { border: 1.5px solid var(--line2); color: var(--ink); }
+.pcard { border-width: 1.5px; }
+.pksub { margin: -8px 0 0; color: var(--ink-dim); font-size: calc(15px * var(--fs, 1)); }
+.pks { display: grid; gap: 12px; }
+.pk { --a: #6FD3E6; display: grid; grid-template-columns: 52px 1fr auto; align-items: center; gap: 14px; min-height: 84px; padding: 14px 14px 14px 12px; text-align: left;
+  border-radius: 20px; border: 1.5px solid var(--line2); border-left: 6px solid var(--a); background: var(--f1); color: var(--ink); cursor: pointer; font: inherit;
+  box-shadow: 0 6px 18px rgba(0,0,0,.18); transition: transform .15s ease, border-color .15s ease, box-shadow .15s ease; }
+.pk:active { transform: scale(.98); box-shadow: 0 2px 8px rgba(0,0,0,.18); }
+.pk:focus-visible { outline: 3px solid var(--a); outline-offset: 3px; }
+@media (hover: hover) { .pk:hover { border-color: var(--a); } }
+.pk[data-mode="senses"] { --a: #FFB38A; } .pk[data-mode="float"] { --a: #8FD9A8; } .pk[data-mode="scan"] { --a: #B7A4F2; } .pk[data-mode="good"] { --a: #FFC46B; }
+.pki { width: 52px; height: 52px; border-radius: 16px; background: var(--a); display: grid; place-items: center; box-shadow: inset 0 -3px 0 rgba(0,0,0,.18), 0 0 18px -4px var(--a); }
+.pki svg { width: 28px; height: 28px; fill: none; stroke: #0B1A1F; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.pkt { display: grid; gap: 3px; min-width: 0; }
+.pkt b { font-size: calc(18px * var(--fs, 1)); font-weight: 700; line-height: 1.25; }
+.pkt small { font-size: calc(14px * var(--fs, 1)); line-height: 1.4; color: var(--ink-dim); }
+.pkd { align-self: start; padding: 3px 8px; border-radius: 999px; border: 1px solid var(--line2); font-size: calc(12px * var(--fs, 1)); color: var(--ink-dim); white-space: nowrap; }
+@media (prefers-reduced-motion: reduce) { .pk { transition: none; } }
+.gd { border: 1.5px solid var(--line2); border-radius: 16px; background: var(--f1); overflow: hidden; }
+.gd summary { list-style: none; cursor: pointer; min-height: 52px; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 0 16px; font-weight: 600; font-size: calc(16px * var(--fs, 1)); color: var(--ink); }
+.gd summary::-webkit-details-marker { display: none; }
+.gd summary::after { content: ''; flex: none; width: 9px; height: 9px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(45deg) translateY(-2px); transition: transform .2s; }
+.gd[open] summary { border-bottom: 1px solid var(--line); }
+.gd[open] summary::after { transform: rotate(-135deg) translateY(-2px); }
+.gl { margin: 0; padding: 12px 16px 14px 34px; display: grid; gap: 8px; font-size: calc(15px * var(--fs, 1)); line-height: 1.5; }
+.gd .plist { padding: 12px; }
+.gd .ghost { display: block; margin: 0 16px 14px; width: calc(100% - 32px); }
+.gd .ghost[hidden] { display: none; }
+.card { gap: 12px; }
+@media (prefers-reduced-motion: reduce) {
+  .phase, .pill, .chip, .go, .icon-btn, .setup, .setup.collapsed { transition: none; }
+}
+
+/* tablets and desktops */
+@media (min-width: 600px) { .panel-in { max-width: 560px; } }
+@media (min-width: 760px) {
+  .sheet { align-items: center; padding: 16px; }
+  .card { border-radius: 26px; border-bottom: 1px solid var(--line); max-height: 88%; }
+}
+@media (min-width: 760px) and (min-aspect-ratio: 5/4) {
+  #app { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(380px, .8fr); grid-template-rows: auto minmax(0, 1fr);
+    grid-template-areas: "stage header" "stage panel"; max-width: 1440px; margin: 0 auto; }
+  header { grid-area: header; padding-top: max(22px, env(safe-area-inset-top)); padding-inline: 24px 28px; }
+  .stage { grid-area: stage; margin: 16px 0 16px max(16px, env(safe-area-inset-left)); border-radius: 28px; overflow: hidden; border: 1px solid var(--line); }
+  .panel { grid-area: panel; border: 0; border-radius: 0; background: transparent; -webkit-backdrop-filter: none; backdrop-filter: none; max-height: none; align-self: center; padding: 8px 28px 24px; }
+  .panel-in { max-width: 520px; }
+}
+@media (max-height: 520px) and (min-width: 600px) { .go, .reset { height: 48px; } .reset { width: 48px; } }
+:root[data-motion="reduce"] * { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
+</style>
+</head>
+<body>
+<div id="app">
+  <header>
+    <div>
+      <p class="eyebrow" id="eyebrow">Box 4·4·4·4</p>
+      <h1 id="appTitle">ฝึกหายใจ</h1>
+    </div>
+    <div class="tools">
+      <button class="icon-btn txt" id="langBtn" type="button">TH</button>
+      <button class="icon-btn" id="helpBtn" type="button" data-i18n-aria="helpAria">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.6 9.4a2.5 2.5 0 1 1 3.6 2.2c-.8.5-1.2 1-1.2 1.9"/><path d="M12 16.8h.01"/></svg>
+      </button>
+      <button class="icon-btn" id="setBtn" type="button" data-i18n-aria="settingsAria">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main class="stage" id="stage">
+    <canvas id="gl" aria-hidden="true"></canvas>
+    <canvas id="fx" aria-hidden="true"></canvas>
+    <div class="fb" aria-hidden="true"></div>
+    <div class="status" aria-hidden="true"><span><span data-i18n="remaining">เหลือ</span> <b id="time">02:00</b></span><i id="sepRound"></i><span id="roundWrap"><span data-i18n="round">รอบ</span> <b id="cycle">0</b></span></div>
+    <div class="readout">
+      <div class="count" id="count" aria-hidden="true">4·4·4·4</div>
+      <p class="phase" id="phase">พร้อมเริ่มฝึก</p>
+      <p class="hint" id="hint"></p>
+    </div>
+    <p class="sr" id="live" aria-live="polite"></p>
+  </main>
+
+  <section class="panel">
+    <div class="panel-in">
+      <div class="seg modes" id="modes" role="radiogroup" data-i18n-aria="modeAria">
+        <button class="chip" type="button" role="radio" aria-checked="true" data-mode="breathe" data-i18n="mBreathe"></button>
+        <button class="chip" type="button" role="radio" aria-checked="false" data-mode="senses" data-i18n="mSenses"></button>
+        <button class="chip" type="button" role="radio" aria-checked="false" data-mode="float" data-i18n="mFloat"></button>
+        <button class="chip" type="button" role="radio" aria-checked="false" data-mode="scan" data-i18n="mScan"></button>
+        <button class="chip" type="button" role="radio" aria-checked="false" data-mode="good" data-i18n="mGood"></button>
+      </div>
+      <div class="bpanel" id="bPanel">
+      <div class="pills" id="pills" aria-hidden="true"></div>
+      <div class="setup" id="setup">
+        <div class="setup-in">
+          <div class="pcards" id="patterns" role="radiogroup" data-i18n-aria="patternsAria"></div>
+          <p class="pdesc" id="pdesc"></p>
+          <div class="custom" id="customBox" hidden>
+            <p class="tip" data-i18n="customHint"></p>
+            <div class="cgrid" id="cgrid"></div>
+          </div>
+          <div class="seg c5" id="chips" role="radiogroup" data-i18n-aria="durationAria">
+            <button class="chip" type="button" role="radio" aria-checked="false" data-min="1"></button>
+            <button class="chip" type="button" role="radio" aria-checked="true" data-min="2"></button>
+            <button class="chip" type="button" role="radio" aria-checked="false" data-min="3"></button>
+            <button class="chip" type="button" role="radio" aria-checked="false" data-min="4"></button>
+            <button class="chip" type="button" role="radio" aria-checked="false" data-min="5"></button>
+          </div>
+        </div>
+      </div>
+      <div class="restbox" id="restBox" hidden>
+        <h3 data-i18n="restTitle"></h3>
+        <div class="seg c5" id="restSnd" role="radiogroup" data-i18n-aria="restSound">
+          <button class="chip" type="button" role="radio" data-snd="rain"></button>
+          <button class="chip" type="button" role="radio" data-snd="waves"></button>
+          <button class="chip" type="button" role="radio" data-snd="stream"></button>
+          <button class="chip" type="button" role="radio" data-snd="forest"></button>
+          <button class="chip" type="button" role="radio" data-snd="night"></button>
+        </div>
+        <div class="seg c3" id="restDur">
+          <button class="chip" type="button" data-rest="1"></button>
+          <button class="chip" type="button" data-rest="3"></button>
+          <button class="chip" type="button" data-rest="5"></button>
+        </div>
+        <p class="note" data-i18n="restNote"></p>
+      </div>
+      <div class="actions">
+        <button class="go" id="startBtn" type="button"><svg viewBox="0 0 24 24" aria-hidden="true" id="startIcon"><path d="M8 5.5v13l11-6.5z"/></svg><span id="startLbl">เริ่มฝึก</span></button>
+        <button class="icon-btn reset" id="resetBtn" type="button" data-i18n-aria="resetAria">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.6-5.9"/><path d="M4 4v4.5h4.5"/></svg>
+        </button>
+      </div>
+      </div>
+      <div class="gpanel" id="gPanel" hidden>
+        <div class="gprog" id="gProg" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+        <p class="gtip" id="gTip"></p>
+        <button class="leafbtn" id="gLeaf" type="button" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4C9 4 4 9 4 16c0 1.4.3 2.6.8 3.6L3.5 21l1.2 1.1 1.4-1.4c1 .5 2.2.8 3.4.8C17 21.5 20 13 20 4zM7.6 17.7c2.2-4 5.3-7.3 9.2-9.6-3.4 2.9-6.1 6.1-8 9.9z"/></svg><span id="gLeafLbl"></span></button>
+        <p class="gcount" id="gCount" aria-live="polite"></p>
+        <div class="actions"><button class="ghost gback" id="gBack" type="button"></button><button class="go" id="gNext" type="button"></button></div>
+        <p class="gnote" id="gNote"></p>
+      </div>
+    </div>
+  </section>
+</div>
+
+<div class="sheet" id="sheet" hidden>
+  <div class="card" id="card" tabindex="-1" role="dialog" aria-modal="true" aria-labelledby="guideTitle">
+    <p class="eyebrow" id="stepTag" hidden>2 / 3</p>
+    <h2 id="guideTitle" data-i18n="guideTitle">เริ่มใช้งานใน 3 ขั้นตอน</h2>
+    <div class="seg c3" id="langSeg" role="radiogroup" data-i18n-aria="langAria">
+      <button class="chip" type="button" role="radio" aria-checked="true" data-lang="th">ไทย</button>
+      <button class="chip" type="button" role="radio" aria-checked="false" data-lang="en">English</button>
+      <button class="chip" type="button" role="radio" aria-checked="false" data-lang="zh">中文</button>
+    </div>
+    <details class="gd" open><summary data-i18n="hStart"></summary>
+      <ul class="gl"><li data-i18n="h1"></li><li data-i18n="h2"></li><li data-i18n="h3"></li><li data-i18n="h4"></li></ul></details>
+    <details class="gd"><summary data-i18n="hEx"></summary>
+      <ul class="gl"><li data-i18n="x1"></li><li data-i18n="x2"></li><li data-i18n="x3"></li><li data-i18n="x4"></li><li data-i18n="x5"></li></ul></details>
+    <details class="gd"><summary data-i18n="hSafe"></summary>
+      <ul class="gl"><li data-i18n="tip"></li><li data-i18n="safety"></li><li data-i18n="z3"></li><li id="hotline"></li></ul></details>
+    <details class="gd"><summary data-i18n="installTitle"></summary>
+      <ul class="gl"><li data-i18n="in1"></li><li data-i18n="in2"></li><li data-i18n="in3"></li></ul>
+      <button class="ghost" id="installBtn" type="button" hidden data-i18n="installBtn"></button></details>
+    <details class="gd plwrap"><summary data-i18n="patternsTitle"></summary><ul class="plist" id="plist"></ul></details>
+    <button class="go" id="closeGuide" type="button" data-close data-i18n="gotIt">เข้าใจแล้ว</button>
+  </div>
+</div>
+
+<div class="sheet center" id="welcome" data-lock hidden>
+  <div class="card" tabindex="-1" role="dialog" aria-modal="true" aria-labelledby="welcomeTitle">
+    <p class="eyebrow">1 / 3</p>
+    <h2 id="welcomeTitle"><span lang="th">เลือกภาษา</span><br><span lang="en">Choose your language</span><br><span lang="zh-Hans">选择语言</span></h2>
+    <div class="langs">
+      <button class="langopt" type="button" data-lang="th"><span lang="th">ไทย</span><small>Thai</small></button>
+      <button class="langopt" type="button" data-lang="en"><span lang="en">English</span><small>English</small></button>
+      <button class="langopt" type="button" data-lang="zh"><span lang="zh-Hans">中文</span><small>Chinese</small></button>
+    </div>
+  </div>
+</div>
+
+<div class="sheet page" id="pick" data-lock hidden>
+  <div class="card" tabindex="-1" role="dialog" aria-modal="true" aria-labelledby="pickTitle">
+    <p class="eyebrow">3 / 3</p>
+    <h2 id="pickTitle" data-i18n="pickTitle"></h2>
+    <p class="pksub" data-i18n="pickSub"></p>
+    <div class="pks"><button class="pk" type="button" data-mode="breathe"><span class="pki" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 9h11a3 3 0 1 0-3-3M4 15h14a3 3 0 1 1-3 3M4 12h7"/></svg></span><span class="pkt"><b data-i18n="mBreathe"></b><small data-i18n="pk_breathe"></small></span><span class="pkd" data-i18n="pd_breathe"></span></button><button class="pk" type="button" data-mode="senses"><span class="pki" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12z"/></svg></span><span class="pkt"><b data-i18n="mSenses"></b><small data-i18n="pk_senses"></small></span><span class="pkd" data-i18n="pd_senses"></span></button><button class="pk" type="button" data-mode="float"><span class="pki" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 19c0-8 5-13 14-14-1 9-6 14-14 14zM5 19l7-7"/></svg></span><span class="pkt"><b data-i18n="mFloat"></b><small data-i18n="pk_float"></small></span><span class="pkd" data-i18n="pd_float"></span></button><button class="pk" type="button" data-mode="scan"><span class="pki" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="5" r="2.2"/><path d="M12 8v7M8 11h8M9.5 21l2.5-6 2.5 6"/></svg></span><span class="pkt"><b data-i18n="mScan"></b><small data-i18n="pk_scan"></small></span><span class="pkd" data-i18n="pd_scan"></span></button><button class="pk" type="button" data-mode="good"><span class="pki" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3l2.4 5.6 6 .5-4.6 4 1.4 5.9L12 16l-5.2 3 1.4-5.9-4.6-4 6-.5z"/></svg></span><span class="pkt"><b data-i18n="mGood"></b><small data-i18n="pk_good"></small></span><span class="pkd" data-i18n="pd_good"></span></button></div>
+  </div>
+</div>
+
+<div class="sheet" id="setSheet" hidden>
+  <div class="card" tabindex="-1" role="dialog" aria-modal="true" aria-labelledby="setTitle">
+    <h2 id="setTitle" data-i18n="settingsTitle"></h2>
+    <div class="grp"><h3 data-i18n="themeTitle"></h3>
+      <div class="seg c3" id="themeSeg" role="radiogroup" data-i18n-aria="themeTitle">
+        <button class="chip" type="button" role="radio" aria-checked="true" data-theme="auto"></button>
+        <button class="chip" type="button" role="radio" aria-checked="false" data-theme="dark"></button>
+        <button class="chip" type="button" role="radio" aria-checked="false" data-theme="light"></button>
+      </div>
+    </div>
+    <div class="grp"><h3 data-i18n="fsTitle"></h3>
+      <div class="seg c3" id="fsSeg" role="radiogroup" data-i18n-aria="fsTitle">
+        <button class="chip" type="button" role="radio" aria-checked="true" data-fs="m"></button>
+        <button class="chip" type="button" role="radio" aria-checked="false" data-fs="l"></button>
+        <button class="chip" type="button" role="radio" aria-checked="false" data-fs="xl"></button>
+      </div>
+    </div>
+    <div class="rows">
+      <button class="row" id="rowMotion" type="button" role="switch" aria-checked="false"><span><b data-i18n="motionTitle"></b><small data-i18n="motionDesc"></small></span><span class="sw" aria-hidden="true"></span></button>
+      <button class="row" id="rowHaptic" type="button" role="switch" aria-checked="true"><span><b data-i18n="hapticTitle"></b><small data-i18n="hapticDesc"></small></span><span class="sw" aria-hidden="true"></span></button>
+      <button class="row" id="rowSound" type="button" role="switch" aria-checked="false"><span><b data-i18n="soundTitle"></b><small data-i18n="soundDesc"></small></span><span class="sw" aria-hidden="true"></span></button>
+      <button class="row" id="rowVoice" type="button" role="switch" aria-checked="false"><span><b data-i18n="voiceTitle"></b><small data-i18n="voiceDesc"></small></span><span class="sw" aria-hidden="true"></span></button>
+      <button class="row" id="rowBell" type="button" role="switch" aria-checked="false"><span><b data-i18n="bellTitle"></b><small data-i18n="bellDesc"></small></span><span class="sw" aria-hidden="true"></span></button>
+    </div>
+    <p class="tip" id="voiceNote" hidden data-i18n="voiceNone"></p>
+    <div class="grp"><h3 data-i18n="ambTitle"></h3>
+      <div class="seg c3" id="ambSeg" role="radiogroup" data-i18n-aria="ambTitle">
+        <button class="chip" type="button" role="radio" aria-checked="true" data-amb="off"></button>
+        <button class="chip" type="button" role="radio" aria-checked="false" data-amb="rain"></button>
+        <button class="chip" type="button" role="radio" aria-checked="false" data-amb="waves"></button>
+        <button class="chip" type="button" role="radio" aria-checked="false" data-amb="stream"></button>
+        <button class="chip" type="button" role="radio" aria-checked="false" data-amb="forest"></button>
+        <button class="chip" type="button" role="radio" aria-checked="false" data-amb="night"></button>
+      </div>
+    </div>
+    <button class="ghost" id="introBtn" type="button" data-i18n="introAgain"></button>
+    <button class="go" type="button" data-close data-i18n="close"></button>
+  </div>
+</div>
+
+<script src="vendor/three.min.js"></script>
+<script>
+(function () {
+  'use strict';
+  var $ = function (id) { return document.getElementById(id); };
+  var rmSys = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches), RM = rmSys, root = document.documentElement;
+
+  /* ---------- copy: Thai / English / Chinese ---------- */
+  var I18N = {
+    th: {
+      title: 'ฝึกหายใจ', remaining: 'เหลือ', round: 'รอบ',
+      idleTitle: 'พร้อมเริ่มฝึก', idleHint: 'เลือกรูปแบบและเวลา แล้วแตะเริ่ม',
+      ready: 'เตรียมตัว', readyHint: 'นั่งหลังตรง ผ่อนไหล่ลง',
+      paused: 'หยุดชั่วคราว', pausedHint: 'แตะ "ฝึกต่อ" เมื่อพร้อม',
+      done: 'เสร็จสิ้น', doneHint: function (n, m) { return 'ครบ ' + n + ' รอบ · ' + m + ' นาที ขอบคุณที่ให้เวลากับตัวเอง'; },
+      start: 'เริ่มฝึก', cancel: 'ยกเลิก', pause: 'หยุดชั่วคราว', resume: 'ฝึกต่อ', again: 'ฝึกอีกครั้ง',
+      resetAria: 'รีเซ็ต', helpAria: 'วิธีใช้', hapticAria: 'สั่นเตือนเมื่อเปลี่ยนจังหวะ', soundAria: 'เสียงระฆังเบาๆ เมื่อเปลี่ยนจังหวะ',
+      patternsAria: 'รูปแบบการหายใจ', durationAria: 'ระยะเวลาฝึก', langAria: 'ภาษา',
+      langName: 'ไทย', langBtnAria: function (n) { return 'ภาษา: ' + n + ' แตะเพื่อเปลี่ยน'; },
+      min: function (m) { return m + ' นาที'; }, sec: 'วิ',
+      p_in: 'หายใจเข้า', h_in: 'ทางจมูก ช้าๆ', p_hf: 'กลั้นหายใจ', h_hf: 'นิ่งไว้ ผ่อนไหล่',
+      p_out: 'หายใจออก', h_out: 'ทางปาก ช้าๆ', p_he: 'พักนิ่ง', h_he: 'ปล่อยลมให้หมด รอจังหวะถัดไป',
+      s_in: 'เข้า', s_hf: 'กลั้น', s_out: 'ออก', s_he: 'พัก',
+      n_box: 'Box', n_long: 'ออกยาว', n_equal: 'เท่ากัน',
+      n_sleep: 'ก่อนนอน', d_sleep: 'จังหวะ 4-7-8 ช่วยให้ใจสงบและผ่อนคลายลึก นิยมใช้ก่อนนอน',
+      themeTitle: 'ธีมสี', themeAuto: 'ตามเครื่อง', themeDark: 'มืด', themeLight: 'สว่าง',
+      fsTitle: 'ขนาดตัวอักษร', fsM: 'ปกติ', fsL: 'ใหญ่', fsXL: 'ใหญ่มาก',
+      motionTitle: 'ลดการเคลื่อนไหว', motionDesc: 'ปิดแอนิเมชันที่ไม่จำเป็น เช่น ฝุ่นแสงและกล้องที่ขยับเบาๆ เหมาะกับผู้ที่เวียนหัวง่าย',
+      kbd: 'บนคอมพิวเตอร์: กด Space เพื่อเริ่มหรือหยุดชั่วคราว',
+      msgs: ['แค่มาฝึกวันนี้ ก็เก่งมากแล้ว', 'ลมหายใจนี้เป็นของคุณ ค่อยๆ ไปทีละจังหวะ', 'ไม่ต้องทำให้สมบูรณ์แบบ แค่ได้เริ่มก็พอ', 'วันนี้ได้ให้เวลากับตัวเอง นับเป็นของขวัญเล็กๆ', 'ใจที่วุ่นวายสงบลงได้ เริ่มจากลมหายใจเดียว', 'ทีละลมหายใจ ทีละวัน ก็ไปไกลได้', 'ผ่อนไหล่ลง คลายกราม แล้วรู้สึกถึงตัวเอง', 'ขอบคุณที่ดูแลตัวเองนะ', 'ความต่อเนื่องสำคัญกว่าความนาน ฝึกสั้นๆ ก็มีค่า', 'ปล่อยเรื่องที่ผ่านไปแล้ว ไว้กับลมหายใจออก', 'คุณทำได้ดีกว่าที่คิดเสมอ', 'วันที่เหนื่อย ฝึกแค่หนึ่งนาทีก็พอ', 'ความสงบไม่ได้อยู่ไกล มันอยู่ในลมหายใจนี้เอง', 'พักสักครู่ ไม่ได้แปลว่าช้า แต่คือการเติมพลัง', 'ใจดีกับตัวเองให้มากขึ้นอีกนิดนะ', 'ขอให้วันนี้เป็นวันที่เบาสบาย', 'ทุกครั้งที่กลับมาที่ลมหายใจ คือการเริ่มใหม่ที่งดงาม', 'ร่างกายขอบคุณที่คุณหยุดฟังมัน', 'ไม่มีลมหายใจไหนผิด มีแต่ลมหายใจที่กำลังเรียนรู้', 'ก้าวเล็กๆ ที่ทำสม่ำเสมอ ยิ่งใหญ่กว่าที่คิด', 'พรุ่งนี้ค่อยว่ากัน ตอนนี้ขอแค่ลมหายใจนี้', 'ภูมิใจในตัวเองได้เลย วันนี้คุณมาแล้ว', 'ความสงบที่ได้ตอนนี้ พกติดตัวไปได้ตลอดวัน', 'ช้าลงนิดหนึ่ง ก็ยังไปถึงที่หมายเหมือนเดิม'],
+      begin: 'เริ่มใช้งาน', introAgain: 'ดูหน้าแนะนำอีกครั้ง (เลือกภาษา + วิธีใช้)', n_sigh: 'ถอนหายใจ', d_sigh: 'สูดเข้าสองครั้งติดกัน แล้วผ่อนออกยาว ช่วยคลายเครียดได้เร็ว เหมาะกับการฝึกสั้น 1 นาที',
+      n_coh: 'Coherent', d_coh: 'เข้า-ออกจังหวะละ 6 วินาที ราว 5 ครั้งต่อนาที ช่วยให้ใจนิ่งและสงบ',
+      n_purse: 'ห่อปาก', d_purse: 'เข้าทางจมูก ออกช้าๆ ผ่านริมฝีปากที่ห่อ ยาวเป็นสองเท่าของลมเข้า ช่วยให้หายใจโล่ง',
+      n_custom: 'กำหนดเอง', d_custom: 'ปรับวินาทีแต่ละช่วงเอง',
+      n_quiet: 'นั่งสมาธิ', d_quiet: 'จับเวลาเงียบๆ ไม่มีลูกแก้วนำ นั่งสังเกตลมหายใจของตัวเอง',
+      p_in2: 'สูดเพิ่ม', h_in2: 'สูดอีกนิดทางจมูก', s_in2: 'สูดเพิ่ม', p_sit: 'นั่งสมาธิ', h_sit: 'สังเกตลมหายใจตามธรรมชาติ', s_sit: 'นั่งสมาธิ',
+      quietTag: 'ไม่มีลูกนำ', doneQuiet: function (m) { return 'นั่งสมาธิครบ ' + m + ' นาที ขอบคุณที่ให้เวลากับตัวเอง'; },
+      customHint: 'ปรับวินาทีแต่ละช่วง · 0 = ข้ามช่วงนั้น',
+      ambTitle: 'เสียงบรรยากาศ', ambOff: 'ปิด', ambRain: 'ฝน', ambWaves: 'คลื่น', ambStream: 'ลำธาร', ambForest: 'ป่า', ambNight: 'กลางคืน',
+      restTitle: 'พักฟังเสียงต่อ', restSound: 'เสียงธรรมชาติ', restMin: function (m) { return 'พัก ' + m + ' นาที'; }, restNote: 'หลับตา ฟังเสียงสบายๆ · ถ้าล็อกหน้าจอ เสียงอาจหยุด', restNow: 'พักฟังเสียง', restHint: 'หายใจตามสบาย ไม่ต้องนับ', restStop: 'หยุด', restEnd: 'พักเสร็จแล้ว',
+      bellTitle: 'ระฆังเริ่ม/จบ', bellDesc: 'ตีระฆังเบาๆ ตอนเริ่มและเมื่อครบเวลา',
+      goalTitle: 'เป้าหมายต่อวัน', goalOff: 'ปิด', goalNote: 'ดูความคืบหน้าในหน้าสถิติ (ยังไม่มีการแจ้งเตือน)',
+      goalProg: function (a, g) { return 'วันนี้ ' + a + ' / ' + g + ' นาที'; }, goalDone: 'ถึงเป้าหมายวันนี้แล้ว',
+      safety: 'หากมีโรคทางเดินหายใจหรือโรคหัวใจ ควรปรึกษาแพทย์ก่อนฝึก และหยุดทันทีเมื่อรู้สึกเวียนหัวหรือไม่สบาย',
+      statsAria: 'สถิติการฝึก', settingsAria: 'ตั้งค่า', settingsTitle: 'ตั้งค่า',
+      hapticTitle: 'สั่นเตือน', hapticDesc: 'สั่นเบาๆ เมื่อเปลี่ยนจังหวะ (ใช้ได้บน Android และ iPhone บางรุ่น)',
+      soundTitle: 'เสียงระฆัง', soundDesc: 'เสียงเบาๆ เมื่อเปลี่ยนจังหวะ',
+      voiceTitle: 'เสียงบอกจังหวะ', voiceDesc: 'อ่านออกเสียงแต่ละขั้น เช่น "หายใจเข้า"', voiceNone: 'เครื่องนี้ไม่มีเสียงอ่านภาษาไทย จึงยังไม่ออกเสียง',
+      statsTitle: 'สถิติการฝึก', today: 'วันนี้', streakLbl: 'ต่อเนื่อง', totalLbl: 'รวมทั้งหมด', last7: 'ย้อนหลัง 7 วัน',
+      noData: 'ยังไม่มีประวัติ รอบที่ฝึกตั้งแต่ 20 วินาทีขึ้นไปจะถูกบันทึก', storeNote: 'ข้อมูลเก็บในเครื่องนี้เท่านั้น',
+      clear: 'ล้างประวัติ', clearSure: 'แตะอีกครั้งเพื่อยืนยัน', close: 'ปิด',
+      dur: function (x) { return x < 60 ? x + ' วินาที' : Math.round(x / 60) + ' นาที'; }, daysN: function (d) { return d + ' วัน'; },
+      installTitle: 'ติดตั้งลงหน้าจอโฮม', installBody: 'iPhone: แตะปุ่มแชร์ แล้วเลือก "เพิ่มไปยังหน้าจอโฮม" · Android: เปิดเมนู ⋮ แล้วเลือก "ติดตั้งแอป"', installBtn: 'ติดตั้งเลย',
+      d_box: 'ช่วยให้โฟกัสและใจนิ่ง เหมาะก่อนงานสำคัญหรือช่วงที่ตึงเครียด',
+      d_long: 'ลมออกยาวกว่าลมเข้า ช่วยให้ร่างกายผ่อนคลาย เหมาะเวลาเครียดหรือก่อนนอน',
+      d_equal: 'เข้าออกช้าและเท่ากัน ช่วยให้หายใจสม่ำเสมอและสมดุล เหมาะกับมือใหม่',
+      guideTitle: 'เริ่มใช้งานใน 3 ขั้นตอน', patternsTitle: 'รูปแบบการหายใจ', gotIt: 'เข้าใจแล้ว',
+      step1: 'เลือกรูปแบบการหายใจ และเวลา 2–5 นาที',
+      step2: 'นั่งหลังตรง ผ่อนไหล่ แล้วแตะ "เริ่มฝึก"',
+      step3: 'ตามทรงกลม: ขยายคือหายใจเข้า หดคือหายใจออก ตัวเลขคือวินาทีที่เหลือในแต่ละช่วง',
+      tip: 'หากรู้สึกเวียนหัว ให้หยุดและกลับมาหายใจตามปกติ'
+    },
+    en: {
+      title: 'Breathe', remaining: 'Left', round: 'Round',
+      idleTitle: 'Ready when you are', idleHint: 'Pick a pattern and time, then tap Start',
+      ready: 'Get ready', readyHint: 'Sit tall and drop your shoulders',
+      paused: 'Paused', pausedHint: 'Tap Resume when you are ready',
+      done: 'Complete', doneHint: function (n, m) { return n + (n === 1 ? ' round' : ' rounds') + ' · ' + m + ' min. Thank you for taking this time.'; },
+      start: 'Start', cancel: 'Cancel', pause: 'Pause', resume: 'Resume', again: 'Again',
+      resetAria: 'Reset', helpAria: 'How to use', hapticAria: 'Vibrate on each change', soundAria: 'Soft chime on each change',
+      patternsAria: 'Breathing pattern', durationAria: 'Session length', langAria: 'Language',
+      langName: 'English', langBtnAria: function (n) { return 'Language: ' + n + '. Tap to change'; },
+      min: function (m) { return m + ' min'; }, sec: 's',
+      p_in: 'Breathe in', h_in: 'Slowly through your nose', p_hf: 'Hold', h_hf: 'Stay still, soften your shoulders',
+      p_out: 'Breathe out', h_out: 'Slowly through your mouth', p_he: 'Rest', h_he: 'Stay empty, wait for the next breath',
+      s_in: 'In', s_hf: 'Hold', s_out: 'Out', s_he: 'Rest',
+      n_box: 'Box', n_long: 'Long exhale', n_equal: 'Equal',
+      n_sleep: '4-7-8', d_sleep: 'A slow 4-7-8 rhythm calms the mind and relaxes deeply. Popular before sleep.',
+      themeTitle: 'Theme', themeAuto: 'Auto', themeDark: 'Dark', themeLight: 'Light',
+      fsTitle: 'Text size', fsM: 'Normal', fsL: 'Large', fsXL: 'Extra large',
+      motionTitle: 'Reduce motion', motionDesc: 'Turns off optional animation such as drifting dust and the gentle camera sway. Helpful if motion makes you dizzy.',
+      kbd: 'On a computer: press Space to start or pause.',
+      msgs: ['Showing up today is already a win.', 'This breath is yours. Take it one beat at a time.', 'It doesn\'t have to be perfect. Starting is enough.', 'Time for yourself is a small gift.', 'A busy mind can settle, starting with a single breath.', 'One breath, one day at a time, goes a long way.', 'Drop your shoulders, soften your jaw, and feel yourself here.', 'Thank you for taking care of yourself.', 'Consistency beats length. Even a short practice counts.', 'Let the past go with the out-breath.', 'You\'re doing better than you think.', 'On a tired day, one minute is plenty.', 'Calm isn\'t far away. It\'s in this breath.', 'Resting isn\'t slow. It\'s refuelling.', 'Be a little kinder to yourself today.', 'May the rest of your day feel light.', 'Every return to the breath is a fresh start.', 'Your body thanks you for listening.', 'No breath is wrong, only one that\'s still learning.', 'Small steps, taken often, add up to more than you think.', 'Tomorrow can wait. For now, just this breath.', 'Be proud. You showed up today.', 'Carry this calm with you through the day.', 'Slowing down a little still gets you there.'],
+      begin: 'Start', introAgain: 'Show the intro again (language + how to use)', n_sigh: 'Sigh', d_sigh: 'Two quick sips in, then one long breath out. Calms stress fast. Great for a 1-minute reset.',
+      n_coh: 'Coherent', d_coh: 'Six seconds in, six out: about 5 breaths a minute. Settles the mind.',
+      n_purse: 'Pursed lip', d_purse: 'In through the nose, out slowly through pursed lips, twice as long as the inhale. Eases breathing.',
+      n_custom: 'Custom', d_custom: 'Set the seconds for each phase yourself.',
+      n_quiet: 'Sit quietly', d_quiet: 'A silent timer with no guiding orb. Just sit and notice your breath.',
+      p_in2: 'Sip in', h_in2: 'One more small sip through the nose', s_in2: 'Sip', p_sit: 'Sitting', h_sit: 'Notice your natural breath', s_sit: 'Sit',
+      quietTag: 'No guide', doneQuiet: function (m) { return m + ' min of quiet sitting. Thanks for giving yourself the time.'; },
+      customHint: 'Seconds per phase · 0 skips that phase',
+      ambTitle: 'Ambient sound', ambOff: 'Off', ambRain: 'Rain', ambWaves: 'Waves', ambStream: 'Stream', ambForest: 'Forest', ambNight: 'Night',
+      restTitle: 'Rest and listen', restSound: 'Nature sound', restMin: function (m) { return 'Rest ' + m + ' min'; }, restNote: 'Close your eyes and listen · locking the screen may stop the sound', restNow: 'Resting', restHint: 'Breathe naturally, no counting', restStop: 'Stop', restEnd: 'Rest complete',
+      bellTitle: 'Start/end bell', bellDesc: 'A soft bell when you start and when time is up',
+      goalTitle: 'Daily goal', goalOff: 'Off', goalNote: 'Track progress in Stats (no reminders yet)',
+      goalProg: function (a, g) { return 'Today ' + a + ' / ' + g + ' min'; }, goalDone: 'Daily goal reached',
+      safety: 'If you have a respiratory or heart condition, check with your doctor first, and stop right away if you feel dizzy or unwell.',
+      statsAria: 'Practice stats', settingsAria: 'Settings', settingsTitle: 'Settings',
+      hapticTitle: 'Vibration', hapticDesc: 'A light tap at each change (Android and some iPhones)',
+      soundTitle: 'Chime', soundDesc: 'A soft tone at each change',
+      voiceTitle: 'Voice guide', voiceDesc: 'Speaks each step, such as "Breathe in"', voiceNone: 'This device has no English voice, so nothing will be spoken.',
+      statsTitle: 'Practice stats', today: 'Today', streakLbl: 'Streak', totalLbl: 'Total', last7: 'Last 7 days',
+      noData: 'Nothing yet. Sessions of 20 seconds or more are saved.', storeNote: 'Stored on this device only',
+      clear: 'Clear history', clearSure: 'Tap again to confirm', close: 'Close',
+      dur: function (x) { return x < 60 ? x + ' s' : Math.round(x / 60) + ' min'; }, daysN: function (d) { return d + (d === 1 ? ' day' : ' days'); },
+      installTitle: 'Add to home screen', installBody: 'iPhone: tap Share, then "Add to Home Screen". Android: open the ⋮ menu, then "Install app".', installBtn: 'Install now',
+      d_box: 'Sharpens focus and steadies the mind. Good before demanding moments.',
+      d_long: 'A longer exhale helps the body relax. Good for stress or before sleep.',
+      d_equal: 'Slow, even breaths build a steady, balanced rhythm. Great for beginners.',
+      guideTitle: 'Get started in 3 steps', patternsTitle: 'Breathing patterns', gotIt: 'Got it',
+      step1: 'Choose a breathing pattern and a 2–5 minute session.',
+      step2: 'Sit tall, relax your shoulders, then tap Start.',
+      step3: 'Follow the orb: it grows as you breathe in and shrinks as you breathe out. The number is the seconds left in each step.',
+      tip: 'If you feel dizzy, stop and breathe normally.'
+    },
+    zh: {
+      title: '呼吸练习', remaining: '剩余', round: '轮次',
+      idleTitle: '准备开始', idleHint: '选择方式和时长，然后点击开始',
+      ready: '准备', readyHint: '坐直，放松肩膀',
+      paused: '已暂停', pausedHint: '准备好后点击“继续”',
+      done: '完成', doneHint: function (n, m) { return '完成 ' + n + ' 轮 · ' + m + ' 分钟，谢谢你给自己这段时间'; },
+      start: '开始', cancel: '取消', pause: '暂停', resume: '继续', again: '再练一次',
+      resetAria: '重置', helpAria: '使用说明', hapticAria: '节奏切换时震动', soundAria: '节奏切换时轻柔提示音',
+      patternsAria: '呼吸方式', durationAria: '练习时长', langAria: '语言',
+      langName: '中文', langBtnAria: function (n) { return '语言：' + n + '，点击切换'; },
+      min: function (m) { return m + ' 分钟'; }, sec: '秒',
+      p_in: '吸气', h_in: '用鼻子慢慢吸', p_hf: '屏息', h_hf: '保持不动，放松肩膀',
+      p_out: '呼气', h_out: '用嘴巴慢慢呼', p_he: '停顿', h_he: '保持呼尽，等待下一次吸气',
+      s_in: '吸', s_hf: '屏', s_out: '呼', s_he: '停',
+      n_box: '方块呼吸', n_long: '长呼气', n_equal: '均匀呼吸',
+      n_sleep: '4-7-8', d_sleep: '4-7-8 的缓慢节奏帮助平静心神、深度放松，常用于睡前。',
+      themeTitle: '主题', themeAuto: '跟随系统', themeDark: '深色', themeLight: '浅色',
+      fsTitle: '字体大小', fsM: '标准', fsL: '大', fsXL: '特大',
+      motionTitle: '减少动态效果', motionDesc: '关闭非必要的动画，如飘浮光点和镜头轻微摇摆，适合容易头晕的人。',
+      kbd: '在电脑上：按空格键开始或暂停。',
+      msgs: ['今天愿意来练习，就已经很棒了。', '这一口气属于你，一拍一拍慢慢来。', '不必完美，开始就足够了。', '给自己留一点时间，是一份小小的礼物。', '纷乱的心可以安静下来，从一口呼吸开始。', '一口气、一天一天，也能走得很远。', '放松肩膀，松开下巴，感受此刻的自己。', '谢谢你照顾自己。', '坚持比时长更重要，短短的练习也有价值。', '让过去的事随着呼气放下。', '你做得比自己想的更好。', '疲惫的日子，一分钟就够了。', '平静并不遥远，就在这一口呼吸里。', '休息不是慢，而是在补充能量。', '今天对自己再温柔一点。', '愿你今天剩下的时间轻松自在。', '每一次回到呼吸，都是一次美好的重新开始。', '身体感谢你愿意停下来倾听它。', '没有错的呼吸，只有还在学习的呼吸。', '小小的步伐，持之以恒，比想象中更有力量。', '明天的事明天再说，现在只有这一口气。', '为自己骄傲吧，今天你来了。', '把这份平静带着走过一整天。', '慢一点，也一样能到达。'],
+      begin: '开始使用', introAgain: '再次查看引导（语言 + 使用方法）', n_sigh: '叹息式', d_sigh: '连吸两口气，再缓慢长呼，快速缓解压力，适合 1 分钟短练。',
+      n_coh: '共振呼吸', d_coh: '吸 6 秒、呼 6 秒，约每分钟 5 次，帮助内心平稳。',
+      n_purse: '缩唇', d_purse: '用鼻吸气，缩唇缓慢呼出，时长为吸气的两倍，让呼吸更顺畅。',
+      n_custom: '自定义', d_custom: '自己设定每一步的秒数。',
+      n_quiet: '静坐', d_quiet: '安静计时，没有光球引导，静静观察自己的呼吸。',
+      p_in2: '再吸', h_in2: '再用鼻子轻吸一口', s_in2: '再吸', p_sit: '静坐', h_sit: '觉察自然的呼吸', s_sit: '静坐',
+      quietTag: '无引导', doneQuiet: function (m) { return '静坐 ' + m + ' 分钟。谢谢你给自己这段时间。'; },
+      customHint: '设定每步秒数 · 0 表示跳过',
+      ambTitle: '环境音', ambOff: '关', ambRain: '雨声', ambWaves: '海浪', ambStream: '溪流', ambForest: '森林', ambNight: '夏夜',
+      restTitle: '继续静听', restSound: '自然声音', restMin: function (m) { return '静听 ' + m + ' 分钟'; }, restNote: '闭上眼睛静静聆听 · 锁屏后声音可能会停止', restNow: '静听中', restHint: '自然呼吸，不用数', restStop: '停止', restEnd: '静听结束',
+      bellTitle: '开始/结束钟声', bellDesc: '开始和时间到时轻轻敲钟',
+      goalTitle: '每日目标', goalOff: '关', goalNote: '在统计页查看进度（暂无提醒）',
+      goalProg: function (a, g) { return '今天 ' + a + ' / ' + g + ' 分钟'; }, goalDone: '已达成今日目标',
+      safety: '如有呼吸道或心脏疾病，请先咨询医生；感到头晕或不适请立即停止。',
+      statsAria: '练习统计', settingsAria: '设置', settingsTitle: '设置',
+      hapticTitle: '震动', hapticDesc: '节奏切换时轻震（安卓和部分 iPhone）',
+      soundTitle: '提示音', soundDesc: '节奏切换时的轻柔提示音',
+      voiceTitle: '语音引导', voiceDesc: '朗读每一步，例如“吸气”', voiceNone: '此设备没有中文语音，因此不会朗读。',
+      statsTitle: '练习统计', today: '今天', streakLbl: '连续', totalLbl: '累计', last7: '最近 7 天',
+      noData: '暂无记录。练习满 20 秒才会被记录。', storeNote: '数据仅保存在本设备',
+      clear: '清除记录', clearSure: '再点一次确认', close: '关闭',
+      dur: function (x) { return x < 60 ? x + ' 秒' : Math.round(x / 60) + ' 分钟'; }, daysN: function (d) { return d + ' 天'; },
+      installTitle: '添加到主屏幕', installBody: 'iPhone：点“分享”，再选“添加到主屏幕”。安卓：打开 ⋮ 菜单，选“安装应用”。', installBtn: '立即安装',
+      d_box: '提升专注、稳住心神，适合重要事务前或紧张时使用。',
+      d_long: '呼气比吸气长，帮助身体放松，适合压力大或睡前。',
+      d_equal: '吸呼等长、缓慢均匀，帮助找到平稳节奏，适合新手。',
+      guideTitle: '三步开始', patternsTitle: '呼吸方式', gotIt: '明白了',
+      step1: '选择呼吸方式，以及 2–5 分钟的时长。',
+      step2: '坐直、放松肩膀，然后点击“开始”。',
+      step3: '跟随光球：变大时吸气，缩小时呼气。数字是每一步剩余的秒数。',
+      tip: '如果感到头晕，请停下并恢复正常呼吸。'
+    }
+  };
+  var G = {
+    th: {
+      modeAria: 'แบบฝึก', mBreathe: 'ฝึกหายใจ', mFloat: 'ปล่อยความคิด', g_title: 'ปล่อยใจ',
+      g_intro_t: 'ปล่อยความคิด', g_intro_p: 'แบบฝึกสั้นๆ ราว 3-5 นาที ช่วยให้มองความคิดเป็นแค่ความคิด ไม่ต้องไล่ ไม่ต้องสู้ แค่ปล่อยให้ลอยผ่านไป ไม่ต้องพิมพ์หรือบันทึกอะไร',
+      g_breath: 'ก่อนเริ่ม หายใจเข้าช้าๆ ทางจมูก แล้วหายใจออกยาวๆ ทางปาก 2-3 รอบ', g_start: 'เริ่มเลย',
+      g_steps: [['นั่งให้สบาย', 'หายใจช้าๆ 2-3 ครั้ง แล้วมองลำธารที่ไหลเอื่อยๆ ตรงหน้า มีใบไม้ลอยผ่านไปเรื่อยๆ'],
+        ['สังเกตความคิด', 'รอดูว่ามีอะไรผุดขึ้นมา อาจเป็นคำ ภาพ ความกังวล หรือความรู้สึก ไม่ต้องตัดสินว่าดีหรือไม่ดี'],
+        ['วางบนใบไม้', 'เมื่อเห็นความคิดหนึ่ง นึกภาพวางมันไว้บนใบไม้ แล้วแตะปุ่มด้านล่าง ดูใบไม้ลอยไปตามน้ำ'],
+        ['ปล่อยให้ลอยไป', 'ไม่ต้องเร่งหรือผลักใบไม้ ถ้าความคิดเดิมกลับมา ก็วางบนใบใหม่ได้ ถ้าเผลอคิดตาม แค่กลับมามองลำธาร ไม่เป็นไรเลย'],
+        ['อยู่กับลำธาร', 'ทำต่อตามสบายอีก 1-2 นาที ปล่อยทีละความคิด แล้วแตะ "เสร็จแล้ว" เมื่อพร้อม']],
+      g_hint: 'นึกความคิดไว้ในใจ ไม่ต้องพิมพ์', g_leaf: 'วางความคิดบนใบไม้', g_count: function (n) { return 'ปล่อยไปแล้ว ' + n + ' ใบ'; },
+      g_next: 'ถัดไป', g_finish: 'เสร็จแล้ว', g_back: 'ย้อนกลับ',
+      g_end_t: 'ทำได้ดีมาก', g_end_p: 'ความคิดมาแล้วก็ไป เหมือนใบไม้บนน้ำ เราไม่จำเป็นต้องเชื่อหรือทำตามทุกความคิด กลับมาฝึกได้ทุกเมื่อ',
+      g_again: 'ทำอีกครั้ง', g_toB: 'ฝึกหายใจต่อ',
+      g_foot: 'แบบฝึกนี้ช่วยผ่อนคลายเบื้องต้น ไม่ใช่การวินิจฉัยหรือการรักษา ถ้ารู้สึกแย่มากหรือคิดทำร้ายตัวเอง โทรสายด่วนสุขภาพจิต <b>1323</b> (ฟรี 24 ชม.) หรือเหตุฉุกเฉิน <b>1669</b> · แอปนี้ไม่เก็บข้อมูลใดๆ',
+      step1: 'เลือกแบบฝึกจากปุ่ม "ฝึกหายใจ" หรือ "ปล่อยความคิด"',
+      step2: 'ฝึกหายใจ: เลือกรูปแบบและเวลา แล้วหายใจตามทรงกลม ขยายคือหายใจเข้า หดคือหายใจออก',
+      step3: 'ปล่อยความคิด: เมื่อมีความคิดผุดขึ้น นึกภาพวางมันบนใบไม้ แล้วดูมันลอยไปตามลำธาร'
+    },
+    en: {
+      modeAria: 'Exercise', mBreathe: 'Breathe', mFloat: 'Let it float', g_title: 'Let it float',
+      g_intro_t: 'Let it float', g_intro_p: 'A short exercise, about 3-5 minutes, to see thoughts as just thoughts. No chasing, no fighting, just letting them drift by. Nothing to type or save.',
+      g_breath: 'Before you start, breathe in slowly through your nose, then breathe out long through your mouth, 2-3 times.', g_start: 'Start',
+      g_steps: [['Get comfortable', 'Take 2-3 slow breaths and watch the stream flowing gently in front of you, with leaves drifting past.'],
+        ['Notice your thoughts', 'Wait and see what comes up: words, pictures, worries or feelings. No need to judge them as good or bad.'],
+        ['Place it on a leaf', 'When you notice a thought, imagine placing it on a leaf, then tap the button below and watch it float away.'],
+        ['Let it drift', 'Don\u2019t hurry or push the leaf. If the same thought comes back, place it on a new leaf. If you get caught up in a thought, just come back to the stream. That\u2019s fine.'],
+        ['Stay with the stream', 'Keep going for another minute or two, one thought at a time, then tap \u201cDone\u201d when you\u2019re ready.']],
+      g_hint: 'Keep the thought in your mind. No need to type it.', g_leaf: 'Put a thought on a leaf', g_count: function (n) { return n + (n === 1 ? ' leaf' : ' leaves') + ' floated away'; },
+      g_next: 'Next', g_finish: 'Done', g_back: 'Back',
+      g_end_t: 'Well done', g_end_p: 'Thoughts come and go, like leaves on water. You don\u2019t have to believe or act on every thought. Come back any time.',
+      g_again: 'Do it again', g_toB: 'Go to breathing',
+      g_foot: 'This exercise offers basic relief. It is not a diagnosis or treatment. If you feel very distressed or think about harming yourself, call the Thailand mental health hotline <b>1323</b> (free, 24 hours) or emergency <b>1669</b>. Outside Thailand, call your local emergency number. · This app stores no data.',
+      step1: 'Pick an exercise with the "Breathe" or "Let it float" button.',
+      step2: 'Breathe: choose a pattern and time, then follow the orb. It grows as you breathe in and shrinks as you breathe out.',
+      step3: 'Let it float: when a thought shows up, picture it on a leaf and watch it drift away down the stream.'
+    },
+    zh: {
+      modeAria: '练习', mBreathe: '呼吸', mFloat: '放下念头', g_title: '放下念头',
+      g_intro_t: '放下念头', g_intro_p: '约 3-5 分钟的简短练习，把念头看作只是念头。不追逐、不对抗，只是让它们漂走。不需要输入或保存任何内容。',
+      g_breath: '开始前，用鼻子慢慢吸气，再用嘴巴长长呼气，重复 2-3 次。', g_start: '开始',
+      g_steps: [['坐得舒服些', '慢慢呼吸 2-3 次，看着眼前缓缓流动的小溪，叶子一片片漂过。'],
+        ['留意念头', '等一等，看看会冒出什么：词语、画面、担忧或感受。不需要评判好坏。'],
+        ['放上叶子', '注意到一个念头时，想象把它放在一片叶子上，然后点下面的按钮，看着它随水漂走。'],
+        ['让它漂走', '不必催促或推动叶子。同一个念头回来了，就放上新的一片叶子。如果不小心跟着念头走了，回到小溪就好，没关系。'],
+        ['陪着小溪', '按自己的节奏再做一两分钟，一次一个念头，准备好了就点“完成”。']],
+      g_hint: '把念头放在心里就好，不需要打字。', g_leaf: '把念头放上叶子', g_count: function (n) { return '已漂走 ' + n + ' 片叶子'; },
+      g_next: '下一步', g_finish: '完成', g_back: '返回',
+      g_end_t: '做得很好', g_end_p: '念头来了又走，就像水上的叶子。你不必相信或跟随每一个念头。随时都可以回来。',
+      g_again: '再做一次', g_toB: '去做呼吸练习',
+      g_foot: '本练习仅用于初步放松，不是诊断或治疗。如果感到非常难受或有伤害自己的念头，请拨打泰国心理健康热线 <b>1323</b>（24 小时免费）或急救电话 <b>1669</b>；在泰国以外，请拨打当地紧急电话。· 本应用不保存任何数据。',
+      step1: '用“呼吸”或“放下念头”按钮选择练习。',
+      step2: '呼吸：选择方式和时长，然后跟随光球：变大时吸气，缩小时呼气。',
+      step3: '放下念头：念头出现时，想象把它放在叶子上，看着它顺着小溪漂走。'
+    }
+  };
+  Object.keys(G).forEach(function (l) { Object.keys(G[l]).forEach(function (k) { I18N[l][k] = G[l][k]; }); });
+  var G2 = {
+    th: {
+      g_title: 'ปล่อยความคิด', mScan: 'สแกนร่างกาย', mGood: 'ขอบคุณ 3 อย่าง',
+      step1: 'เลือกแบบฝึกจากปุ่มด้านล่าง: ฝึกหายใจ ปล่อยความคิด สแกนร่างกาย หรือขอบคุณ 3 อย่าง',
+      step3: 'แบบฝึกอื่นทำทีละขั้น แตะ "ถัดไป" เมื่อพร้อม ทุกอย่างนึกในใจ ไม่ต้องพิมพ์',
+      sc_title: 'สแกนร่างกาย', sc_intro_t: 'สแกนร่างกาย', sc_intro_p: 'แบบฝึกราว 3-5 นาที ค่อยๆ พาความสนใจไล่จากเท้าขึ้นไปถึงศีรษะ ช่วยให้ร่างกายผ่อนคลาย เหมาะก่อนนอนหรือตอนตึงเครียด',
+      sc_steps: [['เท้า', 'สังเกตเท้าทั้งสองข้าง น้ำหนักที่แตะพื้น ความอุ่นหรือเย็น ไม่ต้องเปลี่ยนอะไร แค่รับรู้'],
+        ['ขาและเข่า', 'เลื่อนความสนใจขึ้นมาที่น่อง เข่า และต้นขา ถ้ามีจุดไหนตึง ลองหายใจออกยาวๆ แล้วปล่อยให้คลาย'],
+        ['สะโพกและท้อง', 'รับรู้สะโพกที่แตะเก้าอี้หรือพื้น สังเกตท้องที่พองและยุบตามลมหายใจ'],
+        ['อกและหลัง', 'สังเกตอกที่ขยับขึ้นลง และแผ่นหลังทั้งแผ่น ปล่อยให้หลังได้พัก'],
+        ['ไหล่ แขน และมือ', 'ปล่อยไหล่ลงจากหู คลายแขนจนถึงปลายนิ้ว ลองสังเกตความรู้สึกที่ฝ่ามือ'],
+        ['คอ ใบหน้า และศีรษะ', 'คลายกราม หน้าผาก และรอบดวงตา รับรู้ทั้งศีรษะ แล้วรับรู้ร่างกายทั้งตัวพร้อมกัน']],
+      sc_hint: 'ถ้าใจลอยไป ไม่เป็นไร ค่อยๆ กลับมาที่ส่วนนั้น',
+      sc_end_t: 'ทำได้ดีมาก', sc_end_p: 'หายใจลึกๆ อีกครั้ง แล้วค่อยๆ ขยับนิ้วมือนิ้วเท้า กลับมาทำได้ทุกเมื่อที่รู้สึกตึง',
+      gt_title: 'ขอบคุณ 3 อย่าง', gt_intro_t: 'ขอบคุณ 3 อย่าง', gt_intro_p: 'แบบฝึกสั้นๆ ราว 3 นาที นึกในใจถึงสิ่งดีๆ 3 อย่างจากวันนี้ ช่วยให้ใจเห็นมุมที่ดีขึ้น ไม่ต้องพิมพ์หรือบันทึกอะไร',
+      gt_steps: [['สิ่งดีอย่างแรก', 'นึกถึงเรื่องดีๆ เล็กๆ ที่เกิดขึ้นวันนี้ อะไรก็ได้ เช่น อาหารอร่อย แดดอุ่นๆ หรือข้อความจากใครสักคน'],
+        ['สิ่งดีอย่างที่สอง', 'นึกอีกหนึ่งอย่าง แล้วลองนึกรายละเอียด ตอนนั้นอยู่ที่ไหน รู้สึกอย่างไร'],
+        ['สิ่งดีอย่างที่สาม', 'อย่างสุดท้าย อาจเป็นสิ่งที่ตัวเองทำได้ดี หรือช่วงเวลาที่ได้พัก'],
+        ['ทำไมถึงดี', 'เลือกหนึ่งอย่าง แล้วนึกว่าทำไมมันถึงเกิดขึ้น ใครหรืออะไรมีส่วนช่วย ลองขอบคุณสิ่งนั้นในใจ']],
+      gt_hint: 'นึกในใจ ไม่ต้องพิมพ์ เรื่องเล็กมากก็นับได้',
+      gt_end_t: 'ทำได้ดีมาก', gt_end_p: 'เรื่องดีๆ มักเล็กจนมองข้าม การนึกถึงมันบ่อยๆ ช่วยให้ใจเบาขึ้น ลองทำก่อนนอนทุกคืนก็ได้'
+    },
+    en: {
+      mScan: 'Body scan', mGood: '3 good things',
+      step1: 'Pick an exercise below: Breathe, Let it float, Body scan or 3 good things.',
+      step3: 'The other exercises go one step at a time. Tap Next when you\u2019re ready. Everything happens in your mind; nothing to type.',
+      sc_title: 'Body scan', sc_intro_t: 'Body scan', sc_intro_p: 'About 3-5 minutes. Gently move your attention from your feet up to your head to help your body relax. Good before sleep or when you feel tense.',
+      sc_steps: [['Feet', 'Notice both feet: their weight on the floor, warmth or coolness. No need to change anything, just notice.'],
+        ['Legs and knees', 'Move your attention up to your calves, knees and thighs. If anything feels tight, breathe out slowly and let it soften.'],
+        ['Hips and belly', 'Notice your hips resting on the chair or floor, and your belly rising and falling with each breath.'],
+        ['Chest and back', 'Notice your chest moving up and down, and your whole back. Let your back rest.'],
+        ['Shoulders, arms and hands', 'Let your shoulders drop away from your ears. Soften your arms down to your fingertips. Notice the feeling in your palms.'],
+        ['Neck, face and head', 'Unclench your jaw, soften your forehead and around your eyes. Notice your whole head, then your whole body at once.']],
+      sc_hint: 'If your mind wanders, that\u2019s fine. Gently come back to that part.',
+      sc_end_t: 'Well done', sc_end_p: 'Take one more deep breath, then slowly wiggle your fingers and toes. Come back whenever you feel tense.',
+      gt_title: 'Three good things', gt_intro_t: 'Three good things', gt_intro_p: 'About 3 minutes. Recall three good things from today in your mind. It helps you notice the brighter side. Nothing to type or save.',
+      gt_steps: [['First good thing', 'Think of something small and good that happened today. Anything counts: a tasty meal, warm sunshine, a message from someone.'],
+        ['Second good thing', 'Think of one more, and recall the details. Where were you? How did it feel?'],
+        ['Third good thing', 'One last one. It could be something you did well, or a moment when you got to rest.'],
+        ['Why it was good', 'Pick one and think about why it happened. Who or what helped? Silently thank them.']],
+      gt_hint: 'Just think it, no need to type. Even tiny things count.',
+      gt_end_t: 'Well done', gt_end_p: 'Good things are often small enough to miss. Noticing them often lightens the mind. Try it every night before bed.'
+    },
+    zh: {
+      mScan: '身体扫描', mGood: '三件好事',
+      step1: '在下方选择练习：呼吸、放下念头、身体扫描或三件好事。',
+      step3: '其他练习一步一步进行，准备好就点“下一步”。一切都在心里进行，不需要打字。',
+      sc_title: '身体扫描', sc_intro_t: '身体扫描', sc_intro_p: '约 3-5 分钟。把注意力从双脚慢慢移到头顶，帮助身体放松。适合睡前或感到紧绷时。',
+      sc_steps: [['双脚', '留意双脚：踩在地上的重量，温暖或凉意。不需要改变什么，只是觉察。'],
+        ['双腿和膝盖', '把注意力移到小腿、膝盖和大腿。哪里紧绷，就慢慢呼气，让它放松。'],
+        ['臀部和腹部', '留意臀部坐在椅子或地上的感觉，以及腹部随呼吸起伏。'],
+        ['胸口和背部', '留意胸口的起伏，以及整个背部。让背部休息。'],
+        ['肩膀、手臂和双手', '让肩膀离开耳朵、往下沉。放松手臂直到指尖，感受掌心的感觉。'],
+        ['脖子、脸和头部', '放松下巴、额头和眼周。觉察整个头部，再觉察整个身体。']],
+      sc_hint: '走神了也没关系，慢慢回到那个部位就好。',
+      sc_end_t: '做得很好', sc_end_p: '再深呼吸一次，然后慢慢动一动手指和脚趾。感到紧绷时随时回来。',
+      gt_title: '三件好事', gt_intro_t: '三件好事', gt_intro_p: '约 3 分钟。在心里回想今天的三件好事，帮助你看到更明亮的一面。不需要输入或保存任何内容。',
+      gt_steps: [['第一件好事', '想一件今天发生的小小好事，什么都可以：好吃的一餐、温暖的阳光、某人发来的消息。'],
+        ['第二件好事', '再想一件，回想细节：当时在哪里？感觉如何？'],
+        ['第三件好事', '最后一件。可以是你做得好的事，或是一段休息的时光。'],
+        ['为什么是好事', '选其中一件，想想它为什么会发生。是谁或什么帮了忙？在心里谢谢它。']],
+      gt_hint: '在心里想就好，不需要打字。再小的事也算。',
+      gt_end_t: '做得很好', gt_end_p: '好事常常小到容易错过。常常留意它们，心会轻松一些。可以每晚睡前试试。'
+    }
+  };
+  Object.keys(G2).forEach(function (l) { Object.keys(G2[l]).forEach(function (k) { I18N[l][k] = G2[l][k]; }); });
+  var G3 = {
+    th: {
+      mBreathe: 'หายใจ', mSenses: '5 สัมผัส',
+      ss_title: 'ใช้ 5 ประสาทสัมผัส', ss_intro_t: 'ใช้ 5 ประสาทสัมผัส', ss_intro_p: 'หาสิ่งรอบตัวด้วยประสาทสัมผัสทั้ง 5 ช่วยดึงใจกลับมาที่ตอนนี้',
+      ss_steps: [['มองเห็น 5 อย่าง', 'มองรอบๆ หาสิ่งที่เห็น 5 อย่าง สังเกตสีหรือรูปทรง'],
+        ['สัมผัสได้ 4 อย่าง', 'สังเกตสิ่งที่ร่างกายรู้สึกได้ 4 อย่าง เช่น เท้าที่แตะพื้น'],
+        ['ได้ยิน 3 เสียง', 'ฟังเสียงรอบตัว 3 เสียง ทั้งใกล้และไกล'],
+        ['ได้กลิ่น 2 อย่าง', 'สังเกตกลิ่น 2 อย่าง หรือนึกถึงกลิ่นที่ชอบ'],
+        ['รับรส 1 อย่าง', 'สังเกตรสในปาก หรือนึกถึงรสที่ชอบ 1 อย่าง']],
+      ss_hint: 'นึกตอบในใจ ไม่ต้องพิมพ์', ss_end_t: 'ทำได้ดีมาก', ss_end_p: 'ใจกลับมาอยู่กับตอนนี้แล้ว ทำซ้ำได้ทุกเมื่อ',
+      g_intro_p: 'มองความคิดเป็นใบไม้ แล้วปล่อยให้ลอยไปตามน้ำ',
+      sc_intro_p: 'ไล่ความรู้สึกจากเท้าขึ้นไปถึงศีรษะ ให้ร่างกายผ่อนคลาย',
+      gt_intro_p: 'นึกถึงเรื่องดีๆ 3 อย่างจากวันนี้ ในใจ',
+      g_breath: 'หายใจเข้าช้าๆ แล้วหายใจออกยาวๆ 2-3 รอบ แล้วแตะเริ่ม',
+      g_foot: 'ไม่ใช่การรักษา · ถ้ารู้สึกแย่มาก โทร <b>1323</b> (สายด่วนสุขภาพจิต 24 ชม.) หรือ <b>1669</b> · ไม่เก็บข้อมูล',
+      guideTitle: 'วิธีใช้', gotIt: 'เข้าใจแล้ว', begin: 'เริ่มใช้งาน', nextPg: 'ถัดไป', pickTitle: 'ตอนนี้อยากทำอะไร', pickSub: 'เลือก 1 อย่าง เปลี่ยนได้ทุกเมื่อจากปุ่มด้านล่าง', pk_breathe: 'ให้ใจสงบลง เมื่อเครียดหรือตื่นเต้น', pk_senses: 'ดึงใจกลับมาที่ตอนนี้ เมื่อกังวลหรือใจไม่นิ่ง', pk_float: 'ปล่อยความคิดวนๆ ที่ค้างอยู่ในหัว', pk_scan: 'คลายความตึงของร่างกาย ช่วยให้หลับง่าย', pk_good: 'เห็นเรื่องดีๆ ในวัน ให้ใจเบาขึ้น', pd_breathe: '1-5 นาที', pd_senses: '3 นาที', pd_float: '3-5 นาที', pd_scan: '3-5 นาที', pd_good: '3 นาที',
+      hStart: 'เริ่มใช้งาน', h1: 'เลือกแบบฝึกจากปุ่มด้านล่าง', h2: 'แตะ "เริ่ม" แล้วทำตามทีละขั้น', h3: 'ทุกอย่างนึกในใจ ไม่ต้องพิมพ์', h4: 'ปุ่ม TH เปลี่ยนภาษา · ปุ่ม ? เปิดหน้านี้',
+      hEx: 'แบบฝึกมีอะไรบ้าง', x1: 'หายใจ: หายใจตามลูกแก้ว', x2: '5 สัมผัส: หาสิ่งรอบตัวด้วย 5 ประสาทสัมผัส', x3: 'ปล่อยความคิด: วางความคิดบนใบไม้ให้ลอยไป', x4: 'สแกนร่างกาย: ผ่อนคลายจากเท้าถึงศีรษะ', x5: 'ขอบคุณ 3 อย่าง: นึกถึงเรื่องดีวันนี้',
+      hSafe: 'ความปลอดภัย', tip: 'เวียนหัว ให้หยุดแล้วหายใจตามปกติ', safety: 'มีโรคหัวใจหรือโรคทางเดินหายใจ ปรึกษาแพทย์ก่อน', z3: 'แอปนี้ไม่ใช่การรักษา และไม่เก็บข้อมูลใดๆ',
+      installTitle: 'ติดตั้งบนมือถือ', in1: 'iPhone: ปุ่มแชร์ → "เพิ่มไปยังหน้าจอโฮม"', in2: 'Android: เมนู ⋮ → "ติดตั้งแอป"', in3: 'ติดตั้งแล้ว ใช้ได้แม้ไม่มีเน็ต'
+    },
+    en: {
+      mSenses: '5 senses',
+      ss_title: 'Use your 5 senses', ss_intro_t: 'Use your 5 senses', ss_intro_p: 'Find things around you with each sense to bring your mind back to now.',
+      ss_steps: [['See 5 things', 'Look around and find 5 things you can see.'],
+        ['Feel 4 things', 'Notice 4 things your body can feel, like your feet on the floor.'],
+        ['Hear 3 sounds', 'Listen for 3 sounds, near or far.'],
+        ['Smell 2 things', 'Notice 2 smells, or think of one you like.'],
+        ['Taste 1 thing', 'Notice the taste in your mouth, or think of one you enjoy.']],
+      ss_hint: 'Answer in your mind. No need to type.', ss_end_t: 'Well done', ss_end_p: 'Your mind is back in the present. Repeat any time.',
+      g_intro_p: 'See each thought as a leaf and let it drift away.',
+      sc_intro_p: 'Move your attention from feet to head and let your body relax.',
+      gt_intro_p: 'Recall three good things from today, in your mind.',
+      g_breath: 'Breathe in slowly, breathe out long, 2-3 times. Then tap Start.',
+      g_foot: 'Not a treatment · If you feel very distressed, call <b>1323</b> (Thai mental health hotline, 24h), <b>1669</b> or your local emergency number · No data stored',
+      guideTitle: 'How to use', gotIt: 'Got it', begin: 'Start', nextPg: 'Next', pickTitle: 'What do you need right now?', pickSub: 'Pick one. You can switch any time below.', pk_breathe: 'Calm down when stressed or tense', pk_senses: 'Come back to now when anxious', pk_float: 'Let go of looping thoughts', pk_scan: 'Release tension, ease into sleep', pk_good: 'Notice the good, feel lighter', pd_breathe: '1-5 min', pd_senses: '3 min', pd_float: '3-5 min', pd_scan: '3-5 min', pd_good: '3 min',
+      hStart: 'Getting started', h1: 'Pick an exercise with the buttons below', h2: 'Tap Start and follow one step at a time', h3: 'Everything happens in your mind, no typing', h4: 'EN button changes language · ? opens this page',
+      hEx: 'The exercises', x1: 'Breathe: follow the orb', x2: '5 senses: find things around you with each sense', x3: 'Let it float: put thoughts on leaves', x4: 'Body scan: relax from feet to head', x5: '3 good things: recall good moments today',
+      hSafe: 'Safety', tip: 'If you feel dizzy, stop and breathe normally', safety: 'Heart or breathing condition? Ask your doctor first', z3: 'This app is not a treatment and stores no data',
+      installTitle: 'Install on your phone', in1: 'iPhone: Share → "Add to Home Screen"', in2: 'Android: ⋮ menu → "Install app"', in3: 'Once installed, it works offline'
+    },
+    zh: {
+      mSenses: '五感',
+      ss_title: '运用五感', ss_intro_t: '运用五感', ss_intro_p: '用五种感官找身边的东西，把心带回此刻。',
+      ss_steps: [['看见 5 样东西', '环顾四周，找出 5 样看得到的东西。'],
+        ['感觉 4 样东西', '留意身体感觉到的 4 样东西，比如脚踩着地面。'],
+        ['听见 3 种声音', '聆听 3 种声音，近的远的都可以。'],
+        ['闻到 2 种气味', '留意 2 种气味，或想一种喜欢的气味。'],
+        ['尝到 1 种味道', '留意口中的味道，或想一种喜欢的味道。']],
+      ss_hint: '在心里回答，不需要打字。', ss_end_t: '做得很好', ss_end_p: '心回到了此刻。随时可以再做。',
+      g_intro_p: '把念头看作叶子，让它随水漂走。',
+      sc_intro_p: '从脚到头慢慢觉察，让身体放松。',
+      gt_intro_p: '在心里回想今天的三件好事。',
+      g_breath: '慢慢吸气，长长呼气，重复 2-3 次，然后点开始。',
+      g_foot: '不是治疗 · 非常难受时请拨打 <b>1323</b>（泰国心理健康热线，24 小时）、<b>1669</b> 或当地紧急电话 · 不保存数据',
+      guideTitle: '使用方法', gotIt: '明白了', begin: '开始使用', nextPg: '下一步', pickTitle: '你现在需要什么？', pickSub: '选一个，之后可随时在下方切换。', pk_breathe: '紧张时让心平静下来', pk_senses: '焦虑时回到当下', pk_float: '放下反复缠绕的念头', pk_scan: '放松身体，帮助入睡', pk_good: '看见好事，心更轻松', pd_breathe: '1-5 分钟', pd_senses: '3 分钟', pd_float: '3-5 分钟', pd_scan: '3-5 分钟', pd_good: '3 分钟',
+      hStart: '开始使用', h1: '用下方按钮选择练习', h2: '点“开始”，一步一步跟着做', h3: '一切都在心里进行，不用打字', h4: '中 按钮切换语言 · ? 打开本页',
+      hEx: '有哪些练习', x1: '呼吸：跟着光球呼吸', x2: '五感：用五种感官找身边的东西', x3: '放下念头：把念头放上叶子', x4: '身体扫描：从脚到头放松', x5: '三件好事：回想今天的好事',
+      hSafe: '安全须知', tip: '感到头晕请停下，恢复正常呼吸', safety: '有心脏或呼吸道疾病，请先咨询医生', z3: '本应用不是治疗，也不保存任何数据',
+      installTitle: '安装到手机', in1: 'iPhone：分享 → “添加到主屏幕”', in2: '安卓：⋮ 菜单 → “安装应用”', in3: '安装后没有网络也能用'
+    }
+  };
+  Object.keys(G3).forEach(function (l) { Object.keys(G3[l]).forEach(function (k) { I18N[l][k] = G3[l][k]; }); });
+  var LANGS = ['th', 'en', 'zh'], LANG_CODE = { th: 'TH', en: 'EN', zh: '中' };
+  var lang = 'th';
+  function T(k) { var v = I18N[lang][k]; return v === undefined ? I18N.en[k] : v; }
+
+  /* ---------- breathing model: everything derives from one session clock t (seconds) ---------- */
+  var TYPE = {
+    'in':  { color: '#6FD3E6', tone: 440.0 },
+    'hf':  { color: '#B7A4F2', tone: 523.25 },
+    'out': { color: '#8FD9A8', tone: 349.23 },
+    'he':  { color: '#E8C98A', tone: 392.0 },
+    'in2': { color: '#8FE3F2', tone: 493.88 },
+    'sit': { color: '#B8A9FF', tone: 392.0 }
+  };
+  var LV = { 'in': [0, 1], in2: [0.78, 1], hf: [1, 1], out: [1, 0], he: [0, 0], sit: [0.5, 0.5] };   // breath level at phase start / end
+  var PATTERNS = {
+    box:   [['in', 4], ['hf', 4], ['out', 4], ['he', 4]],
+    'long': [['in', 4], ['out', 6]],
+    equal: [['in', 5], ['out', 5]],
+    sleep: [['in', 4], ['hf', 7], ['out', 8]],
+    sigh:  [['in', 3, 0, 0.78], ['in2', 1], ['out', 7]],
+    coh:   [['in', 6], ['out', 6]],
+    purse: [['in', 2], ['out', 4]],
+    custom: [['in', 4], ['hf', 4], ['out', 4]],
+    quiet: [['sit', 1]]
+  };
+  var ORDER = ['box', 'long', 'equal', 'sleep', 'sigh', 'coh', 'purse', 'custom', 'quiet'];
+  var custom = [4, 4, 4, 0], CRANGE = [[1, 10], [0, 10], [1, 12], [0, 10]];
+  function setCustom() { PATTERNS.custom = [['in', custom[0]], ['hf', custom[1]], ['out', custom[2]], ['he', custom[3]]].filter(function (x) { return x[1] > 0; }); }
+  var READY_SEC = 3, IDLE_COLOR = '#9FC7D1';
+  // each pattern gets its own colour, shown in setup and on the idle orb; practice then uses the phase colours
+  var PCOL = { box: '#4C9AFF', 'long': '#FF5C8D', equal: '#FFB020', sleep: '#3DDC84', sigh: '#C77DFF', coh: '#22D3EE', purse: '#FF7A3D', custom: '#E5E7EB', quiet: '#94A3B8' };   // blue, rose, amber, green
+  var MINI_OP = { 'in': 1, in2: 0.8, hf: 0.6, out: 0.85, he: 0.4, sit: 0.7 };
+  function lightNow() { return root.dataset.theme === 'light'; }
+  function tcol(h) { if (!lightNow()) return h; var n = parseInt(h.slice(1), 16); return 'rgb(' + Math.round((n >> 16) * 0.5) + ',' + Math.round(((n >> 8) & 255) * 0.5) + ',' + Math.round((n & 255) * 0.5) + ')'; }
+  function applyLook() {
+    var r = theme === 'auto' ? (window.matchMedia && matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark') : theme;
+    root.dataset.theme = r; root.style.setProperty('--fs', FS[fsKey]); root.dataset.motion = RM ? 'reduce' : 'full';
+    var tc = $('tc'); if (tc) tc.setAttribute('content', r === 'light' ? '#F3F6F5' : '#0A1216');
+    if (motes) motes.visible = !RM;
+  }
+  function rgba(hex, a) { var n = parseInt(hex.slice(1), 16); return 'rgba(' + (n >> 16) + ',' + ((n >> 8) & 255) + ',' + (n & 255) + ',' + a + ')'; }
+  function miniBars(p) {
+    var d = document.createElement('div'); d.className = 'mini'; d.setAttribute('aria-hidden', 'true');
+    PATTERNS[p].forEach(function (x) { var i = document.createElement('i'); i.style.flex = x[1] + ' 1 0'; i.style.opacity = MINI_OP[x[0]]; d.appendChild(i); });
+    return d;
+  }
+  function buildCards() {
+    var wrap = document.getElementById('patterns'), out = [];
+    ORDER.forEach(function (p) {
+      var b = document.createElement('button'); b.type = 'button'; b.className = 'pcard'; b.dataset.p = p;
+      b.setAttribute('role', 'radio'); b.setAttribute('aria-checked', 'false');
+      b.style.setProperty('--c', PCOL[p]); b.style.setProperty('--cbg', rgba(PCOL[p], 0.26)); b.style.setProperty('--cbg0', rgba(PCOL[p], 0.1)); b.style.setProperty('--cb0', rgba(PCOL[p], 0.42));
+      var nm = document.createElement('span'), rh = document.createElement('span');
+      nm.className = 'nm'; rh.className = 'rh';
+      b.appendChild(miniBars(p)); b.appendChild(nm); b.appendChild(rh);
+      wrap.appendChild(b); out.push(b);
+    });
+    return out;
+  }
+  function idleColor() { return PCOL[pattern] || IDLE_COLOR; }
+
+  var pattern = 'box', seq = [], starts = [], cycleSec = 16;
+  var state = 'idle';            // idle | ready | running | paused | done | rest
+  var SOUNDS = ['rain', 'waves', 'stream', 'forest', 'night'], restSnd = 'rain', restLeft = 0, doneAt = 0;
+  var duration = 120, t = 0, readyLeft = READY_SEC, lastPhase = -1;
+  var haptics = true, sound = false, voice = false, seen = false, bell = false, ambient = 'off', goal = 5, durB = 120, durQ = 600, theme = 'auto', fsKey = 'm', rmPref = null, FS = { m: 1, l: 1.2, xl: 1.4 };
+
+  var store = {};
+  // nothing is read from or written to the device: every visit starts fresh (project rule: store no data)
+  if ([1, 2, 3, 4, 5].indexOf(store.min) > -1) durB = store.min * 60;
+  if ([5, 10, 15, 20, 30].indexOf(store.minQ) > -1) durQ = store.minQ * 60;
+  if (Array.isArray(store.custom) && store.custom.length === 4 && store.custom.every(function (v, i) { return v >= CRANGE[i][0] && v <= CRANGE[i][1] && v === Math.floor(v); })) custom = store.custom.slice();
+  setCustom();
+  if (PATTERNS[store.pattern]) pattern = store.pattern;
+  duration = pattern === 'quiet' ? durQ : durB;
+  if (typeof store.bell === 'boolean') bell = store.bell;
+  if (store.ambient === 'off' || SOUNDS.indexOf(store.ambient) > -1) ambient = store.ambient;
+  if (SOUNDS.indexOf(store.restSnd) > -1) restSnd = store.restSnd;
+  if ([0, 5, 10, 15].indexOf(store.goal) > -1) goal = store.goal;
+  if (['auto', 'dark', 'light'].indexOf(store.theme) > -1) theme = store.theme;
+  if (FS[store.fs]) fsKey = store.fs;
+  if (typeof store.rm === 'boolean') { rmPref = store.rm; RM = rmPref; }
+  if (typeof store.haptics === 'boolean') haptics = store.haptics;
+  if (typeof store.sound === 'boolean') sound = store.sound;
+  if (typeof store.voice === 'boolean') voice = store.voice;
+  if (LANGS.indexOf(store.lang) > -1) lang = store.lang;
+  else { var nl = ((navigator.language || 'th') + '').toLowerCase(); lang = nl.indexOf('zh') === 0 ? 'zh' : (nl.indexOf('th') === 0 ? 'th' : 'en'); }
+  seen = !!store.seen;
+  var langChosen = !!store.langChosen || seen;
+  function persist() {
+  }
+
+  function buildSeq() {
+    if (pattern === 'quiet') seq = [{ type: 'sit', sec: duration }];
+    else seq = PATTERNS[pattern].map(function (p) { return { type: p[0], sec: p[1], from: p[2], to: p[3] }; });
+    starts = []; cycleSec = 0;
+    seq.forEach(function (p) { starts.push(cycleSec); cycleSec += p.sec; });
+  }
+  function rhythm(p) {
+    if (p === 'quiet') return T('quietTag');
+    if (p === 'custom') return custom.join('·');
+    return PATTERNS[p].map(function (x) { return x[1]; }).join('·');
+  }
+  function durList() { return pattern === 'quiet' ? [5, 10, 15, 20, 30] : [1, 2, 3, 4, 5]; }
+  function locate(sec) {
+    var u = sec % cycleSec, k = seq.length - 1;
+    for (var i = 0; i < seq.length; i++) { if (u < starts[i] + seq[i].sec) { k = i; break; } }
+    return { k: k, inPhase: u - starts[k] };
+  }
+  function ease(x) { return 0.5 - 0.5 * Math.cos(Math.PI * Math.min(1, Math.max(0, x))); }
+  // breath fraction 0 (empty) .. 1 (full)
+  function breathAt(sec) {
+    var L = locate(sec), p = seq[L.k], x = L.inPhase / p.sec, lv = LV[p.type];
+    var a = p.from === undefined ? lv[0] : p.from, b = p.to === undefined ? lv[1] : p.to;
+    return a + (b - a) * ease(x);
+  }
+  function totalCycles() { return pattern === 'quiet' ? 1 : Math.floor(duration / cycleSec); }
+
+  /* ---------- DOM ---------- */
+  var elCount = $('count'), elPhase = $('phase'), elHint = $('hint'), elTime = $('time'), elCycle = $('cycle'), elLive = $('live'), elEyebrow = $('eyebrow'), elDesc = $('pdesc');
+  var btnStart = $('startBtn'), lblStart = $('startLbl'), icoStart = $('startIcon'), btnReset = $('resetBtn');
+  var btnLang = $('langBtn'), btnHelp = $('helpBtn'), btnSet = $('setBtn');
+  var chips = Array.prototype.slice.call(document.querySelectorAll('#chips .chip'));
+  var pbtns = buildCards();
+  var CKEYS = ['in', 'hf', 'out', 'he'], cells = [];
+  (function () {
+    var g = $('cgrid');
+    CKEYS.forEach(function (k, i) {
+      var d = document.createElement('div'); d.className = 'cell';
+      var lbl = document.createElement('span'), dn = document.createElement('button'), val = document.createElement('b'), up = document.createElement('button');
+      lbl.className = 'lbl'; dn.type = up.type = 'button'; dn.className = up.className = 'stp'; dn.textContent = '−'; up.textContent = '+';
+      [lbl, dn, val, up].forEach(function (e) { d.appendChild(e); }); g.appendChild(d);
+      function bump(dv) {
+        if (!(state === 'idle' || state === 'done')) return;
+        var v = Math.min(CRANGE[i][1], Math.max(CRANGE[i][0], custom[i] + dv)); if (v === custom[i]) return;
+        custom[i] = v; setCustom();
+        if (state === 'done') toIdle();
+        if (pattern === 'custom') { buildSeq(); buildPills(); }
+        syncPatterns(); persist();
+      }
+      dn.addEventListener('click', function () { bump(-1); }); up.addEventListener('click', function () { bump(1); });
+      cells.push({ lbl: lbl, dn: dn, val: val, up: up });
+    });
+  })();
+  var langBtns = Array.prototype.slice.call(document.querySelectorAll('#langSeg .chip'));
+  var pillsEl = $('pills'), setupEl = $('setup'), pills = [], fills = [];
+  var ICON_PLAY = 'M8 5.5v13l11-6.5z', ICON_PAUSE = 'M7 5h3.5v14H7zM13.5 5H17v14h-3.5z', ICON_STOP = 'M7 7h10v10H7z';
+
+  function setText(el, s) { if (el._v !== s) { el._v = s; el.textContent = s; } }
+  function mmss(sec) { sec = Math.max(0, Math.ceil(sec)); return ('0' + Math.floor(sec / 60)).slice(-2) + ':' + ('0' + (sec % 60)).slice(-2); }
+
+  function buildPills() {
+    pillsEl.innerHTML = ''; pills = []; fills = [];
+    pillsEl.style.gridTemplateColumns = 'repeat(' + seq.length + ', 1fr)';
+    seq.forEach(function (p) {
+      var d = document.createElement('div'); d.className = 'pill'; d.style.setProperty('--c', TYPE[p.type].color);
+      d.innerHTML = '<div class="fill"></div><span></span>';
+      pillsEl.appendChild(d); pills.push(d); fills.push(d.firstChild);
+    });
+    labelPills();
+  }
+  function labelPills() {
+    pills.forEach(function (d, i) { d.lastChild.textContent = seq[i].type === 'sit' ? T('s_sit') : T('s_' + seq[i].type) + ' ' + seq[i].sec + ' ' + T('sec'); });
+  }
+
+  function syncPatterns() {
+    pbtns.forEach(function (b) {
+      b.setAttribute('aria-checked', String(b.dataset.p === pattern));
+      b.querySelector('.nm').textContent = T('n_' + b.dataset.p);
+      b.querySelector('.rh').textContent = rhythm(b.dataset.p);
+    });
+    document.documentElement.style.setProperty('--pc', PCOL[pattern]);
+    var cb = pbtns.filter(function (b) { return b.dataset.p === 'custom'; })[0];
+    if (cb) cb.replaceChild(miniBars('custom'), cb.querySelector('.mini'));
+    var isC = pattern === 'custom', isQ = pattern === 'quiet';
+    $('customBox').hidden = !isC; elDesc.hidden = isC;
+    $('roundWrap').style.display = isQ ? 'none' : ''; $('sepRound').style.display = isQ ? 'none' : '';
+    cells.forEach(function (c, i) { c.val.textContent = custom[i]; c.lbl.textContent = T('s_' + CKEYS[i]); c.dn.disabled = custom[i] <= CRANGE[i][0]; c.up.disabled = custom[i] >= CRANGE[i][1];
+      c.dn.setAttribute('aria-label', T('s_' + CKEYS[i]) + ' −'); c.up.setAttribute('aria-label', T('s_' + CKEYS[i]) + ' +'); });
+    elDesc.innerHTML = '';
+    var s = document.createElement('strong'); s.style.color = tcol(PCOL[pattern]); s.textContent = T('n_' + pattern) + ' ' + rhythm(pattern) + ' ' + T('sec');
+    if (isQ) { s.textContent = T('n_quiet'); }
+    elDesc.appendChild(s); elDesc.appendChild(document.createTextNode(' · ' + T('d_' + pattern)));
+    setText(elEyebrow, T('n_' + pattern) + ' ' + rhythm(pattern));
+  }
+  function syncChips() {
+    var dl = durList();
+    chips.forEach(function (c, i) {
+      c.dataset.min = dl[i];
+      c.setAttribute('aria-checked', String(dl[i] * 60 === duration));
+      c.textContent = T('min')(dl[i]);
+    });
+    var open = state === 'idle';
+    setupEl.classList.toggle('collapsed', !open);
+    pillsEl.style.display = (open || state === 'done' || state === 'rest') ? 'none' : 'grid';
+    $('restBox').hidden = state !== 'done';
+    try { setupEl.inert = !open; } catch (e) {}
+  }
+  function syncToggles() {
+    [['rowHaptic', haptics], ['rowSound', sound], ['rowVoice', voice], ['rowBell', bell], ['rowMotion', RM]].forEach(function (r) { var el = $(r[0]); if (el) el.setAttribute('aria-checked', String(r[1])); });
+    Array.prototype.forEach.call(document.querySelectorAll('#ambSeg .chip'), function (c) {
+      c.setAttribute('aria-checked', String(c.dataset.amb === ambient)); c.textContent = T(SNDKEY[c.dataset.amb]);
+    });
+    Array.prototype.forEach.call(document.querySelectorAll('#restSnd .chip'), function (c) {
+      c.setAttribute('aria-checked', String(c.dataset.snd === restSnd)); c.textContent = T(SNDKEY[c.dataset.snd]);
+    });
+    Array.prototype.forEach.call(document.querySelectorAll('#restDur .chip'), function (c) { c.textContent = T('restMin')(+c.dataset.rest); });
+    Array.prototype.forEach.call(document.querySelectorAll('#goalSeg .chip'), function (c) {
+      c.setAttribute('aria-checked', String(+c.dataset.goal === goal)); c.textContent = +c.dataset.goal ? T('min')(+c.dataset.goal) : T('goalOff');
+    });
+    Array.prototype.forEach.call(document.querySelectorAll('#themeSeg .chip'), function (c) {
+      c.setAttribute('aria-checked', String(c.dataset.theme === theme)); c.textContent = T({ auto: 'themeAuto', dark: 'themeDark', light: 'themeLight' }[c.dataset.theme]);
+    });
+    Array.prototype.forEach.call(document.querySelectorAll('#fsSeg .chip'), function (c) {
+      c.setAttribute('aria-checked', String(c.dataset.fs === fsKey)); c.textContent = T({ m: 'fsM', l: 'fsL', xl: 'fsXL' }[c.dataset.fs]);
+    });
+    var rv = $('rowVoice'), noTTS = !('speechSynthesis' in window);
+    if (rv) { rv.setAttribute('aria-disabled', String(noTTS)); rv.style.opacity = noTTS ? 0.5 : 1; }
+    var vn = $('voiceNote'); if (vn) vn.hidden = !(voice && voiceMissing());
+  }
+  var SNDKEY = { off: 'ambOff', rain: 'ambRain', waves: 'ambWaves', stream: 'ambStream', forest: 'ambForest', night: 'ambNight' };
+  function syncStartButton() {
+    var label = T('start'), icon = ICON_PLAY;
+    if (state === 'ready') { label = T('cancel'); icon = ICON_PAUSE; }
+    else if (state === 'running') { label = T('pause'); icon = ICON_PAUSE; }
+    else if (state === 'paused') { label = T('resume'); }
+    else if (state === 'done') { label = T('again'); }
+    else if (state === 'rest') { label = T('restStop'); icon = ICON_STOP; }
+    document.body.classList.toggle('resting', state === 'rest');
+    setText(lblStart, label);
+    icoStart.firstElementChild.setAttribute('d', icon);
+    syncWake(); syncAmbient();
+  }
+  function buildGuideList() {
+    var ul = $('plist'); ul.innerHTML = '';
+    ORDER.forEach(function (p) {
+      var li = document.createElement('li'), top = document.createElement('div'), n = document.createElement('strong'), r = document.createElement('span'), d = document.createElement('p');
+      li.style.setProperty('--c', PCOL[p]);
+      top.className = 'top'; r.className = 'rh';
+      n.textContent = T('n_' + p); r.textContent = rhythm(p) + ' ' + T('sec'); d.textContent = T('d_' + p);
+      top.appendChild(n); top.appendChild(r); li.appendChild(top); li.appendChild(miniBars(p)); li.appendChild(d); ul.appendChild(li);
+    });
+  }
+
+  function applyLang() {
+    document.documentElement.lang = lang === 'zh' ? 'zh-Hans' : lang;
+    Array.prototype.forEach.call(document.querySelectorAll('[data-i18n]'), function (el) { el.textContent = T(el.dataset.i18n); });
+    Array.prototype.forEach.call(document.querySelectorAll('[data-i18n-aria]'), function (el) { el.setAttribute('aria-label', T(el.dataset.i18nAria)); });
+    btnLang.textContent = LANG_CODE[lang];
+    btnLang.setAttribute('aria-label', T('langBtnAria')(T('langName')));
+    langBtns.forEach(function (b) { b.setAttribute('aria-checked', String(b.dataset.lang === lang)); });
+    syncPatterns(); syncChips(); syncStartButton(); labelPills(); buildGuideList(); syncToggles();
+    $('hotline').innerHTML = T('g_foot'); gSync();
+  }
+
+  /* ---------- feedback: haptics + soft chime ---------- */
+  var audio = null;
+  function ensureAudio(force) {
+    primeVoice();
+    if (!(force || sound || bell || ambient !== 'off') || audio) { if (audio && audio.state === 'suspended') { try { audio.resume(); } catch (e) {} } return; }
+    try { var AC = window.AudioContext || window.webkitAudioContext; if (AC) audio = new AC(); } catch (e) { audio = null; }
+    if (audio && audio.state === 'suspended') { try { audio.resume(); } catch (e) {} }
+  }
+  function chime(freq, len) {
+    if (!sound || !audio) return;
+    try {
+      var o = audio.createOscillator(), g = audio.createGain(), now = audio.currentTime;
+      o.type = 'sine'; o.frequency.value = freq;
+      g.gain.setValueAtTime(0.0001, now);
+      g.gain.exponentialRampToValueAtTime(0.07, now + 0.05);
+      g.gain.exponentialRampToValueAtTime(0.0001, now + len);
+      o.connect(g); g.connect(audio.destination); o.start(now); o.stop(now + len + 0.05);
+    } catch (e) {}
+  }
+  function bellTone(force) {
+    if (!(bell || force) || !audio) return;
+    try {
+      var now = audio.currentTime;
+      [[1, 0.12, 5], [2.76, 0.05, 3.2], [5.4, 0.025, 1.8]].forEach(function (p) {
+        var o = audio.createOscillator(), g = audio.createGain();
+        o.type = 'sine'; o.frequency.value = 293.66 * p[0];
+        g.gain.setValueAtTime(0.0001, now); g.gain.exponentialRampToValueAtTime(p[1], now + 0.02); g.gain.exponentialRampToValueAtTime(0.0001, now + p[2]);
+        o.connect(g); g.connect(audio.destination); o.start(now); o.stop(now + p[2] + 0.1);
+      });
+    } catch (e) {}
+  }
+  /* nature sounds, all synthesised (no audio files): filtered noise beds plus scheduled birds / crickets */
+  var amb = null;
+  function noiseBuf(brown) {
+    var sr = audio.sampleRate, n = sr * 4, b = audio.createBuffer(1, n, sr), d = b.getChannelData(0), last = 0;
+    for (var i = 0; i < n; i++) { var w = Math.random() * 2 - 1; if (brown) { last = (last + 0.02 * w) / 1.02; d[i] = last * 3.5; } else d[i] = w; }
+    return b;
+  }
+  function startAmb(kind) {
+    var now = audio.currentTime, g = audio.createGain(), nodes = [], a = { g: g, nodes: nodes, kind: kind, timer: 0 };
+    g.gain.setValueAtTime(0.0001, now); g.gain.linearRampToValueAtTime(1, now + 2.5); g.connect(audio.destination);
+    function bed(brown, type, freq, q, level, lfoHz, lfoDepth) {
+      var src = audio.createBufferSource(), f = audio.createBiquadFilter(), lg = audio.createGain();
+      src.buffer = noiseBuf(brown); src.loop = true; f.type = type; f.frequency.value = freq; if (q) f.Q.value = q; lg.gain.value = level;
+      src.connect(f); f.connect(lg); lg.connect(g); src.start(); nodes.push(src);
+      if (lfoHz) { var o = audio.createOscillator(), od = audio.createGain(); o.frequency.value = lfoHz; od.gain.value = lfoDepth; o.connect(od); od.connect(lg.gain); o.start(); nodes.push(o); }
+    }
+    function out(pan) { if (!audio.createStereoPanner) return g; var p = audio.createStereoPanner(); p.pan.value = pan; p.connect(g); return p; }
+    function bird(t0) {
+      var dst = out(Math.random() * 1.6 - 0.8), f0 = 2300 + Math.random() * 1400, notes = 2 + Math.floor(Math.random() * 4), ratio = 1.25 + Math.random() * 0.4;
+      for (var i = 0; i < notes; i++) {
+        var o = audio.createOscillator(), e = audio.createGain(), st = t0 + i * (0.11 + Math.random() * 0.08), d = 0.06 + Math.random() * 0.06;
+        o.frequency.setValueAtTime(f0, st); o.frequency.exponentialRampToValueAtTime(f0 * (i % 2 ? 1 / ratio : ratio), st + d);
+        e.gain.setValueAtTime(0.0001, st); e.gain.exponentialRampToValueAtTime(0.035, st + 0.015); e.gain.exponentialRampToValueAtTime(0.0001, st + d);
+        o.connect(e); e.connect(dst); o.start(st); o.stop(st + d + 0.02);
+      }
+    }
+    function cricket(t0, pan) {
+      var o = audio.createOscillator(), e = audio.createGain(), dst = out(pan);
+      o.frequency.value = 4300 + Math.random() * 300; e.gain.setValueAtTime(0, t0);
+      for (var i = 0; i < 4; i++) { var st = t0 + i * 0.045; e.gain.setValueAtTime(0.02, st); e.gain.setValueAtTime(0, st + 0.022); }
+      o.connect(e); e.connect(dst); o.start(t0); o.stop(t0 + 0.25);
+    }
+    if (kind === 'rain') { bed(false, 'bandpass', 2600, 0.35, 0.1); bed(true, 'lowpass', 300, 0, 0.06); }
+    else if (kind === 'waves') bed(true, 'lowpass', 700, 0, 0.17, 0.1, 0.1);
+    else if (kind === 'stream') { bed(false, 'bandpass', 900, 0.6, 0.11, 2.3, 0.04); bed(false, 'bandpass', 1900, 1.2, 0.055, 3.7, 0.025); bed(true, 'lowpass', 500, 0, 0.08); }
+    else if (kind === 'forest') bed(true, 'lowpass', 900, 0, 0.11, 0.07, 0.06);
+    else if (kind === 'night') bed(true, 'lowpass', 400, 0, 0.1);
+    if (kind === 'forest' || kind === 'night') {
+      var nb = now + 1.5, nc = [now + 1, now + 1.4];
+      a.timer = setInterval(function () {
+        var h = audio.currentTime + 1;
+        if (kind === 'forest') while (nb < h) { bird(nb); nb += 2 + Math.random() * 5; }
+        else nc.forEach(function (x, i) { while (nc[i] < h) { cricket(nc[i], i ? 0.5 : -0.5); nc[i] += 0.8 + Math.random() * 0.5; } });
+      }, 250);
+    }
+    return a;
+  }
+  function stopAmb(sec) {
+    var a = amb; amb = null; if (!a) return;
+    sec = sec || 1.2; clearInterval(a.timer);
+    try {
+      var now = audio.currentTime;
+      a.g.gain.cancelScheduledValues(now); a.g.gain.setValueAtTime(Math.max(0.0001, a.g.gain.value), now); a.g.gain.linearRampToValueAtTime(0.0001, now + sec);
+      a.nodes.forEach(function (n) { n.stop(now + sec + 0.1); });
+      setTimeout(function () { try { a.g.disconnect(); } catch (e) {} }, (sec + 0.3) * 1000);
+    } catch (e) {}
+  }
+  function syncAmbient() {
+    if (state === 'done' || !audio) return;   // the session's sound keeps going after the finish; frame() fades it out unless a rest starts
+    var kind = state === 'rest' ? restSnd : ambient;
+    var want = state === 'rest' || (kind !== 'off' && (state === 'ready' || state === 'running'));
+    if (amb && (!want || amb.kind !== kind)) stopAmb();
+    if (want && !amb) {
+      try { if (audio.state === 'suspended') audio.resume(); amb = startAmb(kind); } catch (e) { amb = null; }
+    }
+  }
+  function buzz(p) {
+    if (!haptics) return;
+    if (navigator.vibrate) { try { navigator.vibrate(p); } catch (e) {} } else iosTap();
+  }
+  // iPhone Safari has no vibrate(). A hidden <input switch> gives a light tap on iOS 17.4+ (best effort, unverified on devices)
+  var tapEl = null;
+  function iosTap() {
+    try {
+      if (!tapEl) {
+        tapEl = document.createElement('label'); tapEl.setAttribute('aria-hidden', 'true');
+        tapEl.style.cssText = 'position:fixed;left:-99px;top:0;width:1px;height:1px;overflow:hidden;opacity:0;pointer-events:none';
+        var i = document.createElement('input'); i.type = 'checkbox'; i.setAttribute('switch', ''); i.tabIndex = -1;
+        tapEl.appendChild(i); document.body.appendChild(tapEl);
+      }
+      tapEl.click();
+    } catch (e) {}
+  }
+
+  /* keep the screen on while a session is running (needs the Screen Wake Lock API) */
+  var wake = null, wakeBusy = false;
+  function syncWake() {
+    var want = (state === 'ready' || state === 'running' || state === 'rest');
+    try {
+      if (want && !wake && !wakeBusy && navigator.wakeLock) {
+        wakeBusy = true;
+        navigator.wakeLock.request('screen').then(function (w) {
+          wakeBusy = false; wake = w;
+          w.addEventListener('release', function () { if (wake === w) wake = null; });
+          if (!(state === 'ready' || state === 'running')) syncWake();
+        }).catch(function () { wakeBusy = false; });
+      } else if (!want && wake) { var w2 = wake; wake = null; w2.release().catch(function () {}); }
+    } catch (e) { wakeBusy = false; }
+  }
+
+  /* voice guide */
+  var VLANG = { th: 'th-TH', en: 'en-US', zh: 'zh-CN' };
+  function voices() { try { return window.speechSynthesis ? speechSynthesis.getVoices() : []; } catch (e) { return []; } }
+  function pickVoice() {
+    var want = VLANG[lang].toLowerCase(), pre = want.slice(0, 2), best = null, vs = voices();
+    for (var i = 0; i < vs.length; i++) {
+      var l = (vs[i].lang || '').toLowerCase().replace('_', '-');
+      if (l === want) return vs[i];
+      if (!best && l.indexOf(pre) === 0) best = vs[i];
+    }
+    return best;
+  }
+  function voiceMissing() { return voices().length > 0 && !pickVoice(); }
+  function speak(txt, quiet) {
+    if (!voice || !('speechSynthesis' in window) || voiceMissing()) return;
+    try {
+      speechSynthesis.cancel();
+      var u = new SpeechSynthesisUtterance(txt); u.lang = VLANG[lang];
+      var v = pickVoice(); if (v) u.voice = v;
+      u.rate = 0.9; u.volume = quiet ? 0 : 0.9;
+      speechSynthesis.speak(u);
+    } catch (e) {}
+  }
+  function primeVoice() { if (voice) speak(' ', true); }   // unlock speech inside a tap (needed on iOS)
+
+  /* practice history: seconds and sessions per local day, kept on this device */
+  var LOGKEY = 'mindful-breathing-log', log = {};
+  function dayKey(d) { d = d || new Date(); return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); }
+  function saveLog() {}
+  function addLog(sec) {
+    if (sec < 20) return;
+    var k = dayKey(), e = log[k] || { s: 0, n: 0 };
+    e.s += Math.round(sec); e.n += 1; log[k] = e; saveLog();
+  }
+  function streakDays() {
+    var n = 0, d = new Date();
+    if (!log[dayKey(d)]) d.setDate(d.getDate() - 1);
+    while (log[dayKey(d)]) { n++; d.setDate(d.getDate() - 1); }
+    return n;
+  }
+  function renderStats() {
+    var days = Object.keys(log), total = 0;
+    days.forEach(function (k) { total += log[k].s; });
+    $('stToday').textContent = T('dur')((log[dayKey()] || { s: 0 }).s);
+    $('stStreak').textContent = T('daysN')(streakDays());
+    $('stTotal').textContent = T('dur')(total);
+    var loc = lang === 'zh' ? 'zh-CN' : (lang === 'th' ? 'th-TH' : 'en-US'), wrap = $('bars'), arr = [], max = 60, i;
+    for (i = 6; i >= 0; i--) { var d = new Date(); d.setDate(d.getDate() - i); var sec = (log[dayKey(d)] || { s: 0 }).s; arr.push({ d: d, s: sec }); if (sec > max) max = sec; }
+    wrap.innerHTML = '';
+    arr.forEach(function (o, idx) {
+      var b = document.createElement('div'), bar = document.createElement('i'), lab = document.createElement('span'), name = o.d.toLocaleDateString(loc, { weekday: 'short' });
+      b.className = 'bar' + (idx === 6 ? ' today' : ''); b.setAttribute('role', 'listitem'); b.setAttribute('aria-label', name + ' ' + T('dur')(o.s));
+      bar.style.height = Math.max(o.s ? 4 : 2, Math.round(o.s / max * 84)) + 'px'; lab.textContent = name;
+      b.appendChild(bar); b.appendChild(lab); wrap.appendChild(b);
+    });
+    var gb = $('goalBox'), todayS = (log[dayKey()] || { s: 0 }).s;
+    gb.hidden = !goal;
+    if (goal) { $('goalTxt').textContent = todayS >= goal * 60 ? T('goalDone') : T('goalProg')(Math.floor(todayS / 60), goal); $('goalFill').style.width = Math.min(100, todayS / (goal * 60) * 100).toFixed(1) + '%'; }
+    $('noData').hidden = days.length > 0;
+    $('clearBtn').textContent = T('clear'); clearArmed = false;
+  }
+  var clearArmed = false, clearTimer = 0;
+
+  /* encouragement: a shuffled deck, so a message never repeats until all have been seen; one is picked for each new day and one after each session */
+  var ENCKEY = 'mindful-breathing-enc', enc = { deck: [], day: '', pick: -1, last: -1 }, shown = -1;
+  function saveEnc() {}
+  function nextMsg() {
+    var n = I18N.en.msgs.length;
+    enc.deck = enc.deck.filter(function (i) { return i < n; });
+    if (!enc.deck.length) {
+      var a = [], i, j, x;
+      for (i = 0; i < n; i++) a.push(i);
+      for (i = n - 1; i > 0; i--) { j = Math.floor(Math.random() * (i + 1)); x = a[i]; a[i] = a[j]; a[j] = x; }
+      if (a[n - 1] === enc.last) { x = a[0]; a[0] = a[n - 1]; a[n - 1] = x; }
+      enc.deck = a;
+    }
+    enc.last = enc.deck.pop(); saveEnc(); return enc.last;
+  }
+  function dailyMsg() {
+    var k = dayKey();
+    if (enc.day !== k || enc.pick < 0 || enc.pick >= I18N.en.msgs.length) { enc.day = k; enc.pick = nextMsg(); saveEnc(); }
+    return enc.pick;
+  }
+  function msgText(i) { return (T('msgs')[i]) || ''; }
+
+  /* finish effect: a soft burst of light from the orb (skipped when motion is reduced) */
+  var fx = $('fx'), fctx = null, parts = [], fxRun = false, fxLast = 0, fxW = 0, fxH = 0;
+  function celebrate() {
+    if (RM || !fx) return;
+    var r = stage.getBoundingClientRect(), dpr = Math.min(2, window.devicePixelRatio || 1);
+    fxW = r.width; fxH = r.height; fx.width = Math.floor(fxW * dpr); fx.height = Math.floor(fxH * dpr);
+    fctx = fx.getContext('2d'); if (!fctx) return; fctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    var cx = fxW / 2, cy = fxH * 0.4, cols = [mode !== 'breathe' ? EX[mode].col : PCOL[pattern], '#FFFFFF', '#FFE29A'], i;
+    parts = [];
+    for (i = 0; i < 150; i++) {
+      var a = Math.random() * Math.PI * 2, sp = 70 + Math.random() * 240;
+      parts.push({ x: cx, y: cy, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp - 40, age: 0, max: 2 + Math.random() * 1.6, sz: 1.5 + Math.random() * 3.5, c: cols[i % 3] });
+    }
+    if (!fxRun) { fxRun = true; fxLast = performance.now(); requestAnimationFrame(fxLoop); }
+  }
+  function fxLoop(now) {
+    var dt = Math.min(0.05, (now - fxLast) / 1000); fxLast = now;
+    fctx.clearRect(0, 0, fxW, fxH); fctx.globalCompositeOperation = 'lighter';
+    parts = parts.filter(function (p) { return p.age < p.max; });
+    parts.forEach(function (p) {
+      p.age += dt; p.vx *= 1 - 1.5 * dt; p.vy = p.vy * (1 - 1.5 * dt) - 16 * dt; p.x += p.vx * dt; p.y += p.vy * dt;
+      var k = p.age / p.max; fctx.globalAlpha = Math.max(0, 1 - k * k) * 0.9; fctx.fillStyle = p.c;
+      fctx.beginPath(); fctx.arc(p.x, p.y, p.sz * (1 - 0.4 * k), 0, 6.2832); fctx.fill();
+    });
+    fctx.globalAlpha = 1;
+    if (parts.length) requestAnimationFrame(fxLoop); else { fctx.clearRect(0, 0, fxW, fxH); fxRun = false; }
+  }
+
+  /* ---------- 3D scene ---------- */
+  var stage = $('stage'), canvas = $('gl');
+  var body, bodyParts = [], scanRing, SCAN_Y = [0.1, 0.72, 1.36, 1.85, 2.12, 2.5], SCAN_R = [0.5, 0.4, 0.5, 0.46, 0.66, 0.36];
+  var C_SKIN = new THREE.Color(0x8fa6a6), C_CALM = new THREE.Color(0x7fc8c2), C_WARM = new THREE.Color(0xffb38a), C_GOLD = new THREE.Color(0xffc46b);
+  var lamps, lampM = [];
+  var cairn, stones = [], C_STONE = new THREE.Color(0x46696b);
+  var CAMS = { senses: [2.5, 0.7], breathe: [2.5, 0.7], float: [3.8, -0.6], scan: [2.3, 1.45], good: [2.6, 0.9] };
+  var stream, water, waterBase, leafGeo, leaves = [], spawnT = 0, LEAF_COLS = [0x5f7f2e, 0xa8741f, 0x8a4a1c, 0x4f7a32];
+  var renderer, scene, camera, orb, orbMat, glowMat, blob, blobMat, keyLight, rimLight, fillLight, pointLight, ringMat, motes, moteMat, camDist = 8.2;
+  var curColor = new THREE.Color(IDLE_COLOR), tgtColor = new THREE.Color(IDLE_COLOR);
+  var white = new THREE.Color(0xffffff), tmp = new THREE.Color(), warm = new THREE.Color(0xfff1de);
+  var glOK = false;
+
+  function buildEnv() {
+    var pm = new THREE.PMREMGenerator(renderer);
+    var es = new THREE.Scene();
+    es.add(new THREE.Mesh(new THREE.BoxGeometry(24, 24, 24), new THREE.MeshBasicMaterial({ color: 0x0b1a20, side: THREE.BackSide })));
+    function soft(w, h, x, y, z, r, g, b, k) {
+      var m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ color: new THREE.Color(r * k, g * k, b * k), side: THREE.DoubleSide }));
+      m.position.set(x, y, z); m.lookAt(0, 0, 0); es.add(m);
+    }
+    soft(9, 6, -7, 8, 6, 1.0, 0.95, 0.88, 7);
+    soft(3, 9, 9, 3, -5, 0.65, 0.88, 1.0, 4);
+    soft(12, 2, 0, 11, 0, 0.9, 0.95, 1.0, 2);
+    var tex = pm.fromScene(es, 0.035).texture;
+    pm.dispose();
+    return tex;
+  }
+
+  function blobTexture() {
+    var c = document.createElement('canvas'); c.width = c.height = 128;
+    var x = c.getContext('2d'), g = x.createRadialGradient(64, 64, 4, 64, 64, 62);
+    g.addColorStop(0, 'rgba(0,0,0,.85)'); g.addColorStop(.45, 'rgba(0,0,0,.4)'); g.addColorStop(1, 'rgba(0,0,0,0)');
+    x.fillStyle = g; x.fillRect(0, 0, 128, 128);
+    return new THREE.CanvasTexture(c);
+  }
+
+  function initGL() {
+    try {
+      renderer = new THREE.WebGLRenderer({ canvas: canvas, antialias: true, powerPreference: 'high-performance' });
+    } catch (e) { return false; }
+    var BG = 0x0A1216;
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    // r128 has no colour management: keep linear output so hex colours match the CSS tokens
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 1.0;
+    renderer.shadowMap.enabled = true;
+    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+
+    scene = new THREE.Scene();
+    scene.background = new THREE.Color(BG);
+    scene.fog = new THREE.Fog(BG, 8, 17);
+    scene.environment = buildEnv();
+
+    camera = new THREE.PerspectiveCamera(38, 1, 0.1, 60);
+
+    var floor = new THREE.Mesh(new THREE.CircleGeometry(14, 72), new THREE.MeshStandardMaterial({ color: 0x091418, roughness: 0.92, metalness: 0, envMapIntensity: 0.1 }));
+    floor.rotation.x = -Math.PI / 2; floor.receiveShadow = true; scene.add(floor);
+
+    blobMat = new THREE.MeshBasicMaterial({ map: blobTexture(), transparent: true, depthWrite: false, fog: false });
+    blob = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), blobMat);
+    blob.rotation.x = -Math.PI / 2; blob.position.y = 0.006; scene.add(blob);
+
+    ringMat = new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.28, depthWrite: false, side: THREE.DoubleSide });
+    var ringOut = new THREE.Mesh(new THREE.RingGeometry(1.62, 1.655, 96), ringMat);
+    var ringIn = new THREE.Mesh(new THREE.RingGeometry(0.9, 0.925, 96), ringMat);
+    [ringOut, ringIn].forEach(function (r) { r.rotation.x = -Math.PI / 2; r.position.y = 0.012; scene.add(r); });
+
+    orbMat = new THREE.MeshPhysicalMaterial({ color: 0xb4d0d6, roughness: 0.16, metalness: 0, clearcoat: 1, clearcoatRoughness: 0.1,
+      emissive: new THREE.Color(IDLE_COLOR), emissiveIntensity: 0.28, envMapIntensity: 1.15 });
+    orb = new THREE.Mesh(new THREE.SphereGeometry(1, 96, 64), orbMat);
+    orb.castShadow = true; scene.add(orb);
+
+    glowMat = new THREE.ShaderMaterial({
+      uniforms: { uColor: { value: new THREE.Color(IDLE_COLOR) }, uK: { value: 0.8 } },
+      vertexShader: 'varying vec3 vN; void main(){ vN = normalize(normalMatrix * normal); gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }',
+      fragmentShader: 'uniform vec3 uColor; uniform float uK; varying vec3 vN; void main(){ float i = pow(max(0.0, 0.62 - dot(vN, vec3(0.0, 0.0, 1.0))), 4.2); gl_FragColor = vec4(uColor, clamp(i * uK, 0.0, 1.0)); }',
+      side: THREE.BackSide, blending: THREE.AdditiveBlending, transparent: true, depthWrite: false
+    });
+    var glow = new THREE.Mesh(new THREE.SphereGeometry(1, 48, 32), glowMat);
+    glow.scale.setScalar(1.2); orb.add(glow);
+
+    stream = new THREE.Group();
+    var wg = new THREE.PlaneGeometry(34, 3.4, 136, 14); wg.rotateX(-Math.PI / 2);
+    waterBase = wg.attributes.position.array.slice();
+    water = new THREE.Mesh(wg, new THREE.MeshPhysicalMaterial({ color: 0x0a2228, roughness: 0.2, metalness: 0.05, clearcoat: 0.7, clearcoatRoughness: 0.12, envMapIntensity: 0.45 }));
+    water.position.y = 0.09; water.receiveShadow = true; stream.add(water);   // above the floor so troughs never dip under it
+    var sg = new THREE.SphereGeometry(1, 32, 20), sp = sg.attributes.position, v3 = new THREE.Vector3();
+    for (var si = 0; si < sp.count; si++) {   // a little unevenness so bank rocks read as river stones
+      v3.fromBufferAttribute(sp, si); var nn = 1 + 0.05 * Math.sin(v3.x * 5.1 + v3.z * 3.3) + 0.035 * Math.cos(v3.y * 7 + v3.x * 2);
+      sp.setXYZ(si, v3.x * nn, v3.y * nn, v3.z * nn);
+    }
+    sg.computeVertexNormals();
+    var rockMat = new THREE.MeshStandardMaterial({ color: 0x2a3f41, roughness: 0.75, envMapIntensity: 0.35 });
+    [[-3.4, 1.95, 0.55], [-1.3, -1.95, 0.42], [1.7, 2.0, 0.5], [3.6, -1.9, 0.6], [5.4, 1.9, 0.38], [-5.5, -1.85, 0.48], [0.2, 2.15, 0.3]].forEach(function (r, i) {
+      var m = new THREE.Mesh(sg, rockMat); m.scale.set(r[2] * 0.95, r[2] * 0.4, r[2] * 0.65); m.position.set(r[0], r[2] * 0.14, r[1] * 1.05); m.rotation.y = i * 1.3;
+      m.castShadow = m.receiveShadow = true; stream.add(m);
+    });
+    var ls = new THREE.Shape(); ls.moveTo(0, -0.5); ls.quadraticCurveTo(0.34, -0.08, 0, 0.5); ls.quadraticCurveTo(-0.34, -0.08, 0, -0.5);
+    leafGeo = new THREE.ShapeGeometry(ls, 10); leafGeo.rotateX(-Math.PI / 2);
+    stream.visible = false; scene.add(stream);
+    for (var li = 0; li < 4; li++) addLeaf(false, -6 + li * 3.2);   // the stream already carries a few leaves when it first shows
+
+    // body scan: a simple standing figure; a ring of light rises region by region (0 feet .. 5 head)
+    body = new THREE.Group();
+    var bs = new THREE.SphereGeometry(1, 32, 20), bc = new THREE.CylinderGeometry(1, 1, 1, 24);
+    function part(geo, r, x, y, z, sx, sy, sz, rz) {
+      var m = new THREE.Mesh(geo, new THREE.MeshStandardMaterial({ color: C_SKIN.clone(), roughness: 0.6, envMapIntensity: 0.5, emissive: new THREE.Color(0) }));
+      m.position.set(x, y, z); m.scale.set(sx, sy, sz); if (rz) m.rotation.z = rz;
+      m.castShadow = m.receiveShadow = true; m.userData.r = r; body.add(m); bodyParts.push(m);
+    }
+    part(bs, 0, -0.17, 0.07, 0.08, 0.11, 0.07, 0.21); part(bs, 0, 0.17, 0.07, 0.08, 0.11, 0.07, 0.21);
+    part(bc, 1, -0.17, 0.7, 0, 0.11, 1.16, 0.11); part(bc, 1, 0.17, 0.7, 0, 0.11, 1.16, 0.11);
+    part(bs, 2, 0, 1.36, 0, 0.34, 0.26, 0.22);
+    part(bc, 3, 0, 1.85, 0, 0.29, 0.72, 0.2);
+    part(bs, 4, 0, 2.18, 0, 0.42, 0.1, 0.18);
+    part(bc, 4, -0.42, 1.72, 0, 0.075, 0.86, 0.075, 0.08); part(bc, 4, 0.42, 1.72, 0, 0.075, 0.86, 0.075, -0.08);
+    part(bs, 4, -0.455, 1.24, 0, 0.08, 0.1, 0.06); part(bs, 4, 0.455, 1.24, 0, 0.08, 0.1, 0.06);
+    part(bc, 5, 0, 2.3, 0, 0.07, 0.16, 0.07); part(bs, 5, 0, 2.55, 0, 0.19, 0.22, 0.2);
+    scanRing = new THREE.Mesh(new THREE.TorusGeometry(1, 0.03, 12, 96), new THREE.MeshBasicMaterial({ color: 0xffb38a, transparent: true, opacity: 0.85 }));
+    scanRing.rotation.x = -Math.PI / 2; scanRing.position.y = 0.1; scanRing.scale.setScalar(0.5); body.add(scanRing);
+    body.visible = false; scene.add(body);
+
+    // three good things: three glass lanterns that light up one by one
+    lamps = new THREE.Group();
+    var lgeo = new THREE.SphereGeometry(0.3, 48, 32);
+    [[-1.05, 1.0, 0], [0, 1.4, 0.25], [1.05, 1.0, 0]].forEach(function (q, i) {
+      var m = new THREE.Mesh(lgeo, new THREE.MeshPhysicalMaterial({ color: 0x33474a, roughness: 0.25, clearcoat: 1, envMapIntensity: 0.6, emissive: C_GOLD.clone(), emissiveIntensity: 0, toneMapped: false }));
+      m.position.set(q[0], q[1], q[2]); m.userData.y = q[1]; m.userData.cy = q[1]; m.castShadow = true; lamps.add(m); lampM.push(m);
+    });
+    lamps.visible = false; scene.add(lamps);
+
+    // 5 senses: a cairn of five pebbles, one per sense, the current one glows
+    cairn = new THREE.Group();
+    var cy = 0;
+    [[1.25, 0.42], [1.02, 0.38], [0.82, 0.34], [0.64, 0.3], [0.48, 0.26]].forEach(function (d, i) {
+      var m = new THREE.Mesh(sg, new THREE.MeshStandardMaterial({ color: C_STONE.clone(), roughness: 0.55, envMapIntensity: 0.45, emissive: new THREE.Color(0) }));
+      m.scale.set(d[0], d[1], d[0] * 0.86); cy += d[1] * (i ? 0.92 : 1); m.position.set(i % 2 ? 0.06 : -0.05, cy, i % 2 ? -0.04 : 0.03); cy += d[1] * 0.92;
+      m.rotation.set(0.04 * (i % 2 ? 1 : -1), i * 0.9, 0.03 * (i % 3 - 1)); m.castShadow = m.receiveShadow = true; m.userData.y = m.position.y;
+      cairn.add(m); stones.push(m);
+    });
+    cairn.scale.setScalar(0.7); cairn.visible = false; scene.add(cairn);
+
+    keyLight = new THREE.DirectionalLight(0xfff1de, 1.6);
+    keyLight.position.set(-3.4, 7.5, 4.6);
+    keyLight.castShadow = true;
+    var sm = renderer.capabilities.maxTextureSize >= 4096 ? 2048 : 1024;
+    keyLight.shadow.mapSize.set(sm, sm);
+    keyLight.shadow.camera.near = 2; keyLight.shadow.camera.far = 22;
+    keyLight.shadow.camera.left = -3.6; keyLight.shadow.camera.right = 3.6; keyLight.shadow.camera.top = 3.6; keyLight.shadow.camera.bottom = -3.6;
+    keyLight.shadow.radius = 5; keyLight.shadow.bias = -0.0004; keyLight.shadow.normalBias = 0.02;
+    scene.add(keyLight);
+
+    rimLight = new THREE.DirectionalLight(0xffffff, 1.5); rimLight.position.set(4, 3, -7); scene.add(rimLight);
+    fillLight = new THREE.HemisphereLight(0x9fcfe0, 0x0a1216, 0.38); scene.add(fillLight);
+    pointLight = new THREE.PointLight(0xffffff, 1, 6.5, 2); scene.add(pointLight);
+
+    if (!RM) {
+      var N = 90, pos = new Float32Array(N * 3);
+      for (var i = 0; i < N; i++) {
+        var a = Math.random() * Math.PI * 2, r = 1.6 + Math.random() * 5;
+        pos[i * 3] = Math.cos(a) * r; pos[i * 3 + 1] = 0.2 + Math.random() * 5; pos[i * 3 + 2] = Math.sin(a) * r - 1;
+      }
+      var geo = new THREE.BufferGeometry(); geo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+      moteMat = new THREE.PointsMaterial({ color: 0xffffff, size: 0.045, transparent: true, opacity: 0.45, depthWrite: false, sizeAttenuation: true });
+      motes = new THREE.Points(geo, moteMat); scene.add(motes);
+    }
+    return true;
+  }
+
+  function resize() {
+    if (!glOK) return;
+    var r = stage.getBoundingClientRect();
+    var w = Math.max(1, Math.floor(r.width)), h = Math.max(1, Math.floor(r.height));
+    renderer.setSize(w, h, false);
+    camera.aspect = w / h;
+    var half = Math.tan(camera.fov * Math.PI / 360);
+    camDist = Math.min(16, Math.max(7.4, 2.25 / (half * camera.aspect)));
+    camera.updateProjectionMatrix();
+  }
+
+  /* ---------- visual state ---------- */
+  var vs = 0, clockT = 0;
+  function updateVisuals(dt) {
+    var target = 0;
+    if (state === 'running' || state === 'paused') target = breathAt(t);
+    else if (state === 'rest') target = 0.5 - 0.5 * Math.cos(clockT * Math.PI / 5);
+    vs += (target - vs) * (1 - Math.exp(-dt * (state === 'running' ? 14 : 5)));
+    clockT += dt;
+
+    var R = 0.62 + 0.38 * vs;
+    var bob = RM ? 0 : Math.sin(clockT * 0.9) * 0.035;
+    var gap = 0.3 + 0.28 * vs + bob;
+
+    document.documentElement.style.setProperty('--fb-s', (0.62 + 0.5 * vs).toFixed(3));
+    if (!glOK) return;
+
+    curColor.lerp(tgtColor, 1 - Math.exp(-dt * 3.2));
+
+    var gm = mode !== 'breathe'; orb.visible = !gm; stream.visible = mode === 'float'; body.visible = mode === 'scan'; lamps.visible = mode === 'good'; cairn.visible = mode === 'senses';
+    if (gm) { if (mode === 'float') floatVisuals(dt); else if (mode === 'scan') scanVisuals(dt); else if (mode === 'senses') sensesVisuals(dt); else goodVisuals(dt); } else {
+    orb.scale.setScalar(R);
+    orb.position.y = R + gap;
+    tmp.copy(white).lerp(curColor, 0.22); orbMat.color.copy(tmp).multiplyScalar(0.95);
+    orbMat.emissive.copy(curColor); orbMat.emissiveIntensity = 0.2 + 0.32 * vs;
+    glowMat.uniforms.uColor.value.copy(curColor); glowMat.uniforms.uK.value = 0.7 + 0.6 * vs;
+
+    blob.scale.setScalar(R * 3.3); blobMat.opacity = 0.72 - 0.32 * vs;
+    ringMat.color.copy(curColor); ringMat.opacity = 0.2 + 0.16 * vs;
+
+    tmp.copy(white).lerp(curColor, 0.18); keyLight.color.copy(tmp).lerp(warm, 0.55);
+    keyLight.intensity = 1.35 + 0.35 * vs;
+    rimLight.color.copy(curColor); rimLight.intensity = 0.8 + 0.9 * vs;
+    pointLight.color.copy(curColor); pointLight.position.set(0, orb.position.y, 0); pointLight.intensity = 0.4 + 0.75 * vs;
+    fillLight.intensity = 0.22 + 0.08 * vs;
+    }
+
+    if (motes) {
+      var p = motes.geometry.attributes.position, arr = p.array;
+      for (var i = 0; i < arr.length; i += 3) { arr[i + 1] += dt * 0.12; if (arr[i + 1] > 5.2) arr[i + 1] = 0.2; }
+      p.needsUpdate = true; moteMat.color.copy(curColor).lerp(white, 0.5); moteMat.opacity = 0.3 + 0.3 * vs;
+    }
+
+    var drift = RM ? 0 : Math.sin(clockT * 0.22) * 0.4;
+    var cv = CAMS[mode];
+    camera.position.set(drift, cv[0], camDist);
+    camera.lookAt(0, cv[1], 0);
+    renderer.render(scene, camera);
+  }
+
+  /* ---------- text + state driving ---------- */
+  function setPhaseColor(hex) {
+    tgtColor.set(hex);
+    document.documentElement.style.setProperty('--phase', hex);
+  }
+  function announce(s) { elLive.textContent = s; }
+
+  function onPhaseChange(k) {
+    var type = seq[k].type, M = TYPE[type];
+    setPhaseColor(M.color);
+    announce(T('p_' + type));
+    buzz(type === 'hf' || type === 'he' ? [18] : [30]);
+    chime(M.tone, type === 'hf' || type === 'he' ? 0.7 : 1.4);
+    speak(T('p_' + type));
+  }
+
+  function render() {
+    if (mode !== 'breathe') { gReadout(); return; }
+    var total = totalCycles(), q = pattern === 'quiet';
+    if (state === 'idle') {
+      setText(elCount, q ? mmss(duration) : rhythm(pattern)); setText(elPhase, T('idleTitle')); setText(elHint, msgText(dailyMsg()));
+      setText(elTime, mmss(duration)); setText(elCycle, '0');
+    } else if (state === 'ready') {
+      setText(elCount, String(Math.max(1, Math.ceil(readyLeft)))); setText(elPhase, T('ready')); setText(elHint, T('readyHint'));
+      setText(elTime, mmss(duration)); setText(elCycle, '0');
+    } else if (state === 'rest') {
+      setText(elCount, mmss(Math.max(0, restLeft))); setText(elPhase, T('restNow')); setText(elHint, T('restHint'));
+    } else if (state === 'done') {
+      setText(elCount, q ? T('min')(duration / 60) : String(total)); setText(elPhase, T('done'));
+      setText(elHint, (q ? T('doneQuiet')(duration / 60) : T('doneHint')(total, duration / 60)) + '\n' + msgText(shown));
+      setText(elTime, '00:00'); setText(elCycle, String(total));
+    } else {
+      var L = locate(t), p = seq[L.k];
+      var n = Math.min(p.sec, Math.floor(L.inPhase + 1e-6) + 1);   // counts up 1, 2, 3 … to the phase length
+      setText(elCount, state === 'paused' ? '||' : (q ? mmss(duration - t) : String(n)));
+      setText(elPhase, state === 'paused' ? T('paused') : T('p_' + p.type));
+      setText(elHint, state === 'paused' ? T('pausedHint') : T('h_' + p.type));
+      setText(elTime, mmss(duration - t));
+      setText(elCycle, String(Math.floor(t / cycleSec) + 1));
+      for (var i = 0; i < seq.length; i++) {
+        var w = i < L.k ? 1 : (i === L.k ? L.inPhase / p.sec : 0);
+        fills[i].style.width = (w * 100).toFixed(1) + '%';
+        pills[i].classList.toggle('on', i === L.k);
+      }
+      return;
+    }
+    for (var j = 0; j < pills.length; j++) { fills[j].style.width = '0%'; pills[j].classList.remove('on'); }
+  }
+
+  /* ---------- controls ---------- */
+  function begin() {
+    if (state === 'done' && amb) stopAmb(1.5);
+    ensureAudio();
+    state = 'ready'; readyLeft = READY_SEC; t = 0; lastPhase = -1; parts = [];
+    setPhaseColor(idleColor()); announce(T('ready')); syncChips(); syncStartButton();
+  }
+  function toIdle() {
+    if (state === 'done' && amb) stopAmb(1.5);
+    if (state === 'running' || state === 'paused') addLog(t);
+    state = 'idle'; t = 0; lastPhase = -1; setPhaseColor(idleColor()); syncChips(); syncStartButton();
+  }
+  function finish() {
+    if (ambient !== 'off') { restSnd = ambient; syncToggles(); }   // the rest picks up the sound already playing
+    state = 'done'; t = duration; doneAt = performance.now(); setPhaseColor(TYPE.out.color); shown = nextMsg(); celebrate();
+    addLog(duration); announce(T('done')); buzz([120, 80, 120]); chime(392, 2.2); chime(523.25, 2.6); bellTone(); speak(T('done'));
+    syncChips(); syncStartButton();
+  }
+  function pauseNow() { if (state === 'running') { state = 'paused'; announce(T('paused')); syncStartButton(); } }
+
+  function startRest(min) {
+    ensureAudio(true);
+    state = 'rest'; restLeft = min * 60; setPhaseColor(idleColor()); announce(T('restNow')); syncChips(); syncStartButton();
+  }
+  Array.prototype.forEach.call(document.querySelectorAll('#restSnd .chip'), function (c) {
+    c.addEventListener('click', function () { restSnd = c.dataset.snd; syncToggles(); persist(); });
+  });
+  Array.prototype.forEach.call(document.querySelectorAll('#restDur .chip'), function (c) {
+    c.addEventListener('click', function () { startRest(+c.dataset.rest); });
+  });
+  btnStart.addEventListener('click', function () {
+    if (state === 'rest') toIdle();
+    else if (state === 'idle' || state === 'done') begin();
+    else if (state === 'ready') toIdle();
+    else if (state === 'running') pauseNow();
+    else if (state === 'paused') {
+      state = 'running'; ensureAudio(); setPhaseColor(TYPE[seq[locate(t).k].type].color); announce(T('resume')); syncStartButton();
+    }
+  });
+  btnReset.addEventListener('click', toIdle);
+  function centerCard(b) { var w = $('patterns'); w.scrollTo ? w.scrollTo({ left: Math.max(0, b.offsetLeft - (w.clientWidth - b.offsetWidth) / 2), behavior: RM ? 'auto' : 'smooth' }) : (w.scrollLeft = b.offsetLeft); }
+  chips.forEach(function (c) {
+    c.addEventListener('click', function () {
+      if (!(state === 'idle' || state === 'done')) return;
+      duration = +c.dataset.min * 60;
+      if (pattern === 'quiet') { durQ = duration; buildSeq(); buildPills(); } else durB = duration;
+      if (state === 'done') toIdle();
+      syncChips(); syncPatterns(); persist();
+    });
+  });
+  pbtns.forEach(function (b) {
+    b.addEventListener('click', function () {
+      if (!(state === 'idle' || state === 'done')) return;
+      pattern = b.dataset.p; duration = pattern === 'quiet' ? durQ : durB; buildSeq(); buildPills();
+      syncPatterns(); syncChips(); centerCard(b);
+      if (state === 'done') toIdle(); else setPhaseColor(idleColor());
+      persist();
+    });
+  });
+  $('rowHaptic').addEventListener('click', function () { haptics = !haptics; syncToggles(); persist(); buzz([15]); });
+  $('rowSound').addEventListener('click', function () {
+    sound = !sound; syncToggles(); persist();
+    if (sound) { ensureAudio(); chime(440, 1.2); }
+  });
+  Array.prototype.forEach.call(document.querySelectorAll('#themeSeg .chip'), function (c) {
+    c.addEventListener('click', function () { theme = c.dataset.theme; applyLook(); syncPatterns(); syncToggles(); persist(); });
+  });
+  Array.prototype.forEach.call(document.querySelectorAll('#fsSeg .chip'), function (c) {
+    c.addEventListener('click', function () { fsKey = c.dataset.fs; applyLook(); syncToggles(); persist(); });
+  });
+  $('rowMotion').addEventListener('click', function () { RM = !RM; rmPref = RM; applyLook(); syncToggles(); persist(); });
+  try { matchMedia('(prefers-color-scheme: light)').addEventListener('change', function () { if (theme === 'auto') { applyLook(); syncPatterns(); } }); } catch (e) {}
+  document.addEventListener('keydown', function (e) {
+    if (e.code === 'Space' && mode === 'breathe' && !openEl && (e.target === document.body || e.target === document.documentElement)) { e.preventDefault(); btnStart.click(); }
+  });
+  $('rowBell').addEventListener('click', function () { bell = !bell; syncToggles(); persist(); if (bell) { ensureAudio(); bellTone(); } });
+  Array.prototype.forEach.call(document.querySelectorAll('#ambSeg .chip'), function (c) {
+    c.addEventListener('click', function () { ambient = c.dataset.amb; syncToggles(); persist(); ensureAudio(); syncAmbient(); });
+  });
+  Array.prototype.forEach.call(document.querySelectorAll('#goalSeg .chip'), function (c) {
+    c.addEventListener('click', function () { goal = +c.dataset.goal; syncToggles(); persist(); });
+  });
+  $('rowVoice').addEventListener('click', function () {
+    if (!('speechSynthesis' in window)) return;
+    voice = !voice; syncToggles(); persist();
+    if (voice) { speak(T('p_in')); } else { try { speechSynthesis.cancel(); } catch (e) {} }
+  });
+  try { if (window.speechSynthesis) speechSynthesis.addEventListener('voiceschanged', syncToggles); } catch (e) {}
+  function setLang(l) { lang = l; langChosen = true; applyLang(); persist(); }
+  btnLang.addEventListener('click', function () { setLang(LANGS[(LANGS.indexOf(lang) + 1) % LANGS.length]); });
+  langBtns.forEach(function (b) { b.addEventListener('click', function () { setLang(b.dataset.lang); }); });
+
+  /* ---------- sheets (guide, stats, settings) ---------- */
+  var sheets = Array.prototype.slice.call(document.querySelectorAll('.sheet')), appEl = $('app'), lastFocus = null, openEl = null;
+  function openSheet(el) {
+    if (openEl) return;
+    pauseNow(); lastFocus = document.activeElement; openEl = el; el.hidden = false;
+    try { appEl.inert = true; } catch (e) {}
+    var c = el.querySelector('.card'); c.scrollTop = 0;
+    try { c.focus({ preventScroll: true }); } catch (e) { c.focus(); }
+  }
+  function setGuideBtn(onb) { var b = $('closeGuide'); b.dataset.i18n = onb ? 'nextPg' : 'gotIt'; b.textContent = T(onb ? 'nextPg' : 'gotIt'); }
+  function showGuideStep() { $('stepTag').hidden = false; $('sheet').classList.add('page'); setGuideBtn(true); openSheet($('sheet')); }
+  function closeSheet() {
+    if (!openEl) return;
+    var el = openEl; openEl = null; el.hidden = true;
+    try { appEl.inert = false; } catch (e) {}
+    var onb = false;
+    if (el.id === 'sheet') { $('stepTag').hidden = true; el.classList.remove('page'); setGuideBtn(false); if (!seen) { seen = true; onb = true; persist(); } }
+    if (onb) { openSheet($('pick')); return; }   // page 3: pick an exercise
+    if (lastFocus && lastFocus.focus) lastFocus.focus();
+  }
+  sheets.forEach(function (el) {
+    el.addEventListener('click', function (e) { if (e.target === el && !el.hasAttribute('data-lock')) closeSheet(); });
+    el.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') { if (!el.hasAttribute('data-lock')) closeSheet(); return; }
+      if (e.key !== 'Tab') return;
+      var f = Array.prototype.filter.call(el.querySelectorAll('button'), function (b) { return !b.hidden && !b.disabled; });
+      if (!f.length) return;
+      var first = f[0], lastEl = f[f.length - 1];
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); lastEl.focus(); }
+      else if (!e.shiftKey && document.activeElement === lastEl) { e.preventDefault(); first.focus(); }
+    });
+    Array.prototype.forEach.call(el.querySelectorAll('[data-close]'), function (b) { b.addEventListener('click', closeSheet); });
+  });
+  btnHelp.addEventListener('click', function () { openSheet($('sheet')); });
+  btnSet.addEventListener('click', function () { syncToggles(); openSheet($('setSheet')); });
+  $('introBtn').addEventListener('click', function () {
+    closeSheet();
+    Array.prototype.forEach.call($('welcome').querySelectorAll('.langopt'), function (b) { b.classList.toggle('rec', b.dataset.lang === lang); });
+    openSheet($('welcome'));
+  });
+  /* ---------- install prompt + offline cache (only where the page is served with a manifest) ---------- */
+  var deferredInstall = null, installBtn = $('installBtn');
+  window.addEventListener('beforeinstallprompt', function (e) { e.preventDefault(); deferredInstall = e; if (installBtn) installBtn.hidden = false; });
+  if (installBtn) installBtn.addEventListener('click', function () {
+    if (!deferredInstall) return;
+    deferredInstall.prompt(); deferredInstall = null; installBtn.hidden = true;
+  });
+  if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol) && document.querySelector('link[rel="manifest"]')) {
+    window.addEventListener('load', function () { try { navigator.serviceWorker.register('sw.js').catch(function () {}); } catch (e) {} });
+  }
+
+  /* ---------- Let it float (gStep 0 intro, 1..5 steps, 6 finished); everything stays in memory ---------- */
+  var mode = 'breathe', gStep = 0, floated = 0;
+  function waveH(x, z, s) { return 0.03 * Math.sin(x * 1.3 - s * 1.1) + 0.02 * Math.sin(z * 2.1 + x * 0.7 + s * 0.8); }
+  function addLeaf(mine, x0) {
+    if (!leafGeo) return;
+    var lf = null;
+    for (var i = 0; i < leaves.length; i++) if (!leaves[i].on) { lf = leaves[i]; break; }
+    if (!lf) {
+      if (leaves.length >= 24) return;
+      var m = new THREE.Mesh(leafGeo, new THREE.MeshStandardMaterial({ side: THREE.DoubleSide, roughness: 0.85, envMapIntensity: 0.15 }));
+      m.castShadow = true; stream.add(m); lf = { m: m }; leaves.push(lf);
+    }
+    lf.on = true; lf.mine = mine; lf.x = x0; lf.z = mine ? 0.15 : (Math.random() - 0.5) * 2.2;
+    lf.sp = mine ? 0.42 : 0.34 + Math.random() * 0.14; lf.rot = Math.random() * 6.28; lf.spin = (Math.random() - 0.5) * 0.5;
+    lf.s = mine ? 0.78 : 0.46 + Math.random() * 0.16; lf.pop = mine ? 0 : 1;
+    lf.m.material.color.setHex(mine ? 0xffa45c : LEAF_COLS[Math.floor(Math.random() * 4)]);
+    lf.m.material.emissive.setHex(mine ? 0xff9a4d : 0x000000); lf.m.material.emissiveIntensity = mine ? 0.4 : 0;
+    lf.m.visible = true;
+  }
+  function floatVisuals(dt) {
+    var s = clockT;
+    if (!RM) {
+      var a = water.geometry.attributes.position, arr = a.array;
+      for (var i = 0; i < arr.length; i += 3) arr[i + 1] = waveH(waterBase[i], waterBase[i + 2], s);
+      a.needsUpdate = true; water.geometry.computeVertexNormals();
+    }
+    spawnT -= dt;
+    if (spawnT <= 0) { addLeaf(false, -9); spawnT = 6 + Math.random() * 4; }
+    leaves.forEach(function (l) {
+      if (!l.on) return;
+      l.x += l.sp * dt; l.rot += l.spin * dt; l.pop = Math.min(1, l.pop + dt * 1.8);
+      var k = 1 - Math.pow(1 - l.pop, 3);
+      l.m.position.set(l.x, 0.12 + (RM ? 0 : waveH(l.x, l.z, s)), l.z + Math.sin(s * 0.5 + l.x) * 0.06);
+      l.m.rotation.set(0, l.rot, 0); l.m.scale.setScalar(l.s * k);
+      if (l.x > 9.5) { l.on = false; l.m.visible = false; }
+    });
+    blobMat.opacity = 0; ringMat.opacity = 0;
+    keyLight.color.copy(warm); keyLight.intensity = 1.15;
+    rimLight.color.copy(curColor); rimLight.intensity = 1.0;
+    pointLight.color.copy(curColor); pointLight.position.set(0, 1.6, 1.2); pointLight.intensity = 0.3;
+    fillLight.intensity = 0.36;
+  }
+  var EX = { senses: { p: 'ss_', n: 5, col: '#FFB38A' }, float: { p: 'g_', n: 5, col: '#8FD9A8' }, scan: { p: 'sc_', n: 6, col: '#B7A4F2' }, good: { p: 'gt_', n: 4, col: '#FFC46B' } };
+  function X(k) { return T(EX[mode].p + k); }
+  function ez(dt, k) { return 1 - Math.exp(-dt * k); }
+  function scanVisuals(dt) {
+    var br = RM ? 0 : Math.sin(clockT * Math.PI / 5), n = EX.scan.n, r = gStep >= 1 && gStep <= n ? gStep - 1 : -1, done = gStep > n;
+    var ty = r >= 0 ? SCAN_Y[r] : (done ? 1.3 : 0.1), tr = r >= 0 ? SCAN_R[r] : (done ? 0.95 : 0.5);
+    scanRing.position.y += (ty - scanRing.position.y) * ez(dt, 3);
+    scanRing.scale.setScalar(scanRing.scale.x + (tr - scanRing.scale.x) * ez(dt, 3));
+    scanRing.material.opacity = gStep === 0 ? 0.35 : 0.85;
+    bodyParts.forEach(function (m) {
+      var on = done || m.userData.r === r, past = r >= 0 && m.userData.r < r;
+      m.material.emissive.copy(C_WARM).multiplyScalar(on ? (done ? 0.1 : 0.28) + 0.08 * br : 0);
+      m.material.color.lerp(past || done ? C_CALM : C_SKIN, 0.08);
+    });
+    blob.scale.setScalar(1.6); blobMat.opacity = 0.5; ringMat.color.copy(curColor); ringMat.opacity = 0.15;
+    keyLight.color.copy(warm); keyLight.intensity = 1.3;
+    rimLight.color.copy(curColor); rimLight.intensity = 1.0;
+    pointLight.color.copy(curColor); pointLight.position.set(0, scanRing.position.y, 0.9); pointLight.intensity = 0.5;
+    fillLight.intensity = 0.34;
+  }
+  function sensesVisuals(dt) {
+    var br = RM ? 0 : Math.sin(clockT * Math.PI / 5), n = EX.senses.n, done = gStep > n;
+    stones.forEach(function (m, i) {
+      var cur = gStep >= 1 && gStep <= n && i === gStep - 1, past = done || (gStep >= 1 && i < gStep - 1);
+      m.material.color.lerp(cur ? C_WARM : (past ? C_CALM : C_STONE), 0.08);
+      m.material.emissive.copy(C_WARM).multiplyScalar(cur ? 0.25 + 0.12 * br : (done ? 0.08 + 0.05 * br : 0));
+      m.position.y = m.userData.y * (1 + 0.012 * br);
+    });
+    blob.scale.setScalar(2.4); blobMat.opacity = 0.55; ringMat.color.copy(curColor); ringMat.opacity = 0.18;
+    keyLight.color.copy(warm); keyLight.intensity = 1.45 + 0.15 * br;
+    rimLight.color.copy(curColor); rimLight.intensity = 1.1;
+    pointLight.color.copy(curColor); pointLight.position.set(0, 2.0, 1.2); pointLight.intensity = 0.35 + 0.15 * br;
+    fillLight.intensity = 0.32;
+  }
+  function goodVisuals(dt) {
+    var br = RM ? 0 : Math.sin(clockT * Math.PI / 5), lit = Math.min(gStep, 3), all = gStep >= 4, sum = 0;
+    lampM.forEach(function (m, i) {
+      var cur = gStep >= 1 && gStep <= 3 && i === gStep - 1, k = i < lit ? (cur ? 1.25 : 0.8) + 0.15 * br : 0.04;
+      m.material.emissiveIntensity += (k - m.material.emissiveIntensity) * ez(dt, 3); sum += m.material.emissiveIntensity;
+      m.userData.cy += (m.userData.y + (all ? 0.3 : 0) - m.userData.cy) * ez(dt, 2);
+      m.position.y = m.userData.cy + (RM ? 0 : Math.sin(clockT * 0.8 + i * 2) * 0.06);
+    });
+    blob.scale.setScalar(2.6); blobMat.opacity = 0.35; ringMat.color.copy(curColor); ringMat.opacity = 0.15;
+    keyLight.color.copy(warm); keyLight.intensity = 1.2;
+    rimLight.color.copy(curColor); rimLight.intensity = 0.9;
+    pointLight.color.copy(C_GOLD); pointLight.position.set(0, 1.2, 0.8); pointLight.intensity = 0.15 + 0.3 * sum;
+    fillLight.intensity = 0.34;
+  }
+  function gReadout() {
+    var n = EX[mode].n; setText(elCount, gStep > n ? '\u2713' : (mode === 'senses' && gStep >= 1 ? String(6 - gStep) : ''));
+    if (gStep === 0) { setText(elPhase, X('intro_t')); setText(elHint, X('intro_p')); }
+    else if (gStep <= n) { var st = X('steps')[gStep - 1]; setText(elPhase, st[0]); setText(elHint, st[1]); }
+    else { setText(elPhase, X('end_t')); setText(elHint, X('end_p')); }
+  }
+  function gSync() {
+    var g = mode !== 'breathe';
+    document.body.classList.toggle('mode-guided', g);
+    $('bPanel').hidden = g; $('gPanel').hidden = !g;
+    Array.prototype.forEach.call(document.querySelectorAll('#modes .chip'), function (c) { c.setAttribute('aria-checked', String(c.dataset.mode === mode)); });
+    $('appTitle').textContent = g ? X('title') : T('title');
+    if (!g) return;
+    var n = EX[mode].n, inStep = gStep >= 1 && gStep <= n, fl = mode === 'float', leafOn = fl && inStep && gStep >= 3;
+    setText(elEyebrow, inStep ? (gStep + ' / ' + n) : X('title'));
+    var pg = $('gProg');
+    if (pg.children.length !== n) { pg.innerHTML = new Array(n + 1).join('<i></i>'); pg.style.gridTemplateColumns = 'repeat(' + n + ', 1fr)'; }
+    Array.prototype.forEach.call(pg.children, function (b, i) { b.classList.toggle('on', gStep > 0 && i < gStep); });
+    $('gTip').textContent = gStep === 0 ? T('g_breath') : (inStep ? (fl ? (leafOn ? T('g_hint') : '') : X('hint')) : '');
+    $('gLeaf').hidden = !leafOn; $('gLeafLbl').textContent = T('g_leaf');
+    $('gCount').textContent = fl && floated && gStep >= 3 ? T('g_count')(floated) : '';
+    var back = $('gBack');
+    back.hidden = gStep === 0; back.textContent = gStep > n ? T('g_toB') : T('g_back');
+    $('gNext').textContent = gStep === 0 ? T('g_start') : (gStep > n ? T('g_again') : (gStep === n ? T('g_finish') : T('g_next')));
+    $('gNote').innerHTML = T('g_foot');
+    gReadout();
+  }
+  function gGo(s) {
+    var n = EX[mode].n, was = gStep;
+    gStep = Math.max(0, Math.min(n + 1, s)); gSync(); announce(elPhase.textContent);
+    if (gStep > n && was <= n) { celebrate(); buzz([120, 80, 120]); if (bell) { ensureAudio(); bellTone(); } }
+  }
+  function setMode(m) {
+    if (m === mode) return;
+    if (m !== 'breathe' && state !== 'idle') { if (amb) stopAmb(1); toIdle(); }
+    mode = m; gStep = 0; floated = 0;
+    if (m !== 'breathe') setPhaseColor(EX[m].col); else { setPhaseColor(idleColor()); syncPatterns(); }
+    gSync(); announce(m !== 'breathe' ? X('title') : T('title'));
+  }
+  Array.prototype.forEach.call(document.querySelectorAll('#pick .pk'), function (c) { c.addEventListener('click', function () { closeSheet(); setMode(c.dataset.mode); buzz([15]); var t = document.querySelector('#modes .chip[data-mode="' + c.dataset.mode + '"]'); if (t) t.focus({ preventScroll: true }); }); });
+  Array.prototype.forEach.call(document.querySelectorAll('#modes .chip'), function (c) { c.addEventListener('click', function () { setMode(c.dataset.mode); }); });
+  $('gNext').addEventListener('click', function () { var n = EX[mode].n; if (gStep > n) floated = 0; gGo(gStep > n ? 1 : gStep + 1); });
+  $('gBack').addEventListener('click', function () { if (gStep > EX[mode].n) setMode('breathe'); else gGo(gStep - 1); });
+  $('gLeaf').addEventListener('click', function () {
+    addLeaf(true, -1.6); floated++; buzz([15]);
+    $('gCount').textContent = T('g_count')(floated);
+  });
+  document.addEventListener('keydown', function (e) {
+    if (mode === 'breathe' || openEl) return;
+    if (e.key === 'ArrowRight' && gStep <= EX[mode].n) gGo(gStep + 1);
+    else if (e.key === 'ArrowLeft' && gStep > 0) gGo(gStep - 1);
+  });
+
+  /* ---------- main loop ---------- */
+  var last = performance.now();
+  function frame(now) {
+    var dt = Math.min(0.5, Math.max(0, (now - last) / 1000)); last = now;
+
+    if (state === 'ready') {
+      readyLeft -= dt;
+      if (readyLeft <= 0) { state = 'running'; t = 0; lastPhase = -1; syncStartButton(); bellTone(); }
+    } else if (state === 'running') {
+      t += dt;
+      if (t >= duration) finish();
+    } else if (state === 'rest') {
+      restLeft -= dt;
+      if (restLeft <= 25 && amb && !amb.fade) { amb.fade = 1; amb.g.gain.cancelScheduledValues(audio.currentTime); amb.g.gain.setValueAtTime(amb.g.gain.value, audio.currentTime); amb.g.gain.linearRampToValueAtTime(0.0001, audio.currentTime + Math.max(1, restLeft)); }
+      if (restLeft <= 0) { stopAmb(0.3); bellTone(true); announce(T('restEnd')); toIdle(); }
+    } else if (state === 'done' && amb && now - doneAt > 12000) stopAmb(4);
+    if (state === 'running') {
+      var k = locate(t).k;
+      if (k !== lastPhase) { lastPhase = k; onPhaseChange(k); }
+    }
+    render();
+    updateVisuals(dt);
+    requestAnimationFrame(frame);
+  }
+
+  applyLook(); buildSeq(); buildPills(); syncToggles(); setPhaseColor(idleColor());
+  applyLang();
+  glOK = initGL();
+  if (!glOK) document.body.classList.add('no-gl');
+  if (glOK) {
+    resize();
+    if (window.ResizeObserver) new ResizeObserver(resize).observe(stage); else window.addEventListener('resize', resize);
+  }
+  document.addEventListener('visibilitychange', function () { if (document.hidden) pauseNow(); else syncWake(); });
+  Array.prototype.forEach.call($('welcome').querySelectorAll('.langopt'), function (b) {
+    b.classList.toggle('rec', b.dataset.lang === lang);
+    b.addEventListener('click', function () {
+      setLang(b.dataset.lang); closeSheet();
+      showGuideStep();   // page 2: how to use
+    });
+  });
+  if (!seen) {
+    if (!langChosen) openSheet($('welcome'));              // page 1: language
+    else showGuideStep();
+  }
+  requestAnimationFrame(function () { var sel = pbtns.filter(function (b) { return b.dataset.p === pattern; })[0]; if (sel) centerCard(sel); });
+  requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>
