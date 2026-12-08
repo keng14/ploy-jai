@@ -328,7 +328,7 @@ h1 { margin: 2px 0 0; font-family: var(--font-display); font-weight: 500; font-s
   --bg: #EEF2FB; --surface: rgba(255,255,255,.94); --card: #FFFFFF; --ink: #17204A; --ink-dim: #4A5478;
   --line: rgba(23,32,74,.22); --line2: rgba(23,32,74,.56);
   --f1: rgba(47,91,234,.05); --f2: rgba(47,91,234,.09); --f3: rgba(47,91,234,.16); --f4: rgba(23,32,74,.3);
-  --pri: #2A55D9; --on-pri: #FFFFFF; --on-ink: #FFFFFF; --on-ink-dim: #D5DCF5;
+  --pri: #2A55D9; --on-pri: #FFFFFF; --gc: var(--pri); --on-gc: var(--on-pri); --on-ink: #FFFFFF; --on-ink-dim: #D5DCF5;
   --focus: #1C3FB0; --stage: #1F2C63; --stage-rgb: 31,44,99; --shadow: 0 8px 24px rgba(42,85,217,.12);
   --app-bg: radial-gradient(120% 55% at 100% 0%, rgba(255,186,170,.45), transparent 60%), radial-gradient(90% 50% at 0% 100%, rgba(196,180,255,.35), transparent 60%), linear-gradient(165deg, #E7EEFD, #EEF0FB 50%, #F2ECFA);
 }
@@ -376,6 +376,11 @@ html, body { background: var(--bg); }
 :root[data-fs="l"] .pki, :root[data-fs="xl"] .pki { width: 48px; height: 48px; align-self: start; }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; } }
 :root[data-motion="reduce"] *, :root[data-motion="reduce"] *::before, :root[data-motion="reduce"] *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; }
+/* focus mode: while an exercise runs, the other exercises step aside */
+body.focus #modes { display: none; }
+.gexit { display: none; justify-self: end; align-items: center; gap: 6px; padding: 0 14px; min-height: 44px; font-weight: 600; }
+.gexit svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; }
+body.focus .gexit { display: inline-flex; }
 </style>
 </head>
 <body>
@@ -464,6 +469,7 @@ html, body { background: var(--bg); }
       </div>
       </div>
       <div class="gpanel" id="gPanel" hidden>
+        <button class="ghost gexit" id="gExit" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg><span data-i18n="g_exit"></span></button>
         <div class="gprog" id="gProg" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
         <p class="gtip" id="gTip"></p>
         <button class="leafbtn" id="gLeaf" type="button" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4C9 4 4 9 4 16c0 1.4.3 2.6.8 3.6L3.5 21l1.2 1.1 1.4-1.4c1 .5 2.2.8 3.4.8C17 21.5 20 13 20 4zM7.6 17.7c2.2-4 5.3-7.3 9.2-9.6-3.4 2.9-6.1 6.1-8 9.9z"/></svg><span id="gLeafLbl"></span></button>
@@ -752,7 +758,7 @@ html, body { background: var(--bg); }
         ['ปล่อยให้ลอยไป', 'ไม่ต้องเร่งหรือผลักใบไม้ ถ้าความคิดเดิมกลับมา ก็วางบนใบใหม่ได้ ถ้าเผลอคิดตาม แค่กลับมามองลำธาร ไม่เป็นไรเลย'],
         ['อยู่กับลำธาร', 'ทำต่อตามสบายอีก 1-2 นาที ปล่อยทีละความคิด แล้วแตะ "เสร็จแล้ว" เมื่อพร้อม']],
       g_hint: 'นึกความคิดไว้ในใจ ไม่ต้องพิมพ์', g_leaf: 'วางความคิดบนใบไม้', g_count: function (n) { return 'ปล่อยไปแล้ว ' + n + ' ใบ'; },
-      g_next: 'ถัดไป', g_finish: 'เสร็จแล้ว', g_back: 'ย้อนกลับ',
+      g_next: 'ถัดไป', g_finish: 'เสร็จแล้ว', g_back: 'ย้อนกลับ', g_exit: 'ออกจากแบบฝึก',
       g_end_t: 'ทำได้ดีมาก', g_end_p: 'ความคิดมาแล้วก็ไป เหมือนใบไม้บนน้ำ เราไม่จำเป็นต้องเชื่อหรือทำตามทุกความคิด กลับมาฝึกได้ทุกเมื่อ',
       g_again: 'ทำอีกครั้ง', g_toB: 'ฝึกหายใจต่อ',
       g_foot: 'แบบฝึกนี้ช่วยผ่อนคลายเบื้องต้น ไม่ใช่การวินิจฉัยหรือการรักษา ถ้ารู้สึกแย่มากหรือคิดทำร้ายตัวเอง โทรสายด่วนสุขภาพจิต <b>1323</b> (ฟรี 24 ชม.) หรือเหตุฉุกเฉิน <b>1669</b> · แอปนี้ไม่เก็บข้อมูลใดๆ',
@@ -770,7 +776,7 @@ html, body { background: var(--bg); }
         ['Let it drift', 'Don\u2019t hurry or push the leaf. If the same thought comes back, place it on a new leaf. If you get caught up in a thought, just come back to the stream. That\u2019s fine.'],
         ['Stay with the stream', 'Keep going for another minute or two, one thought at a time, then tap \u201cDone\u201d when you\u2019re ready.']],
       g_hint: 'Keep the thought in your mind. No need to type it.', g_leaf: 'Put a thought on a leaf', g_count: function (n) { return n + (n === 1 ? ' leaf' : ' leaves') + ' floated away'; },
-      g_next: 'Next', g_finish: 'Done', g_back: 'Back',
+      g_next: 'Next', g_finish: 'Done', g_back: 'Back', g_exit: 'Leave exercise',
       g_end_t: 'Well done', g_end_p: 'Thoughts come and go, like leaves on water. You don\u2019t have to believe or act on every thought. Come back any time.',
       g_again: 'Do it again', g_toB: 'Go to breathing',
       g_foot: 'This exercise offers basic relief. It is not a diagnosis or treatment. If you feel very distressed or think about harming yourself, call the Thailand mental health hotline <b>1323</b> (free, 24 hours) or emergency <b>1669</b>. Outside Thailand, call your local emergency number. · This app stores no data.',
@@ -788,7 +794,7 @@ html, body { background: var(--bg); }
         ['让它漂走', '不必催促或推动叶子。同一个念头回来了，就放上新的一片叶子。如果不小心跟着念头走了，回到小溪就好，没关系。'],
         ['陪着小溪', '按自己的节奏再做一两分钟，一次一个念头，准备好了就点“完成”。']],
       g_hint: '把念头放在心里就好，不需要打字。', g_leaf: '把念头放上叶子', g_count: function (n) { return '已漂走 ' + n + ' 片叶子'; },
-      g_next: '下一步', g_finish: '完成', g_back: '返回',
+      g_next: '下一步', g_finish: '完成', g_back: '返回', g_exit: '退出练习',
       g_end_t: '做得很好', g_end_p: '念头来了又走，就像水上的叶子。你不必相信或跟随每一个念头。随时都可以回来。',
       g_again: '再做一次', g_toB: '去做呼吸练习',
       g_foot: '本练习仅用于初步放松，不是诊断或治疗。如果感到非常难受或有伤害自己的念头，请拨打泰国心理健康热线 <b>1323</b>（24 小时免费）或急救电话 <b>1669</b>；在泰国以外，请拨打当地紧急电话。· 本应用不保存任何数据。',
@@ -1162,7 +1168,7 @@ html, body { background: var(--bg); }
     document.body.classList.toggle('resting', state === 'rest');
     setText(lblStart, label);
     icoStart.firstElementChild.setAttribute('d', icon);
-    syncWake(); syncAmbient();
+    syncWake(); syncAmbient(); if (typeof syncFocus === 'function') syncFocus();
   }
   function buildGuideList() {
     var ul = $('plist'); ul.innerHTML = '';
@@ -1990,12 +1996,17 @@ html, body { background: var(--bg); }
     else if (gStep <= n) { var st = X('steps')[gStep - 1]; setText(elPhase, st[0]); setText(elHint, st[1]); }
     else { setText(elPhase, X('end_t')); setText(elHint, X('end_p')); }
   }
+  function syncFocus() {
+    var on = mode === 'breathe' ? (state === 'ready' || state === 'running' || state === 'paused' || state === 'rest') : (gStep >= 1 && gStep <= EX[mode].n);
+    document.body.classList.toggle('focus', on);
+  }
   function gSync() {
     var g = mode !== 'breathe';
     document.body.classList.toggle('mode-guided', g);
     $('bPanel').hidden = g; $('gPanel').hidden = !g;
     Array.prototype.forEach.call(document.querySelectorAll('#modes .chip'), function (c) { c.setAttribute('aria-checked', String(c.dataset.mode === mode)); });
     $('appTitle').textContent = g ? X('title') : T('title');
+    syncFocus();
     if (!g) return;
     var n = EX[mode].n, inStep = gStep >= 1 && gStep <= n, fl = mode === 'float', leafOn = fl && inStep && gStep >= 3;
     setText(elEyebrow, inStep ? (gStep + ' / ' + n) : X('title'));
@@ -2027,6 +2038,7 @@ html, body { background: var(--bg); }
   Array.prototype.forEach.call(document.querySelectorAll('#pick .pk'), function (c) { c.addEventListener('click', function () { closeSheet(); setMode(c.dataset.mode); buzz([15]); var t = document.querySelector('#modes .chip[data-mode="' + c.dataset.mode + '"]'); if (t) t.focus({ preventScroll: true }); }); });
   Array.prototype.forEach.call(document.querySelectorAll('#modes .chip'), function (c) { c.addEventListener('click', function () { setMode(c.dataset.mode); }); });
   $('gNext').addEventListener('click', function () { var n = EX[mode].n; if (gStep > n) floated = 0; gGo(gStep > n ? 1 : gStep + 1); });
+  $('gExit').addEventListener('click', function () { gGo(0); });
   $('gBack').addEventListener('click', function () { if (gStep > EX[mode].n) setMode('breathe'); else gGo(gStep - 1); });
   $('gLeaf').addEventListener('click', function () {
     addLeaf(true, -1.6); floated++; buzz([15]); sfxDrop();
