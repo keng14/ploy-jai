@@ -61,6 +61,9 @@ h1 { margin: 2px 0 0; font-family: var(--font-display); font-weight: 500; font-s
   transition: background-color .2s, color .2s, border-color .2s, transform .15s; }
 .icon-btn svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
 .icon-btn[aria-pressed="true"] { color: var(--ink); background: var(--f2); border-color: var(--line2); }
+#sndBtn .on, #sndBtn[aria-pressed="true"] .off { display: none; } #sndBtn[aria-pressed="true"] .on { display: inline; }
+#sndBtn[aria-pressed="true"] { color: var(--on-gc); background: var(--gc); border-color: var(--gc); }
+.vol { width: 100%; accent-color: var(--gc); height: 32px; }
 .icon-btn:active { transform: scale(.94); }
 .icon-btn.txt { font-size: calc(13px * var(--fs, 1)); font-weight: 600; letter-spacing: .02em; color: var(--ink); }
 
@@ -322,6 +325,9 @@ h1 { margin: 2px 0 0; font-family: var(--font-display); font-weight: 500; font-s
     </div>
     <div class="tools">
       <button class="icon-btn txt" id="langBtn" type="button">TH</button>
+      <button class="icon-btn" id="sndBtn" type="button" aria-pressed="false" data-i18n-aria="sndAria">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path class="on" d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/><path class="off" d="M16 9.5l5 5M21 9.5l-5 5"/></svg>
+      </button>
       <button class="icon-btn" id="helpBtn" type="button" data-i18n-aria="helpAria">
         <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.6 9.4a2.5 2.5 0 1 1 3.6 2.2c-.8.5-1.2 1-1.2 1.9"/><path d="M12 16.8h.01"/></svg>
       </button>
@@ -476,6 +482,7 @@ h1 { margin: 2px 0 0; font-family: var(--font-display); font-weight: 500; font-s
       <button class="row" id="rowBell" type="button" role="switch" aria-checked="false"><span><b data-i18n="bellTitle"></b><small data-i18n="bellDesc"></small></span><span class="sw" aria-hidden="true"></span></button>
     </div>
     <p class="tip" id="voiceNote" hidden data-i18n="voiceNone"></p>
+    <div class="grp"><h3 data-i18n="volTitle"></h3><input class="vol" id="vol" type="range" min="0" max="100" value="45" data-i18n-aria="volTitle"></div>
     <div class="grp"><h3 data-i18n="ambTitle"></h3>
       <div class="seg c3" id="ambSeg" role="radiogroup" data-i18n-aria="ambTitle">
         <button class="chip" type="button" role="radio" aria-checked="true" data-amb="off"></button>
@@ -529,7 +536,7 @@ h1 { margin: 2px 0 0; font-family: var(--font-display); font-weight: 500; font-s
       p_in2: 'สูดเพิ่ม', h_in2: 'สูดอีกนิดทางจมูก', s_in2: 'สูดเพิ่ม', p_sit: 'นั่งสมาธิ', h_sit: 'สังเกตลมหายใจตามธรรมชาติ', s_sit: 'นั่งสมาธิ',
       quietTag: 'ไม่มีลูกนำ', doneQuiet: function (m) { return 'นั่งสมาธิครบ ' + m + ' นาที ขอบคุณที่ให้เวลากับตัวเอง'; },
       customHint: 'ปรับวินาทีแต่ละช่วง · 0 = ข้ามช่วงนั้น',
-      ambTitle: 'เสียงบรรยากาศ', ambOff: 'ปิด', ambRain: 'ฝน', ambWaves: 'คลื่น', ambStream: 'ลำธาร', ambForest: 'ป่า', ambNight: 'กลางคืน',
+      sndAria: 'เปิด/ปิดเสียง', volTitle: 'ระดับเสียง', ambTitle: 'เสียงบรรยากาศ', ambOff: 'ปิด', ambRain: 'ฝน', ambWaves: 'คลื่น', ambStream: 'ลำธาร', ambForest: 'ป่า', ambNight: 'กลางคืน',
       restTitle: 'พักฟังเสียงต่อ', restSound: 'เสียงธรรมชาติ', restMin: function (m) { return 'พัก ' + m + ' นาที'; }, restNote: 'หลับตา ฟังเสียงสบายๆ · ถ้าล็อกหน้าจอ เสียงอาจหยุด', restNow: 'พักฟังเสียง', restHint: 'หายใจตามสบาย ไม่ต้องนับ', restStop: 'หยุด', restEnd: 'พักเสร็จแล้ว',
       bellTitle: 'ระฆังเริ่ม/จบ', bellDesc: 'ตีระฆังเบาๆ ตอนเริ่มและเมื่อครบเวลา',
       goalTitle: 'เป้าหมายต่อวัน', goalOff: 'ปิด', goalNote: 'ดูความคืบหน้าในหน้าสถิติ (ยังไม่มีการแจ้งเตือน)',
@@ -582,7 +589,7 @@ h1 { margin: 2px 0 0; font-family: var(--font-display); font-weight: 500; font-s
       p_in2: 'Sip in', h_in2: 'One more small sip through the nose', s_in2: 'Sip', p_sit: 'Sitting', h_sit: 'Notice your natural breath', s_sit: 'Sit',
       quietTag: 'No guide', doneQuiet: function (m) { return m + ' min of quiet sitting. Thanks for giving yourself the time.'; },
       customHint: 'Seconds per phase · 0 skips that phase',
-      ambTitle: 'Ambient sound', ambOff: 'Off', ambRain: 'Rain', ambWaves: 'Waves', ambStream: 'Stream', ambForest: 'Forest', ambNight: 'Night',
+      sndAria: 'Sound on/off', volTitle: 'Volume', ambTitle: 'Ambient sound', ambOff: 'Off', ambRain: 'Rain', ambWaves: 'Waves', ambStream: 'Stream', ambForest: 'Forest', ambNight: 'Night',
       restTitle: 'Rest and listen', restSound: 'Nature sound', restMin: function (m) { return 'Rest ' + m + ' min'; }, restNote: 'Close your eyes and listen · locking the screen may stop the sound', restNow: 'Resting', restHint: 'Breathe naturally, no counting', restStop: 'Stop', restEnd: 'Rest complete',
       bellTitle: 'Start/end bell', bellDesc: 'A soft bell when you start and when time is up',
       goalTitle: 'Daily goal', goalOff: 'Off', goalNote: 'Track progress in Stats (no reminders yet)',
@@ -635,7 +642,7 @@ h1 { margin: 2px 0 0; font-family: var(--font-display); font-weight: 500; font-s
       p_in2: '再吸', h_in2: '再用鼻子轻吸一口', s_in2: '再吸', p_sit: '静坐', h_sit: '觉察自然的呼吸', s_sit: '静坐',
       quietTag: '无引导', doneQuiet: function (m) { return '静坐 ' + m + ' 分钟。谢谢你给自己这段时间。'; },
       customHint: '设定每步秒数 · 0 表示跳过',
-      ambTitle: '环境音', ambOff: '关', ambRain: '雨声', ambWaves: '海浪', ambStream: '溪流', ambForest: '森林', ambNight: '夏夜',
+      sndAria: '声音开关', volTitle: '音量', ambTitle: '环境音', ambOff: '关', ambRain: '雨声', ambWaves: '海浪', ambStream: '溪流', ambForest: '森林', ambNight: '夏夜',
       restTitle: '继续静听', restSound: '自然声音', restMin: function (m) { return '静听 ' + m + ' 分钟'; }, restNote: '闭上眼睛静静聆听 · 锁屏后声音可能会停止', restNow: '静听中', restHint: '自然呼吸，不用数', restStop: '停止', restEnd: '静听结束',
       bellTitle: '开始/结束钟声', bellDesc: '开始和时间到时轻轻敲钟',
       goalTitle: '每日目标', goalOff: '关', goalNote: '在统计页查看进度（暂无提醒）',
@@ -1102,11 +1109,12 @@ h1 { margin: 2px 0 0; font-family: var(--font-display); font-weight: 500; font-s
   }
 
   /* ---------- feedback: haptics + soft chime ---------- */
-  var audio = null;
+  var audio = null, master = null, snd = false, vol = 0.45;
   function ensureAudio(force) {
     primeVoice();
-    if (!(force || sound || bell || ambient !== 'off') || audio) { if (audio && audio.state === 'suspended') { try { audio.resume(); } catch (e) {} } return; }
+    if (!(force || snd || sound || bell || ambient !== 'off') || audio) { if (audio && audio.state === 'suspended') { try { audio.resume(); } catch (e) {} } return; }
     try { var AC = window.AudioContext || window.webkitAudioContext; if (AC) audio = new AC(); } catch (e) { audio = null; }
+    if (audio) { master = audio.createGain(); master.gain.value = vol; master.connect(audio.destination); }
     if (audio && audio.state === 'suspended') { try { audio.resume(); } catch (e) {} }
   }
   function chime(freq, len) {
@@ -1117,7 +1125,7 @@ h1 { margin: 2px 0 0; font-family: var(--font-display); font-weight: 500; font-s
       g.gain.setValueAtTime(0.0001, now);
       g.gain.exponentialRampToValueAtTime(0.07, now + 0.05);
       g.gain.exponentialRampToValueAtTime(0.0001, now + len);
-      o.connect(g); g.connect(audio.destination); o.start(now); o.stop(now + len + 0.05);
+      o.connect(g); g.connect(master); o.start(now); o.stop(now + len + 0.05);
     } catch (e) {}
   }
   function bellTone(force) {
@@ -1128,7 +1136,7 @@ h1 { margin: 2px 0 0; font-family: var(--font-display); font-weight: 500; font-s
         var o = audio.createOscillator(), g = audio.createGain();
         o.type = 'sine'; o.frequency.value = 293.66 * p[0];
         g.gain.setValueAtTime(0.0001, now); g.gain.exponentialRampToValueAtTime(p[1], now + 0.02); g.gain.exponentialRampToValueAtTime(0.0001, now + p[2]);
-        o.connect(g); g.connect(audio.destination); o.start(now); o.stop(now + p[2] + 0.1);
+        o.connect(g); g.connect(master); o.start(now); o.stop(now + p[2] + 0.1);
       });
     } catch (e) {}
   }
@@ -1141,7 +1149,7 @@ h1 { margin: 2px 0 0; font-family: var(--font-display); font-weight: 500; font-s
   }
   function startAmb(kind) {
     var now = audio.currentTime, g = audio.createGain(), nodes = [], a = { g: g, nodes: nodes, kind: kind, timer: 0 };
-    g.gain.setValueAtTime(0.0001, now); g.gain.linearRampToValueAtTime(1, now + 2.5); g.connect(audio.destination);
+    g.gain.setValueAtTime(0.0001, now); g.gain.linearRampToValueAtTime(1, now + 2.5); g.connect(master);
     function bed(brown, type, freq, q, level, lfoHz, lfoDepth) {
       var src = audio.createBufferSource(), f = audio.createBiquadFilter(), lg = audio.createGain();
       src.buffer = noiseBuf(brown); src.loop = true; f.type = type; f.frequency.value = freq; if (q) f.Q.value = q; lg.gain.value = level;
@@ -1164,7 +1172,17 @@ h1 { margin: 2px 0 0; font-family: var(--font-display); font-weight: 500; font-s
       for (var i = 0; i < 4; i++) { var st = t0 + i * 0.045; e.gain.setValueAtTime(0.02, st); e.gain.setValueAtTime(0, st + 0.022); }
       o.connect(e); e.connect(dst); o.start(t0); o.stop(t0 + 0.25);
     }
-    if (kind === 'rain') { bed(false, 'bandpass', 2600, 0.35, 0.1); bed(true, 'lowpass', 300, 0, 0.06); }
+    function pad(root, notes, level) {   // slow, detuned sine chord through a gentle lowpass
+      var f = audio.createBiquadFilter(), lg = audio.createGain(), lfo = audio.createOscillator(), ld = audio.createGain();
+      f.type = 'lowpass'; f.frequency.value = 900; lg.gain.value = level; f.connect(lg); lg.connect(g);
+      lfo.frequency.value = 0.07; ld.gain.value = level * 0.45; lfo.connect(ld); ld.connect(lg.gain); lfo.start(); nodes.push(lfo);
+      notes.forEach(function (r, i) { [-4, 4].forEach(function (dt) {
+        var o = audio.createOscillator(); o.type = i ? 'sine' : 'triangle'; o.frequency.value = root * r; o.detune.value = dt; o.connect(f); o.start(); nodes.push(o); }); });
+    }
+    if (kind === 'pad') { pad(110, [1, 1.5, 2, 3], 0.022); bed(true, 'lowpass', 350, 0, 0.03); }
+    else if (kind === 'warm') { pad(130.81, [1, 1.25, 1.5, 2], 0.022); bed(true, 'lowpass', 400, 0, 0.025); }
+    else if (kind === 'wind') { bed(false, 'bandpass', 500, 0.8, 0.06, 0.09, 0.05); bed(true, 'lowpass', 300, 0, 0.05); pad(98, [1, 1.5], 0.012); }
+    else if (kind === 'rain') { bed(false, 'bandpass', 2600, 0.35, 0.1); bed(true, 'lowpass', 300, 0, 0.06); }
     else if (kind === 'waves') bed(true, 'lowpass', 700, 0, 0.17, 0.1, 0.1);
     else if (kind === 'stream') { bed(false, 'bandpass', 900, 0.6, 0.11, 2.3, 0.04); bed(false, 'bandpass', 1900, 1.2, 0.055, 3.7, 0.025); bed(true, 'lowpass', 500, 0, 0.08); }
     else if (kind === 'forest') bed(true, 'lowpass', 900, 0, 0.11, 0.07, 0.06);
@@ -1189,10 +1207,37 @@ h1 { margin: 2px 0 0; font-family: var(--font-display); font-weight: 500; font-s
       setTimeout(function () { try { a.g.disconnect(); } catch (e) {} }, (sec + 0.3) * 1000);
     } catch (e) {}
   }
+  var SCENE_SND = { senses: 'forest', float: 'stream', scan: 'wind', good: 'warm' };
+  /* small sound effects (only with the speaker on) */
+  function blip(freq, len, lvl, type, at) {
+    if (!snd || !audio) return;
+    try {
+      var o = audio.createOscillator(), g = audio.createGain(), now = audio.currentTime + (at || 0);
+      o.type = type || 'sine'; o.frequency.value = freq;
+      g.gain.setValueAtTime(0.0001, now); g.gain.exponentialRampToValueAtTime(lvl, now + 0.012); g.gain.exponentialRampToValueAtTime(0.0001, now + len);
+      o.connect(g); g.connect(master); o.start(now); o.stop(now + len + 0.05);
+    } catch (e) {}
+  }
+  var PENTA = [392, 440, 523.25, 587.33, 659.25, 783.99, 880];
+  function sfxTap() { blip(660, 0.08, 0.03); }
+  function sfxStep(i) { blip(PENTA[Math.min(i, PENTA.length - 1)], 0.9, 0.05); blip(PENTA[Math.min(i, PENTA.length - 1)] * 2, 0.5, 0.012, 'sine', 0.02); }
+  function sfxDone() { [523.25, 659.25, 783.99, 1046.5].forEach(function (f, i) { blip(f, 1.6, 0.045, 'sine', i * 0.12); }); if (snd) bellTone(true); }
+  function sfxDrop() {   // water plip: a quick downward sine sweep
+    if (!snd || !audio) return;
+    try { var o = audio.createOscillator(), g = audio.createGain(), now = audio.currentTime;
+      o.frequency.setValueAtTime(1400, now); o.frequency.exponentialRampToValueAtTime(420, now + 0.12);
+      g.gain.setValueAtTime(0.0001, now); g.gain.exponentialRampToValueAtTime(0.05, now + 0.01); g.gain.exponentialRampToValueAtTime(0.0001, now + 0.25);
+      o.connect(g); g.connect(master); o.start(now); o.stop(now + 0.3); } catch (e) {}
+  }
+  function setSnd(on) {
+    snd = on; sound = on; $('sndBtn').setAttribute('aria-pressed', String(on)); syncToggles();
+    if (on) { ensureAudio(true); sfxStep(2); }
+    syncAmbient();
+  }
   function syncAmbient() {
     if (state === 'done' || !audio) return;   // the session's sound keeps going after the finish; frame() fades it out unless a rest starts
-    var kind = state === 'rest' ? restSnd : ambient;
-    var want = state === 'rest' || (kind !== 'off' && (state === 'ready' || state === 'running'));
+    var kind = state === 'rest' ? restSnd : !snd ? ambient : mode === 'breathe' ? (ambient !== 'off' ? ambient : 'pad') : SCENE_SND[mode];
+    var want = !document.hidden && (state === 'rest' || (kind !== 'off' && (snd || state === 'ready' || state === 'running')));
     if (amb && (!want || amb.kind !== kind)) stopAmb();
     if (want && !amb) {
       try { if (audio.state === 'suspended') audio.resume(); amb = startAmb(kind); } catch (e) { amb = null; }
@@ -1683,6 +1728,9 @@ h1 { margin: 2px 0 0; font-family: var(--font-display); font-weight: 500; font-s
       persist();
     });
   });
+  $('sndBtn').addEventListener('click', function () { setSnd(!snd); });
+  $('vol').addEventListener('input', function () { vol = this.value / 100; if (master) master.gain.setTargetAtTime(vol * vol / 0.45, audio.currentTime, 0.05); });
+  document.addEventListener('visibilitychange', function () { if (!audio) return; if (document.hidden) { stopAmb(0.2); try { audio.suspend(); } catch (e) {} } else { try { audio.resume(); } catch (e) {} syncAmbient(); } });
   $('rowHaptic').addEventListener('click', function () { haptics = !haptics; syncToggles(); persist(); buzz([15]); });
   $('rowSound').addEventListener('click', function () {
     sound = !sound; syncToggles(); persist();
@@ -1887,12 +1935,13 @@ h1 { margin: 2px 0 0; font-family: var(--font-display); font-weight: 500; font-s
   function gGo(s) {
     var n = EX[mode].n, was = gStep;
     gStep = Math.max(0, Math.min(n + 1, s)); gSync(); announce(elPhase.textContent);
-    if (gStep > n && was <= n) { celebrate(); buzz([120, 80, 120]); if (bell) { ensureAudio(); bellTone(); } }
+    if (gStep > n && was <= n) { celebrate(); buzz([120, 80, 120]); if (snd) sfxDone(); else if (bell) { ensureAudio(); bellTone(); } }
+    else if (gStep > was && gStep > 0) sfxStep(gStep - 1); else if (gStep !== was) sfxTap();
   }
   function setMode(m) {
     if (m === mode) return;
     if (m !== 'breathe' && state !== 'idle') { if (amb) stopAmb(1); toIdle(); }
-    mode = m; gStep = 0; floated = 0;
+    mode = m; gStep = 0; floated = 0; sfxTap(); syncAmbient();
     if (m !== 'breathe') setPhaseColor(EX[m].col); else { setPhaseColor(idleColor()); syncPatterns(); }
     gSync(); announce(m !== 'breathe' ? X('title') : T('title'));
   }
@@ -1901,7 +1950,7 @@ h1 { margin: 2px 0 0; font-family: var(--font-display); font-weight: 500; font-s
   $('gNext').addEventListener('click', function () { var n = EX[mode].n; if (gStep > n) floated = 0; gGo(gStep > n ? 1 : gStep + 1); });
   $('gBack').addEventListener('click', function () { if (gStep > EX[mode].n) setMode('breathe'); else gGo(gStep - 1); });
   $('gLeaf').addEventListener('click', function () {
-    addLeaf(true, -1.6); floated++; buzz([15]);
+    addLeaf(true, -1.6); floated++; buzz([15]); sfxDrop();
     $('gCount').textContent = T('g_count')(floated);
   });
   document.addEventListener('keydown', function (e) {

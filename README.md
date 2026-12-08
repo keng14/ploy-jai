@@ -11,6 +11,9 @@ Free calming web app with guided breathing, 5 senses grounding, letting thoughts
 - **Body scan / สแกนร่างกาย**: relax from feet to head
 - **3 good things / ขอบคุณ 3 อย่าง**: recall three good things from today
 
+## Sound
+Tap the speaker button at the top to turn sound on (off by default). Each exercise gets its own soft background (warm pad, forest, stream, wind) plus small effects for steps, leaves and finishing. Volume is in Settings. Everything is synthesised with the Web Audio API, so there are no audio files and it works offline.
+
 ## Privacy and offline
 - Stores nothing: no accounts, no history, no localStorage.
 - Makes no network requests (system fonts, bundled Three.js in `vendor/`).
@@ -21,6 +24,6 @@ Free calming web app with guided breathing, 5 senses grounding, letting thoughts
 - Android (Chrome): menu ⋮, then "Install app"
 
 ## Updating
-Change the files, then bump `CACHE` in `sw.js` (for example `pai-jai-v13` to `pai-jai-v14`) so installed apps pick up the new version.
+Change the files, then bump `CACHE` in `sw.js` (for example `pai-jai-v14` to `pai-jai-v15`) so installed apps pick up the new version.
 
 Not a treatment. If you feel very distressed, call 1323 (Thai mental health hotline, 24h), 1669, or your local emergency number.
