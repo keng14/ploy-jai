@@ -381,6 +381,17 @@ body.focus #modes { display: none; }
 .gexit { display: none; justify-self: end; align-items: center; gap: 6px; padding: 0 14px; min-height: 44px; font-weight: 600; }
 .gexit svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; }
 body.focus .gexit { display: inline-flex; }
+/* 5 senses: tap a circle for each thing found */
+.sdots { display: grid; gap: 8px; justify-items: center; }
+.sdots[hidden] { display: none; }
+.sdl { margin: 0; font-weight: 700; font-size: calc(16px * var(--fs, 1)); color: var(--ink); }
+.sdr { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+.sdot { width: 56px; height: 56px; border-radius: 50%; border: 2px solid var(--line2); background: var(--card); color: var(--ink); cursor: pointer;
+  font-size: calc(20px * var(--fs, 1)); font-weight: 700; display: grid; place-items: center; box-shadow: var(--shadow); transition: transform .15s, background-color .2s, border-color .2s; }
+.sdot:active { transform: scale(.92); }
+.sdot[aria-pressed="true"] { background: var(--pri); border-color: var(--pri); color: var(--on-pri); animation: sdpop .35s ease-out; }
+@keyframes sdpop { 0% { transform: scale(.8); box-shadow: 0 0 0 0 var(--pri); } 60% { transform: scale(1.12); } 100% { transform: scale(1); box-shadow: 0 0 0 10px transparent; } }
+:root[data-fs="xl"] .sdot { width: 60px; height: 60px; }
 </style>
 </head>
 <body>
@@ -472,6 +483,7 @@ body.focus .gexit { display: inline-flex; }
         <button class="ghost gexit" id="gExit" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg><span data-i18n="g_exit"></span></button>
         <div class="gprog" id="gProg" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
         <p class="gtip" id="gTip"></p>
+        <div class="sdots" id="gDots" hidden><p class="sdl" id="gDotsLbl"></p><div class="sdr" id="gDotsRow" role="group"></div></div>
         <button class="leafbtn" id="gLeaf" type="button" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4C9 4 4 9 4 16c0 1.4.3 2.6.8 3.6L3.5 21l1.2 1.1 1.4-1.4c1 .5 2.2.8 3.4.8C17 21.5 20 13 20 4zM7.6 17.7c2.2-4 5.3-7.3 9.2-9.6-3.4 2.9-6.1 6.1-8 9.9z"/></svg><span id="gLeafLbl"></span></button>
         <p class="gcount" id="gCount" aria-live="polite"></p>
         <div class="actions"><button class="ghost gback" id="gBack" type="button"></button><button class="go" id="gNext" type="button"></button></div>
@@ -879,7 +891,7 @@ body.focus .gexit { display: inline-flex; }
         ['ได้ยิน 3 เสียง', 'ฟังเสียงรอบตัว 3 เสียง ทั้งใกล้และไกล'],
         ['ได้กลิ่น 2 อย่าง', 'สังเกตกลิ่น 2 อย่าง หรือนึกถึงกลิ่นที่ชอบ'],
         ['รับรส 1 อย่าง', 'สังเกตรสในปาก หรือนึกถึงรสที่ชอบ 1 อย่าง']],
-      ss_hint: 'นึกตอบในใจ ไม่ต้องพิมพ์', ss_end_t: 'ทำได้ดีมาก', ss_end_p: 'ใจกลับมาอยู่กับตอนนี้แล้ว ทำซ้ำได้ทุกเมื่อ',
+      ss_hint: 'เจอแล้ว แตะวงกลม 1 ครั้ง ไม่ต้องพิมพ์', ss_sense: ['ตา', 'กาย', 'หู', 'จมูก', 'ลิ้น'], ss_end_t: 'ทำได้ดีมาก', ss_end_p: 'ใจกลับมาอยู่กับตอนนี้แล้ว ทำซ้ำได้ทุกเมื่อ',
       g_intro_p: 'มองความคิดเป็นใบไม้ แล้วปล่อยให้ลอยไปตามน้ำ',
       sc_intro_p: 'ไล่ความรู้สึกจากเท้าขึ้นไปถึงศีรษะ ให้ร่างกายผ่อนคลาย',
       gt_intro_p: 'นึกถึงเรื่องดีๆ 3 อย่างจากวันนี้ ในใจ',
@@ -899,7 +911,7 @@ body.focus .gexit { display: inline-flex; }
         ['Hear 3 sounds', 'Listen for 3 sounds, near or far.'],
         ['Smell 2 things', 'Notice 2 smells, or think of one you like.'],
         ['Taste 1 thing', 'Notice the taste in your mouth, or think of one you enjoy.']],
-      ss_hint: 'Answer in your mind. No need to type.', ss_end_t: 'Well done', ss_end_p: 'Your mind is back in the present. Repeat any time.',
+      ss_hint: 'Tap a circle for each one you find. No typing.', ss_sense: ['Eyes', 'Touch', 'Ears', 'Nose', 'Taste'], ss_end_t: 'Well done', ss_end_p: 'Your mind is back in the present. Repeat any time.',
       g_intro_p: 'See each thought as a leaf and let it drift away.',
       sc_intro_p: 'Move your attention from feet to head and let your body relax.',
       gt_intro_p: 'Recall three good things from today, in your mind.',
@@ -919,7 +931,7 @@ body.focus .gexit { display: inline-flex; }
         ['听见 3 种声音', '聆听 3 种声音，近的远的都可以。'],
         ['闻到 2 种气味', '留意 2 种气味，或想一种喜欢的气味。'],
         ['尝到 1 种味道', '留意口中的味道，或想一种喜欢的味道。']],
-      ss_hint: '在心里回答，不需要打字。', ss_end_t: '做得很好', ss_end_p: '心回到了此刻。随时可以再做。',
+      ss_hint: '每找到一个，就点一个圆圈，不用打字。', ss_sense: ['眼', '身', '耳', '鼻', '舌'], ss_end_t: '做得很好', ss_end_p: '心回到了此刻。随时可以再做。',
       g_intro_p: '把念头看作叶子，让它随水漂走。',
       sc_intro_p: '从脚到头慢慢觉察，让身体放松。',
       gt_intro_p: '在心里回想今天的三件好事。',
@@ -1967,10 +1979,12 @@ body.focus .gexit { display: inline-flex; }
     stones.forEach(function (m, i) {
       var cur = gStep >= 1 && gStep <= n && i === gStep - 1, past = done || (gStep >= 1 && i < gStep - 1);
       m.material.color.lerp(cur ? C_WARM : (past ? C_CALM : C_STONE), 0.08);
-      m.material.emissive.copy(C_WARM).multiplyScalar(cur ? 0.25 + 0.12 * br : (done ? 0.08 + 0.05 * br : 0));
-      m.position.y = m.userData.y * (1 + 0.012 * br);
+      var fr = cur ? sTaps.filter(Boolean).length / (6 - gStep) : 0;
+      m.material.emissive.copy(C_WARM).multiplyScalar(cur ? 0.2 + 0.5 * fr + 0.12 * br + 0.6 * sPulse : (done ? 0.08 + 0.05 * br : 0));
+      m.position.y = m.userData.y * (1 + 0.012 * br + (cur ? 0.06 * sPulse : 0));
     });
-    blob.scale.setScalar(2.4); blobMat.opacity = 0.55; ringMat.color.copy(curColor); ringMat.opacity = 0.18;
+    sPulse = Math.max(0, sPulse - dt * 2.5);
+    blob.scale.setScalar(2.4); blobMat.opacity = 0.55; ringMat.color.copy(curColor); ringMat.opacity = 0.18 + 0.4 * sPulse;
     keyLight.color.copy(warm); keyLight.intensity = 1.45 + 0.15 * br;
     rimLight.color.copy(curColor); rimLight.intensity = 1.1;
     pointLight.color.copy(curColor); pointLight.position.set(0, 2.0, 1.2); pointLight.intensity = 0.35 + 0.15 * br;
@@ -1991,7 +2005,7 @@ body.focus .gexit { display: inline-flex; }
     fillLight.intensity = 0.34;
   }
   function gReadout() {
-    var n = EX[mode].n; setText(elCount, gStep > n ? '\u2713' : (mode === 'senses' && gStep >= 1 ? String(6 - gStep) : ''));
+    var n = EX[mode].n; setText(elCount, gStep > n ? '\u2713' : (mode === 'senses' && gStep >= 1 ? String(sTaps.filter(Boolean).length) : ''));
     if (gStep === 0) { setText(elPhase, X('intro_t')); setText(elHint, X('intro_p')); }
     else if (gStep <= n) { var st = X('steps')[gStep - 1]; setText(elPhase, st[0]); setText(elHint, st[1]); }
     else { setText(elPhase, X('end_t')); setText(elHint, X('end_p')); }
@@ -1999,6 +2013,29 @@ body.focus .gexit { display: inline-flex; }
   function syncFocus() {
     var on = mode === 'breathe' ? (state === 'ready' || state === 'running' || state === 'paused' || state === 'rest') : (gStep >= 1 && gStep <= EX[mode].n);
     document.body.classList.toggle('focus', on);
+  }
+  var sTaps = [], sPulse = 0;
+  function sDots() {
+    var on = mode === 'senses' && gStep >= 1 && gStep <= EX.senses.n, box = $('gDots'), row = $('gDotsRow');
+    box.hidden = !on; if (!on) return;
+    var N = 6 - gStep, got = sTaps.filter(Boolean).length, nm = T('ss_sense')[gStep - 1];
+    $('gDotsLbl').textContent = nm + '  ' + got + ' / ' + N; row.setAttribute('aria-label', nm);
+    if (row.children.length !== N) {
+      row.innerHTML = '';
+      for (var i = 0; i < N; i++) (function (i) {
+        var b = document.createElement('button'); b.type = 'button'; b.className = 'sdot'; b.textContent = i + 1;
+        b.addEventListener('click', function () { senseTap(i); }); row.appendChild(b);
+      })(i);
+    }
+    Array.prototype.forEach.call(row.children, function (b, i) { b.setAttribute('aria-pressed', String(!!sTaps[i])); b.setAttribute('aria-label', nm + ' ' + (i + 1)); });
+  }
+  function senseTap(i) {
+    if (sTaps[i]) return;
+    sTaps[i] = true; sPulse = 1; buzz([20]);
+    var N = 6 - gStep, got = sTaps.filter(Boolean).length;
+    blip(PENTA[Math.min(got - 1, PENTA.length - 1)], 0.6, 0.045); sDots(); setText(elCount, String(got));
+    announce(T('ss_sense')[gStep - 1] + ' ' + got + ' / ' + N);
+    if (got >= N) { var st = gStep; setTimeout(function () { if (mode === 'senses' && gStep === st) gGo(st + 1); }, 650); }
   }
   function gSync() {
     var g = mode !== 'breathe';
@@ -2020,18 +2057,18 @@ body.focus .gexit { display: inline-flex; }
     back.hidden = gStep === 0; back.textContent = gStep > n ? T('g_toB') : T('g_back');
     $('gNext').textContent = gStep === 0 ? T('g_start') : (gStep > n ? T('g_again') : (gStep === n ? T('g_finish') : T('g_next')));
     $('gNote').innerHTML = T('g_foot');
-    gReadout();
+    gReadout(); sDots();
   }
   function gGo(s) {
     var n = EX[mode].n, was = gStep;
-    gStep = Math.max(0, Math.min(n + 1, s)); gSync(); announce(elPhase.textContent);
+    gStep = Math.max(0, Math.min(n + 1, s)); if (gStep !== was) sTaps = []; gSync(); announce(elPhase.textContent);
     if (gStep > n && was <= n) { celebrate(); buzz([120, 80, 120]); if (snd) sfxDone(); else if (bell) { ensureAudio(); bellTone(); } }
     else if (gStep > was && gStep > 0) sfxStep(gStep - 1); else if (gStep !== was) sfxTap();
   }
   function setMode(m) {
     if (m === mode) return;
     if (m !== 'breathe' && state !== 'idle') { if (amb) stopAmb(1); toIdle(); }
-    mode = m; gStep = 0; floated = 0; sfxTap(); syncAmbient();
+    mode = m; gStep = 0; floated = 0; sTaps = []; sfxTap(); syncAmbient();
     if (m !== 'breathe') setPhaseColor(EX[m].col); else { setPhaseColor(idleColor()); syncPatterns(); }
     gSync(); announce(m !== 'breathe' ? X('title') : T('title'));
   }

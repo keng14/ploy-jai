@@ -1,5 +1,5 @@
 // Offline cache. Bump CACHE when you change any file so installed apps pick up the update.
-const CACHE = 'pai-jai-v16';
+const CACHE = 'pai-jai-v17';
 const SHELL = ['./', 'index.html', 'manifest.webmanifest', 'vendor/three.min.js',
   'icons/icon-192.png', 'icons/icon-512.png', 'icons/icon-maskable-512.png', 'icons/apple-touch-icon.png'];
 

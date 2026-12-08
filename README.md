@@ -29,6 +29,6 @@ Tap the speaker button at the top to turn sound on (off by default). Each exerci
 - Android (Chrome): menu ⋮, then "Install app"
 
 ## Updating
-Change the files, then bump `CACHE` in `sw.js` (for example `pai-jai-v16` to `pai-jai-v17`) so installed apps pick up the new version.
+Change the files, then bump `CACHE` in `sw.js` (for example `pai-jai-v17` to `pai-jai-v18`) so installed apps pick up the new version.
 
 Not a treatment. If you feel very distressed, call 1323 (Thai mental health hotline, 24h), 1669, or your local emergency number.
