@@ -392,7 +392,8 @@ body.focus .gexit { display: inline-flex; }
 body.sleep .slpanel { display: grid; }
 body.sleep #bPanel, body.sleep #gPanel, body.sleep .stage .status, body.sleep .stage .readout { display: none !important; }
 body.sleep #eyebrow { visibility: hidden; }
-.slpanel h3 { margin: 4px 0 0; }
+.slpanel h3 { margin: 2px 0 0; }
+.slpanel .sound-desc { margin-top: -4px; padding-inline: 2px; line-height: 1.35; }
 .slpanel .note { margin: 0; font-size: calc(12.5px * var(--fs, 1)); color: var(--ink-dim); }
 .slmix { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 10px; align-items: center; font-size: calc(13px * var(--fs, 1)); color: var(--ink-dim); }
 .slmix[hidden] { display: none; }
@@ -492,7 +493,6 @@ body.sleep #gl, body.sleep .fb { visibility: hidden; }
   background: linear-gradient(transparent, rgba(var(--stage-rgb), .88) 48%);
 }
 @media (max-width: 359px) {
-  header { grid-template-columns: 1fr; }
   .tools { flex-wrap: wrap; }
 }
 .intro-audio { width: auto; padding-inline: 12px; font-size: calc(13px * var(--fs)); font-weight: 600; }
@@ -519,6 +519,22 @@ body.sleep #gl, body.sleep .fb { visibility: hidden; }
 #breathMeter::-webkit-progress-value { background: var(--phase); }
 #breathMeter::-moz-progress-bar { background: var(--phase); }
 #readGuideText { margin: 0; color: var(--ink); line-height: 1.75; font-size: calc(16px * var(--fs)); }
+@media (max-width: 560px) {
+  #app { height: 100dvh; }
+  header { padding-inline: max(12px, env(safe-area-inset-left)) max(12px, env(safe-area-inset-right)); }
+  .topic-nav { gap: 6px; }
+  .topic-nav button { max-width: 100%; padding-inline: 9px; line-height: 1.2; }
+  .tools { gap: 6px; }
+  .mode-guided .panel { padding-top: 10px; }
+  .gpanel { gap: 8px; }
+  .gpanel .actions { gap: 8px; }
+  .gpanel .actions button { min-width: 0; min-height: 48px; height: auto; padding: 9px; overflow-wrap: anywhere; }
+  .gpanel .go { font-size: calc(1rem * var(--fs)); }
+  .mode-guided .readout { padding: 18px 12px 12px; }
+  .mode-guided .count { font-size: clamp(34px, 7svh, 60px); }
+  .mode-guided .phase { font-size: clamp(20px, 3.5svh, 28px); }
+  .mode-guided .hint { line-height: 1.4; }
+}
 </style>
 </head>
 <body>
@@ -545,7 +561,7 @@ body.sleep #gl, body.sleep .fb { visibility: hidden; }
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m11 6-6 6 6 6M5 12h14"/></svg>
         <span data-i18n="topicLabel">กลับไปหน้าหลัก</span>
       </button>
-      <button class="icon-btn intro-audio" id="introAudioBtn" type="button" lang="th" hidden>ฟังคำแนะนำ</button>
+      <button class="icon-btn intro-audio" id="introAudioBtn" type="button" hidden>ฟังคำแนะนำ</button>
       <button class="icon-btn intro-audio" id="readGuideBtn" type="button" aria-haspopup="dialog" aria-controls="readGuide" data-i18n="readGuide">อ่านคำแนะนำ</button>
     </div>
   </header>
@@ -620,21 +636,25 @@ body.sleep #gl, body.sleep .fb { visibility: hidden; }
       </div>
       <div class="slpanel" id="sleepPanel">
         <h3 id="slSndLbl"></h3>
-        <div class="seg c4" id="slSnd" role="radiogroup" aria-labelledby="slSndLbl">
+        <div class="seg c4" id="slSnd" role="radiogroup" aria-labelledby="slSndLbl" aria-describedby="slSndDesc">
           <button class="chip" type="button" role="radio" aria-checked="false" data-noise="none"></button>
           <button class="chip" type="button" role="radio" aria-checked="false" data-noise="white"></button>
           <button class="chip" type="button" role="radio" aria-checked="false" data-noise="pink"></button>
           <button class="chip" type="button" role="radio" aria-checked="true" data-noise="brown"></button>
         </div>
+        <p class="note sound-desc" id="slSndDesc" aria-live="polite"></p>
         <h3 id="slAmbLbl"></h3>
-        <div class="seg c3" id="slAmb" role="radiogroup" aria-labelledby="slAmbLbl">
+        <div class="seg c3" id="slAmb" role="radiogroup" aria-labelledby="slAmbLbl" aria-describedby="slAmbDesc">
           <button class="chip" type="button" role="radio" aria-checked="true" data-amb2="none"></button>
           <button class="chip" type="button" role="radio" aria-checked="false" data-amb2="rain"></button>
           <button class="chip" type="button" role="radio" aria-checked="false" data-amb2="waves"></button>
           <button class="chip" type="button" role="radio" aria-checked="false" data-amb2="wind"></button>
           <button class="chip" type="button" role="radio" aria-checked="false" data-amb2="fire"></button>
           <button class="chip" type="button" role="radio" aria-checked="false" data-amb2="stream"></button>
+          <button class="chip" type="button" role="radio" aria-checked="false" data-amb2="forest"></button>
+          <button class="chip" type="button" role="radio" aria-checked="false" data-amb2="night"></button>
         </div>
+        <p class="note sound-desc" id="slAmbDesc" aria-live="polite"></p>
         <div class="slmix" id="slMixBox"><span id="slMixN"></span><input class="vol" id="slMix" type="range" min="0" max="100" step="10" value="70"><span id="slMixA"></span></div>
         <h3 id="slTimeLbl"></h3>
         <div class="seg c4" id="slTime" role="radiogroup" aria-labelledby="slTimeLbl">
@@ -930,7 +950,7 @@ body.sleep #gl, body.sleep .fb { visibility: hidden; }
     th: {
       modeAria: 'แบบฝึก', mBreathe: 'ฝึกหายใจ', mFloat: 'ปล่อยความคิด', g_title: 'ปล่อยใจ',
       g_intro_t: 'ปล่อยความคิด', g_intro_p: 'แบบฝึกสั้นๆ ราว 3-5 นาที ช่วยให้มองความคิดเป็นแค่ความคิด ไม่ต้องไล่ ไม่ต้องสู้ แค่ปล่อยให้ลอยผ่านไป ไม่ต้องพิมพ์หรือบันทึกอะไร',
-      g_breath: 'ก่อนเริ่ม หายใจเข้าช้าๆ ทางจมูก แล้วหายใจออกยาวๆ ทางปาก 2-3 รอบ', g_start: 'เริ่มเลย',
+      g_breath: 'ก่อนเริ่ม หายใจเข้าช้าๆ ทางจมูก แล้วหายใจออกยาวๆ ทางปาก 2-3 รอบ', g_start: 'พร้อมแล้ว เริ่มได้',
       g_steps: [['นั่งให้สบาย', 'หายใจช้าๆ 2-3 ครั้ง แล้วมองลำธารที่ไหลเอื่อยๆ ตรงหน้า มีใบไม้ลอยผ่านไปเรื่อยๆ'],
         ['สังเกตความคิด', 'รอดูว่ามีอะไรผุดขึ้นมา อาจเป็นคำ ภาพ ความกังวล หรือความรู้สึก ไม่ต้องตัดสินว่าดีหรือไม่ดี'],
         ['วางบนใบไม้', 'เมื่อเห็นความคิดหนึ่ง นึกภาพวางมันไว้บนใบไม้ แล้วแตะปุ่มด้านล่าง ดูใบไม้ลอยไปตามน้ำ'],
@@ -939,7 +959,7 @@ body.sleep #gl, body.sleep .fb { visibility: hidden; }
       g_hint: 'นึกความคิดไว้ในใจ ไม่ต้องพิมพ์', g_leaf: 'วางความคิดบนใบไม้', g_count: function (n) { return 'ปล่อยไปแล้ว ' + n + ' ใบ'; },
       g_next: 'ถัดไป', g_finish: 'เสร็จแล้ว', g_back: 'ย้อนกลับ', g_exit: 'ออกจากแบบฝึก',
       g_end_t: 'ทำได้ดีมาก', g_end_p: 'ความคิดมาแล้วก็ไป เหมือนใบไม้บนน้ำ เราไม่จำเป็นต้องเชื่อหรือทำตามทุกความคิด กลับมาฝึกได้ทุกเมื่อ',
-      g_again: 'ทำอีกครั้ง', g_toB: 'ฝึกหายใจต่อ',
+      g_again: 'ทำอีกครั้ง',
       g_foot: 'แบบฝึกนี้ช่วยผ่อนคลายเบื้องต้น ไม่ใช่การวินิจฉัยหรือการรักษา ถ้ารู้สึกแย่มากหรือคิดทำร้ายตัวเอง โทรสายด่วนสุขภาพจิต <b>1323</b> (ฟรี 24 ชม.) หรือเหตุฉุกเฉิน <b>1669</b> · แอปนี้ไม่เก็บข้อมูลใดๆ',
       step1: 'เลือกแบบฝึกจากปุ่ม "ฝึกหายใจ" หรือ "ปล่อยความคิด"',
       step2: 'ฝึกหายใจ: เลือกรูปแบบและเวลา แล้วหายใจตามทรงกลม ขยายคือหายใจเข้า หดคือหายใจออก',
@@ -948,7 +968,7 @@ body.sleep #gl, body.sleep .fb { visibility: hidden; }
     en: {
       modeAria: 'Exercise', mBreathe: 'Breathe', mFloat: 'Let it float', g_title: 'Let it float',
       g_intro_t: 'Let it float', g_intro_p: 'A short exercise, about 3-5 minutes, to see thoughts as just thoughts. No chasing, no fighting, just letting them drift by. Nothing to type or save.',
-      g_breath: 'Before you start, breathe in slowly through your nose, then breathe out long through your mouth, 2-3 times.', g_start: 'Start',
+      g_breath: 'Before you start, breathe in slowly through your nose, then breathe out long through your mouth, 2-3 times.', g_start: 'Begin when ready',
       g_steps: [['Get comfortable', 'Take 2-3 slow breaths and watch the stream flowing gently in front of you, with leaves drifting past.'],
         ['Notice your thoughts', 'Wait and see what comes up: words, pictures, worries or feelings. No need to judge them as good or bad.'],
         ['Place it on a leaf', 'When you notice a thought, imagine placing it on a leaf, then tap the button below and watch it float away.'],
@@ -957,7 +977,7 @@ body.sleep #gl, body.sleep .fb { visibility: hidden; }
       g_hint: 'Keep the thought in your mind. No need to type it.', g_leaf: 'Put a thought on a leaf', g_count: function (n) { return n + (n === 1 ? ' leaf' : ' leaves') + ' floated away'; },
       g_next: 'Next', g_finish: 'Done', g_back: 'Back', g_exit: 'Leave exercise',
       g_end_t: 'Well done', g_end_p: 'Thoughts come and go, like leaves on water. You don\u2019t have to believe or act on every thought. Come back any time.',
-      g_again: 'Do it again', g_toB: 'Go to breathing',
+      g_again: 'Do it again',
       g_foot: 'This exercise offers basic relief. It is not a diagnosis or treatment. If you feel very distressed or think about harming yourself, call the Thailand mental health hotline <b>1323</b> (free, 24 hours) or emergency <b>1669</b>. Outside Thailand, call your local emergency number. · This app stores no data.',
       step1: 'Pick an exercise with the "Breathe" or "Let it float" button.',
       step2: 'Breathe: choose a pattern and time, then follow the orb. It grows as you breathe in and shrinks as you breathe out.',
@@ -975,7 +995,7 @@ body.sleep #gl, body.sleep .fb { visibility: hidden; }
       g_hint: '把念头放在心里就好，不需要打字。', g_leaf: '把念头放上叶子', g_count: function (n) { return '已漂走 ' + n + ' 片叶子'; },
       g_next: '下一步', g_finish: '完成', g_back: '返回', g_exit: '退出练习',
       g_end_t: '做得很好', g_end_p: '念头来了又走，就像水上的叶子。你不必相信或跟随每一个念头。随时都可以回来。',
-      g_again: '再做一次', g_toB: '去做呼吸练习',
+      g_again: '再做一次',
       g_foot: '本练习仅用于初步放松，不是诊断或治疗。如果感到非常难受或有伤害自己的念头，请拨打泰国心理健康热线 <b>1323</b>（24 小时免费）或急救电话 <b>1669</b>；在泰国以外，请拨打当地紧急电话。· 本应用不保存任何数据。',
       step1: '用“呼吸”或“放下念头”按钮选择练习。',
       step2: '呼吸：选择方式和时长，然后跟随光球：变大时吸气，缩小时呼气。',
@@ -1062,8 +1082,8 @@ body.sleep #gl, body.sleep .fb { visibility: hidden; }
       g_intro_p: 'มองความคิดเป็นใบไม้ แล้วปล่อยให้ลอยไปตามน้ำ',
       sc_intro_p: 'ไล่ความรู้สึกจากเท้าขึ้นไปถึงศีรษะ ให้ร่างกายผ่อนคลาย',
       gt_intro_p: 'นึกถึงเรื่องดีๆ 3 อย่างจากวันนี้ ในใจ',
-      g_breath: 'หายใจเข้าช้าๆ แล้วหายใจออกยาวๆ 2-3 รอบ แล้วแตะเริ่ม',
-      g_foot: 'ไม่ใช่การรักษา · ถ้ารู้สึกแย่มาก โทร <b>1323</b> (สายด่วนสุขภาพจิต 24 ชม.) หรือ <b>1669</b> · ไม่เก็บข้อมูล',
+      g_breath: 'ก่อนเริ่ม ลองค่อย ๆ หายใจเข้าและผ่อนลมหายใจออกสัก 2–3 รอบ ตามจังหวะที่สบาย',
+      g_foot: 'แบบฝึกนี้ออกแบบมาเพื่อช่วยผ่อนคลายและไม่ทดแทนการรักษา หากอยากพูดคุยกับใครสักคน โทรสายด่วนสุขภาพจิต <b>1323</b> ได้ตลอด 24 ชั่วโมง ในกรณีฉุกเฉินทางการแพทย์ โทร <b>1669</b>',
       guideTitle: 'วิธีใช้', gotIt: 'เข้าใจแล้ว', begin: 'เริ่มใช้งาน', nextPg: 'ถัดไป', pickTitle: 'ตอนนี้อยากทำอะไร', pickSub: 'เลือก 1 อย่าง', topicLabel: 'กลับไปหน้าหลัก', pk_breathe: 'ให้ใจสงบลง เมื่อเครียดหรือตื่นเต้น', pk_senses: 'ดึงใจกลับมาที่ตอนนี้ เมื่อกังวลหรือใจไม่นิ่ง', pk_float: 'ปล่อยความคิดวนๆ ที่ค้างอยู่ในหัว', pk_scan: 'คลายความตึงของร่างกาย ช่วยให้หลับง่าย', pk_good: 'เห็นเรื่องดีๆ ในวัน ให้ใจเบาขึ้น', pd_breathe: '1-5 นาที', pd_senses: '3 นาที', pd_float: '3-5 นาที', pd_scan: '3-5 นาที', pd_good: '3 นาที',
       hStart: 'เริ่มใช้งาน', h1: 'แตะ “กลับไปหน้าหลัก” เพื่อเลือกหัวข้อ', h2: 'แตะ "เริ่ม" แล้วทำตามทีละขั้น', h3: 'ทุกอย่างนึกในใจ ไม่ต้องพิมพ์', h4: 'ปุ่ม TH เปลี่ยนภาษา · ปุ่ม ? เปิดหน้านี้',
       hEx: 'แบบฝึกมีอะไรบ้าง', x1: 'หายใจ: หายใจตามลูกแก้ว', x2: '5 สัมผัส: หาสิ่งรอบตัวด้วย 5 ประสาทสัมผัส', x3: 'ปล่อยความคิด: วางความคิดบนใบไม้ให้ลอยไป', x4: 'สแกนร่างกาย: ผ่อนคลายจากเท้าถึงศีรษะ', x5: 'ขอบคุณ 3 อย่าง: นึกถึงเรื่องดีวันนี้',
@@ -1082,8 +1102,8 @@ body.sleep #gl, body.sleep .fb { visibility: hidden; }
       g_intro_p: 'See each thought as a leaf and let it drift away.',
       sc_intro_p: 'Move your attention from feet to head and let your body relax.',
       gt_intro_p: 'Recall three good things from today, in your mind.',
-      g_breath: 'Breathe in slowly, breathe out long, 2-3 times. Then tap Start.',
-      g_foot: 'Not a treatment · If you feel very distressed, call <b>1323</b> (Thai mental health hotline, 24h), <b>1669</b> or your local emergency number · No data stored',
+      g_breath: 'Take two or three slow, gentle breaths at a pace that feels comfortable for you.',
+      g_foot: 'This exercise is designed to help you unwind and does not replace professional care. If you’d like someone to talk to in Thailand, call <b>1323</b> at any time. For a medical emergency, call <b>1669</b> in Thailand or your local emergency number.',
       guideTitle: 'How to use', gotIt: 'Got it', begin: 'Start', nextPg: 'Next', pickTitle: 'What do you need right now?', pickSub: 'Choose one topic.', topicLabel: 'Back to home', pk_breathe: 'Calm down when stressed or tense', pk_senses: 'Come back to now when anxious', pk_float: 'Let go of looping thoughts', pk_scan: 'Release tension, ease into sleep', pk_good: 'Notice the good, feel lighter', pd_breathe: '1-5 min', pd_senses: '3 min', pd_float: '3-5 min', pd_scan: '3-5 min', pd_good: '3 min',
       hStart: 'Getting started', h1: 'Tap Back to home to choose a topic', h2: 'Tap Start and follow one step at a time', h3: 'Everything happens in your mind, no typing', h4: 'EN button changes language · ? opens this page',
       hEx: 'The exercises', x1: 'Breathe: follow the orb', x2: '5 senses: find things around you with each sense', x3: 'Let it float: put thoughts on leaves', x4: 'Body scan: relax from feet to head', x5: '3 good things: recall good moments today',
@@ -1439,16 +1459,57 @@ body.sleep #gl, body.sleep .fb { visibility: hidden; }
       });
     } catch (e) {}
   }
-  /* nature sounds, all synthesised (no audio files): filtered noise beds plus scheduled birds / crickets */
+  /* Uploaded audio decoded once for the exercise and sleep audio engines. */
+  var recordingFiles = {"rain":"audio/nature-rain.mp3","waves":"audio/nature-waves.mp3","wind":"audio/nature-wind.mp3","fire":"audio/nature-fire.mp3","stream":"audio/nature-stream.mp3","forest":"audio/nature-forest.mp3","night":"audio/nature-night.mp3","white":"audio/noise-white.mp3","pink":"audio/noise-pink.mp3","brown":"audio/noise-brown.mp3"};
+  var recordingLoads = {}, recordingSamples = {};
+  function loadRecording(kind) {
+    if (!recordingFiles[kind]) return Promise.resolve(null);
+    if (!recordingLoads[kind]) recordingLoads[kind] = Promise.resolve().then(function () {
+      var OfflineContext = window.OfflineAudioContext || window.webkitOfflineAudioContext;
+      var decoder = new OfflineContext(1, 1, SR);
+      return fetch(recordingFiles[kind]).then(function (response) {
+        if (!response.ok) throw Error('Ambience unavailable');
+        return response.arrayBuffer();
+      }).then(function (bytes) { return decoder.decodeAudioData(bytes); });
+    }).then(function (decoded) {
+      var samples = new Float32Array(decoded.length);
+      for (var channel = 0; channel < decoded.numberOfChannels; channel++) {
+        var input = decoded.getChannelData(channel);
+        for (var i = 0; i < samples.length; i++) samples[i] += input[i] / decoded.numberOfChannels;
+      }
+      var gain = 1 / Math.max(0.015, rms(samples));
+      for (var j = 0; j < samples.length; j++) samples[j] *= gain;
+      recordingSamples[kind] = samples;
+      return samples;
+    }).catch(function () {
+      delete recordingLoads[kind];
+      return null;
+    });
+    return recordingLoads[kind];
+  }
+  /* Synthesized ambience is the fallback when a recording cannot be decoded. */
   var amb = null;
   function noiseBuf(brown) {
     var sr = audio.sampleRate, n = sr * 4, b = audio.createBuffer(1, n, sr), d = b.getChannelData(0), last = 0;
     for (var i = 0; i < n; i++) { var w = Math.random() * 2 - 1; if (brown) { last = (last + 0.02 * w) / 1.02; d[i] = last * 3.5; } else d[i] = w; }
     return b;
   }
-  function startAmb(kind) {
+  function startAmb(kind, synthesized) {
     var now = audio.currentTime, g = audio.createGain(), nodes = [], a = { g: g, nodes: nodes, kind: kind, timer: 0 };
     g.gain.setValueAtTime(0.0001, now); g.gain.linearRampToValueAtTime(1, now + 2.5); g.connect(master);
+    if (recordingFiles[kind] && !synthesized) {
+      loadRecording(kind).then(function (samples) {
+        if (amb !== a) return;
+        if (!samples) { stopAmb(0.1); amb = startAmb(kind, true); return; }
+        var source = audio.createBufferSource(), level = audio.createGain();
+        var buffer = audio.createBuffer(1, samples.length, SR);
+        buffer.getChannelData(0).set(samples);
+        source.buffer = buffer; source.loop = true; level.gain.value = 0.14;
+        source.connect(level); level.connect(g);
+        source.start(); nodes.push(source);
+      });
+      return a;
+    }
     function bed(brown, type, freq, q, level, lfoHz, lfoDepth) {
       var src = audio.createBufferSource(), f = audio.createBiquadFilter(), lg = audio.createGain();
       src.buffer = noiseBuf(brown); src.loop = true; f.type = type; f.frequency.value = freq; if (q) f.Q.value = q; lg.gain.value = level;
@@ -1534,6 +1595,7 @@ body.sleep #gl, body.sleep .fb { visibility: hidden; }
     syncAmbient();
   }
   function syncAmbient() {
+    if (document.body.classList.contains('sleep')) { if (amb) stopAmb(); return; }
     if (state === 'done' || !audio) return;   // the session's sound keeps going after the finish; frame() fades it out unless a rest starts
     var kind = state === 'rest' ? restSnd : !snd ? ambient : mode === 'breathe' ? (ambient !== 'off' ? ambient : 'pad') : SCENE_SND[mode];
     var want = !document.hidden && (state === 'rest' || (kind !== 'off' && (snd || state === 'ready' || state === 'running')));
@@ -2321,29 +2383,40 @@ body.sleep #gl, body.sleep .fb { visibility: hidden; }
     if (got >= N) { var st = gStep; setTimeout(function () { if (mode === 'senses' && gStep === st) gGo(st + 1); }, 650); }
   }
   var introAudio = new Audio();
-  var introTopic;
+  var introSource;
+  var introEnglish = {"breathe":"audio/en-breathe.mp3","senses":"audio/en-senses.mp3","float":"audio/en-float.mp3","scan":"audio/en-scan.mp3","good":"audio/en-good.mp3","sleep":"audio/en-sleep.mp3"};
+  var introLabels = {
+    th: { play: 'ฟังคำแนะนำ', stop: 'หยุดคำแนะนำ', error: 'เล่นเสียงคำแนะนำไม่ได้' },
+    en: { play: 'Listen to instructions', stop: 'Stop instructions', error: 'Could not play the instructions' }
+  };
   var introSources = {"breathe":"audio/breathe.mp3","senses":"audio/senses.mp3","float":"audio/float.mp3","scan":"audio/scan.mp3","good":"audio/good.mp3","sleep":"audio/sleep.mp3"};
   introAudio.preload = 'none';
   function stopIntroAudio() {
     introAudio.pause();
     introAudio.currentTime = 0;
   }
+  function syncIntroLabel() {
+    var labels = introLabels[lang];
+    if (labels) $('introAudioBtn').textContent = introAudio.paused || introAudio.ended ? labels.play : labels.stop;
+  }
   function syncIntroAudio() {
-    if (stage.dataset.topic !== introTopic || lang !== 'th') stopIntroAudio();
-    introTopic = stage.dataset.topic;
-    $('introAudioBtn').hidden = lang !== 'th';
+    var sources = lang === 'en' ? introEnglish : lang === 'th' ? introSources : null;
+    var source = sources && sources[stage.dataset.topic];
+    if (source !== introSource) stopIntroAudio();
+    introSource = source;
+    $('introAudioBtn').hidden = !source;
+    syncIntroLabel();
   }
   ['play', 'pause', 'ended'].forEach(function (event) {
-    introAudio.addEventListener(event, function () {
-      $('introAudioBtn').textContent = introAudio.paused ? 'ฟังคำแนะนำ' : 'หยุดคำแนะนำ';
-    });
+    introAudio.addEventListener(event, syncIntroLabel);
   });
   $('introAudioBtn').addEventListener('click', function () {
-    if (!introAudio.paused) { stopIntroAudio(); return; }
-    var source = introSources[introTopic];
+    if (!introSource) return;
+    if (!introAudio.paused && !introAudio.ended) { stopIntroAudio(); return; }
+    var source = introSource;
     if (introAudio.getAttribute('src') !== source) introAudio.src = source;
     introAudio.play().catch(function (error) {
-      if (error.name !== 'AbortError') announce('เล่นเสียงคำแนะนำไม่ได้');
+      if (error.name !== 'AbortError' && source === introSource) announce(introLabels[lang].error);
     });
   });
   ['startBtn', 'gNext', 'slGo'].forEach(function (id) { $(id).addEventListener('click', stopIntroAudio, true); });
@@ -2366,7 +2439,7 @@ body.sleep #gl, body.sleep .fb { visibility: hidden; }
     $('gLeaf').hidden = !leafOn; $('gLeafLbl').textContent = T('g_leaf');
     $('gCount').textContent = fl && floated && gStep >= 3 ? T('g_count')(floated) : '';
     var back = $('gBack');
-    back.hidden = gStep === 0; back.textContent = gStep > n ? T('g_toB') : T('g_back');
+    back.hidden = !inStep; back.textContent = T('g_back');
     $('gNext').textContent = gStep === 0 ? T('g_start') : (gStep > n ? T('g_again') : (gStep === n ? T('g_finish') : T('g_next')));
     $('gNote').innerHTML = T('g_foot');
     gReadout(); sDots();
@@ -2392,14 +2465,14 @@ body.sleep #gl, body.sleep .fb { visibility: hidden; }
         applyLook();
       }
       setMode(button.dataset.mode);
-      gSync();
+      gSync(); syncAmbient();
       buzz([15]);
       $('topicBtn').focus({ preventScroll: true });
     });
   });
   $('gNext').addEventListener('click', function () { var n = EX[mode].n; if (gStep > n) floated = 0; gGo(gStep > n ? 1 : gStep + 1); });
   $('gExit').addEventListener('click', function () { gGo(0); });
-  $('gBack').addEventListener('click', function () { if (gStep > EX[mode].n) setMode('breathe'); else gGo(gStep - 1); });
+  $('gBack').addEventListener('click', function () { if (gStep >= 1 && gStep <= EX[mode].n) gGo(gStep - 1); });
   $('gLeaf').addEventListener('click', function () {
     addLeaf(true, -1.6); floated++; buzz([15]); sfxDrop();
     $('gCount').textContent = T('g_count')(floated);
@@ -2407,7 +2480,7 @@ body.sleep #gl, body.sleep .fb { visibility: hidden; }
   document.addEventListener('keydown', function (e) {
     if (mode === 'breathe' || openEl) return;
     if (e.key === 'ArrowRight' && gStep <= EX[mode].n) gGo(gStep + 1);
-    else if (e.key === 'ArrowLeft' && gStep > 0) gGo(gStep - 1);
+    else if (e.key === 'ArrowLeft' && gStep > 0 && gStep <= EX[mode].n) gGo(gStep - 1);
   });
 
   /* ---------- main loop ---------- */
@@ -2437,16 +2510,60 @@ body.sleep #gl, body.sleep .fb { visibility: hidden; }
 
   /* ---------- sleep sounds: white / pink / brown noise played through an <audio> loop so it keeps going with the screen locked ---------- */
   var SL = {
-    th: { pk: 'ฟังเสียงเบาๆ ผสมเสียงธรรมชาติ ช่วยให้หลับง่าย', pd: '15-60 นาที', mix: 'สัดส่วนเสียง',  tab: 'เสียงช่วยนอน', snd: 'เสียงพื้นหลัง', amb: 'เสียงบรรยากาศ (ผสมได้)', none: 'ไม่มี', rain: 'ฝน', waves: 'คลื่น', wind: 'ลม', fire: 'กองไฟ', stream: 'ลำธาร', white: 'White', pink: 'Pink', brown: 'Brown', time: 'ปิดเองใน', off: 'ไม่ปิด', min: function (m) { return m + ' นาที'; },
+    th: { pk: 'ฟังเสียงเบาๆ ผสมเสียงธรรมชาติ ช่วยให้หลับง่าย', pd: '15-60 นาที', mix: 'สัดส่วนเสียง',  tab: 'เสียงช่วยนอน', snd: 'เสียงพื้นหลัง', amb: 'เสียงบรรยากาศ (ผสมได้)', none: 'ไม่มี', rain: 'ฝน', waves: 'คลื่น', wind: 'ลม', fire: 'กองไฟ', stream: 'ลำธาร', forest: 'ป่า', night: 'ยามค่ำ', white: 'White', pink: 'Pink', brown: 'Brown', time: 'ปิดเองใน', off: 'ไม่ปิด', min: function (m) { return m + ' นาที'; },
       play: 'เล่นเสียง', stop: 'หยุด', left: function (s) { return 'ปิดในอีก ' + s; }, on: 'กำลังเล่น · ไม่ตั้งเวลาปิด',
-      note: 'Brown ทุ้มนุ่ม · Pink กลางๆ · White ใสแบบพัดลม · เลือกเสียงบรรยากาศเพิ่มเพื่อผสมกัน · เสียงจะค่อยๆ เบาลงในนาทีสุดท้ายก่อนปิด · ล็อกจอได้ เสียงยังเล่นต่อ · ปรับความดังด้วยปุ่มเสียงของเครื่อง' },
-    en: { pk: 'Soft noise and nature sounds to drift off', pd: '15-60 min', mix: 'Mix balance',  tab: 'Sleep sounds', snd: 'Noise', amb: 'Ambience (mix in)', none: 'None', rain: 'Rain', waves: 'Waves', wind: 'Wind', fire: 'Fire', stream: 'Stream', white: 'White', pink: 'Pink', brown: 'Brown', time: 'Stop after', off: 'Never', min: function (m) { return m + ' min'; },
+      note: 'เลือกเสียงบรรยากาศเพิ่มเพื่อผสมกัน · เสียงจะค่อยๆ เบาลงในนาทีสุดท้ายก่อนปิด · ล็อกจอได้ เสียงยังเล่นต่อ · ปรับความดังด้วยปุ่มเสียงของเครื่อง' },
+    en: { pk: 'Soft noise and nature sounds to drift off', pd: '15-60 min', mix: 'Mix balance',  tab: 'Sleep sounds', snd: 'Noise', amb: 'Ambience (mix in)', none: 'None', rain: 'Rain', waves: 'Waves', wind: 'Wind', fire: 'Fire', stream: 'Stream', forest: 'Forest', night: 'Night', white: 'White', pink: 'Pink', brown: 'Brown', time: 'Stop after', off: 'Never', min: function (m) { return m + ' min'; },
       play: 'Play', stop: 'Stop', left: function (s) { return 'Stops in ' + s; }, on: 'Playing · no timer',
-      note: 'Brown is deep and soft · Pink is in between · White is bright like a fan · Add an ambience to mix them · Fades out over the last minute · You can lock the screen · Use your phone’s volume buttons' },
-    zh: { pk: '柔和噪音和自然声，帮助入睡', pd: '15-60 分钟', mix: '混合比例',  tab: '助眠声音', snd: '底噪', amb: '环境声（可混合）', none: '无', rain: '雨', waves: '海浪', wind: '风', fire: '篝火', stream: '溪流', white: '白噪音', pink: '粉红噪音', brown: '棕色噪音', time: '定时关闭', off: '不关闭', min: function (m) { return m + ' 分钟'; },
+      note: 'Add an ambience to mix them · Fades out over the last minute · You can lock the screen · Use your phone’s volume buttons' },
+    zh: { pk: '柔和噪音和自然声，帮助入睡', pd: '15-60 分钟', mix: '混合比例',  tab: '助眠声音', snd: '底噪', amb: '环境声（可混合）', none: '无', rain: '雨', waves: '海浪', wind: '风', fire: '篝火', stream: '溪流', forest: '森林', night: '夜晚', white: '白噪音', pink: '粉红噪音', brown: '棕色噪音', time: '定时关闭', off: '不关闭', min: function (m) { return m + ' 分钟'; },
       play: '播放', stop: '停止', left: function (s) { return s + ' 后停止'; }, on: '正在播放 · 未定时',
-      note: '棕色低沉柔和 · 粉红居中 · 白噪音像风扇 · 可再选环境声混合 · 关闭前最后一分钟逐渐变小 · 可以锁屏，声音继续播放 · 用手机音量键调节' }
+      note: '可再选环境声混合 · 关闭前最后一分钟逐渐变小 · 可以锁屏，声音继续播放 · 用手机音量键调节' }
   };
+  var soundDescriptions = {
+  "th": {
+    "white": "เสียงซ่าใสสม่ำเสมอ คล้ายพัดลม",
+    "pink": "เสียงซ่านุ่มกว่า White และแหลมน้อยลง",
+    "brown": "เสียงทุ้มลึก คล้ายเสียงครืนเบา ๆ",
+    "rain": "ฝนตกเบา ๆ สม่ำเสมอ",
+    "waves": "คลื่นซัดฝั่งเบา ๆ เป็นจังหวะ",
+    "wind": "ลมอ่อนพัดผ่านใบไม้",
+    "fire": "เสียงฟืนแตกเบา ๆ จากกองไฟ",
+    "stream": "น้ำไหลผ่านก้อนหินเล็ก ๆ",
+    "forest": "เสียงใบไม้และนกร้องไกล ๆ",
+    "night": "เสียงจิ้งหรีดเบา ๆ ยามค่ำ",
+    "noNoise": "ฟังเฉพาะเสียงธรรมชาติ",
+    "noNature": "ฟังเฉพาะเสียงพื้นหลัง"
+  },
+  "en": {
+    "white": "A bright, steady hiss, like a fan.",
+    "pink": "A softer hiss with less treble than white noise.",
+    "brown": "A deep, soft rumble with little treble.",
+    "rain": "Soft, steady rainfall.",
+    "waves": "Gentle waves rolling onto shore.",
+    "wind": "A light breeze through leaves.",
+    "fire": "Soft crackles from a campfire.",
+    "stream": "Water flowing over small stones.",
+    "forest": "Rustling leaves and distant birds.",
+    "night": "Soft crickets at night.",
+    "noNoise": "Play nature sounds on their own.",
+    "noNature": "Play background noise on its own."
+  },
+  "zh": {
+    "white": "像风扇一样明亮、均匀的沙沙声。",
+    "pink": "比白噪音更柔和，高频更少。",
+    "brown": "低沉柔和的隆隆声，高频很少。",
+    "rain": "轻柔、均匀的雨声。",
+    "waves": "海浪轻轻拍打岸边。",
+    "wind": "微风吹过树叶的声音。",
+    "fire": "篝火发出轻轻的劈啪声。",
+    "stream": "溪水流过小石子的声音。",
+    "forest": "树叶沙沙作响，远处传来鸟鸣。",
+    "night": "夜里轻柔的蟋蟀声。",
+    "noNoise": "只播放自然声。",
+    "noNature": "只播放背景噪音。"
+  }
+};
   function S(k) { return (SL[lang] || SL.en)[k]; }
   var FADE = 60, volOK = (function () { try { var t = new Audio(); t.volume = 0.5; return t.volume === 0.5; } catch (e) { return false; } })();   // iOS ignores element volume
   var slMix = 70, slLoop = null, slTail = false, slKind = 'brown', slAmb = 'none', slMin = 30, slEl = null, slEnd = 0, slTick = 0, slFade = 0, slUrls = {};
@@ -2505,10 +2622,16 @@ body.sleep #gl, body.sleep .fb { visibility: hidden; }
   var SR = 32000, LOOP = SR * 20, beds = {};
   function bed(k, isAmb) { var id = (isAmb ? 'a:' : 'n:') + k; if (!beds[id]) { var x = isAmb ? ambBed(k, LOOP + SR, SR) : noiseBed(k, LOOP + SR); var g = 1 / rms(x); for (var i = 0; i < x.length; i++) x[i] *= g; beds[id] = x; } return beds[id]; }
   function mixLoop(kind, ak, mix) {
-    var L = LOOP, F = SR, i, nz = kind !== 'none' ? bed(kind, false) : null, am = ak !== 'none' ? bed(ak, true) : null;
+    var recordedNoise = recordingSamples[kind], recordedAmbience = recordingSamples[ak];
+    var recordedLength = recordedNoise && recordedAmbience ? Math.min(recordedNoise.length, recordedAmbience.length)
+      : recordedNoise ? recordedNoise.length : recordedAmbience ? recordedAmbience.length : 0;
+    var F = recordedLength ? Math.min(Math.round(SR * 0.12), Math.floor(recordedLength / 4)) : SR;
+    var L = recordedLength ? recordedLength - F : LOOP;
+    var i, nz = recordedNoise || (kind !== 'none' ? bed(kind, false) : null);
+    var am = recordedAmbience || (ak !== 'none' ? bed(ak, true) : null);
     var th = (nz && am ? mix / 100 : am ? 1 : 0) * Math.PI / 2;   // equal-power balance: 0 = all noise, 100 = all ambience
     var gn = 0.14 * Math.cos(th) * (kind === 'white' ? 0.7 : 1), ga = 0.14 * Math.sin(th), y = new Float32Array(L);
-    function at(j) { return (nz ? nz[j] * gn : 0) + (am ? am[j] * ga : 0); }
+    function at(j) { return (nz ? nz[j % nz.length] * gn : 0) + (am ? am[j] * ga : 0); }
     for (i = 0; i < L; i++) { var v = i < F ? at(i) * Math.sqrt(i / F) + at(L + i) * Math.sqrt(1 - i / F) : at(i); y[i] = Math.tanh(v); }   // tanh soft-limits crackles
     return y;
   }
@@ -2535,15 +2658,23 @@ body.sleep #gl, body.sleep .fb { visibility: hidden; }
     }
     $('slLeft').textContent = !on ? '' : slEnd ? S('left')(fmt(Math.ceil((slEnd - Date.now()) / 1000))) : S('on');
   }
-  function slPlay() {
+  function slMixKey() {
+    return [slKind, slAmb, slMix, recordingSamples[slKind] ? 1 : 0, recordingSamples[slAmb] ? 1 : 0].join('|');
+  }
+  function slPlay(keepTimer) {
     if (!slEl) { slEl = new Audio(); slEl.loop = true; slEl.addEventListener('timeupdate', slCheck); slEl.addEventListener('ended', function () { slStop(); }); slEl.addEventListener('pause', function () { clearInterval(slTick); syncSleep(); }); }
     if (slKind === 'none' && slAmb === 'none') slKind = 'brown';
-    var key = slKind + '|' + slAmb + '|' + slMix, pos = slEl.currentTime || 0, wasOn = !slEl.paused;
+    var key = slMixKey();
+    var missing = [slKind, slAmb].filter(function (kind) { return recordingFiles[kind] && !recordingSamples[kind]; });
+    if (keepTimer !== true && missing.length) Promise.all(missing.map(loadRecording)).then(function () {
+      if (slEl && !slEl.paused && slTick && !slTail && slEl.src === slUrls[key] && key !== slMixKey()) slPlay(true);
+    });
+    var pos = slEl.currentTime || 0, wasOn = !slEl.paused;
     if (!slUrls[key]) { Object.keys(slUrls).forEach(function (k) { if (k.slice(-1) !== 'y') URL.revokeObjectURL(slUrls[k]); }); slUrls = {}; slLoop = mixLoop(slKind, slAmb, slMix); slUrls[key] = wavUrl(slLoop); slUrls[key + 'y'] = slLoop; } else slLoop = slUrls[key + 'y'];
-    if (slEl.src !== slUrls[key] || slTail) { slEl.src = slUrls[key]; if (wasOn && !slTail) try { slEl.currentTime = pos % 20; } catch (e) {} }
+    if (slEl.src !== slUrls[key] || slTail) { slEl.src = slUrls[key]; if (wasOn && !slTail) try { slEl.currentTime = pos % (slLoop.length / SR); } catch (e) {} }
     slTail = false; slEl.loop = true;
     clearInterval(slFade); slEl.volume = 1;
-    slEnd = slMin ? Date.now() + slMin * 60000 : 0;
+    if (keepTimer !== true) slEnd = slMin ? Date.now() + slMin * 60000 : 0;
     var pr = slEl.play(); if (pr && pr.catch) pr.catch(function () {});
     clearInterval(slTick); slTick = setInterval(slCheck, 1000);
     if ('mediaSession' in navigator && window.MediaMetadata) {
@@ -2562,6 +2693,9 @@ body.sleep #gl, body.sleep .fb { visibility: hidden; }
     var playing = !!(slEl && !slEl.paused && slTick);
     $('pkSleepT').textContent = S('tab'); $('pkSleepD').textContent = S('pk'); $('pkSleepM').textContent = S('pd');
     $('slSndLbl').textContent = S('snd'); $('slAmbLbl').textContent = S('amb');
+    var descriptions = soundDescriptions[lang] || soundDescriptions.en;
+    setText($('slSndDesc'), descriptions[slKind === 'none' ? 'noNoise' : slKind]);
+    setText($('slAmbDesc'), descriptions[slAmb === 'none' ? 'noNature' : slAmb]);
     Array.prototype.forEach.call(document.querySelectorAll('#slAmb .chip'), function (c) { c.textContent = S(c.dataset.amb2); c.setAttribute('aria-checked', String(c.dataset.amb2 === slAmb)); }); $('slTimeLbl').textContent = S('time'); $('slNote').textContent = S('note');
     Array.prototype.forEach.call(document.querySelectorAll('#slSnd .chip'), function (c) { c.textContent = S(c.dataset.noise); c.setAttribute('aria-checked', String(c.dataset.noise === slKind)); });
     Array.prototype.forEach.call(document.querySelectorAll('#slTime .chip'), function (c) { var m = +c.dataset.sl; c.textContent = m ? S('min')(m) : S('off'); c.setAttribute('aria-checked', String(m === slMin)); });
@@ -2574,6 +2708,7 @@ body.sleep #gl, body.sleep .fb { visibility: hidden; }
   $('pkSleep').addEventListener('click', function () {
     closeSheet();
     if (state !== 'idle' && state !== 'done') { if (amb) stopAmb(1); toIdle(); }
+    if (amb) stopAmb();
     document.body.classList.add('sleep'); stage.dataset.topic = 'sleep'; syncIntroAudio(); applyLook();
     syncSleep(); announce(S('tab'));
     buzz([15]);
