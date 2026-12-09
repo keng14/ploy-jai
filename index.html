@@ -55,7 +55,7 @@ header { display: flex; flex-wrap: wrap; align-items: flex-start; justify-conten
   padding: max(14px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) 4px max(16px, env(safe-area-inset-left)); position: relative; z-index: 2; }
 .eyebrow { margin: 0; font-size: calc(12px * var(--fs, 1)); letter-spacing: .14em; text-transform: uppercase; color: var(--ink-dim); font-variant-numeric: tabular-nums; }
 h1 { margin: 2px 0 0; font-family: var(--font-display); font-weight: 500; font-size: calc(22px * var(--fs, 1)); line-height: 1.3; text-wrap: balance; }
-.tools { display: flex; gap: 6px; }
+.tools { display: flex; gap: 8px; }
 .icon-btn { width: 44px; height: 44px; border-radius: 14px; border: 1px solid var(--line); background: var(--f1);
   display: grid; place-items: center; cursor: pointer; color: var(--ink-dim);
   transition: background-color .2s, color .2s, border-color .2s, transform .15s; }
@@ -235,7 +235,6 @@ h1 { margin: 2px 0 0; font-family: var(--font-display); font-weight: 500; font-s
 :root[data-theme="light"] { --gc: #B4541F; }
 .bpanel { display: grid; gap: 12px; }
 .bpanel[hidden], .gpanel[hidden] { display: none; }
-.modes { grid-template-columns: 1fr 1fr; }
 .mode-guided .status { visibility: hidden; }
 .gpanel { display: grid; gap: 12px; }
 .gprog { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; }
@@ -259,11 +258,6 @@ h1 { margin: 2px 0 0; font-family: var(--font-display); font-weight: 500; font-s
 :root[data-theme="light"] { --line: rgba(16,36,43,.34); --line2: rgba(16,36,43,.62); --on-gc: #FFFFFF; }
 .chip { color: var(--ink); }
 .seg { border: 1.5px solid var(--line2); background: var(--f2); }
-.modes { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; padding: 0; border: 0; background: transparent; }
-.modes .chip { min-height: 46px; padding: 2px 4px; line-height: 1.2; font-size: calc(14px * var(--fs, 1)); font-weight: 600; border: 1.5px solid var(--line2); background: var(--f1); }
-.modes .chip { box-shadow: inset 0 -3px 0 var(--a, transparent); }
-.modes .chip[data-mode="breathe"] { --a: #6FD3E6; } .modes .chip[data-mode="senses"] { --a: #FFB38A; } .modes .chip[data-mode="float"] { --a: #8FD9A8; } .modes .chip[data-mode="scan"] { --a: #B7A4F2; } .modes .chip[data-mode="good"] { --a: #FFC46B; }
-.modes .chip[aria-checked="true"] { background: var(--gc); border-color: var(--gc); color: var(--on-gc); }
 .ghost { border: 1.5px solid var(--line2); color: var(--ink); font-weight: 600; }
 .icon-btn { border: 1.5px solid var(--line2); color: var(--ink); }
 .pcard { border-width: 1.5px; }
@@ -275,7 +269,7 @@ h1 { margin: 2px 0 0; font-family: var(--font-display); font-weight: 500; font-s
 .pk:active { transform: scale(.98); box-shadow: 0 2px 8px rgba(0,0,0,.18); }
 .pk:focus-visible { outline: 3px solid var(--a); outline-offset: 3px; }
 @media (hover: hover) { .pk:hover { border-color: var(--a); } }
-.pk[data-mode="senses"] { --a: #FFB38A; } .pk[data-mode="float"] { --a: #8FD9A8; } .pk[data-mode="scan"] { --a: #B7A4F2; } .pk[data-mode="good"] { --a: #FFC46B; }
+.pk[data-mode="breathe"] { --a: #6FD3E6; } .pk[data-mode="senses"] { --a: #FFB38A; } .pk[data-mode="float"] { --a: #8FD9A8; } .pk[data-mode="scan"] { --a: #B7A4F2; } .pk[data-mode="good"] { --a: #FFC46B; }
 .pki { width: 52px; height: 52px; border-radius: 16px; background: var(--a); display: grid; place-items: center; box-shadow: inset 0 -3px 0 rgba(0,0,0,.18), 0 0 18px -4px var(--a); }
 .pki svg { width: 28px; height: 28px; fill: none; stroke: #0B1A1F; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 .pkt { display: grid; gap: 3px; min-width: 0; }
@@ -320,16 +314,16 @@ h1 { margin: 2px 0 0; font-family: var(--font-display); font-weight: 500; font-s
   --bg: #0D1530; --surface: rgba(19,28,60,.9); --card: #161F42; --ink: #EEF2FF; --ink-dim: #B3BEE0;
   --line: rgba(238,242,255,.3); --line2: rgba(238,242,255,.62);
   --f1: rgba(160,185,255,.07); --f2: rgba(160,185,255,.13); --f3: rgba(160,185,255,.2); --f4: rgba(238,242,255,.32);
-  --pri: #8FB0FF; --on-pri: #0B1430; --gc: var(--pri); --on-gc: var(--on-pri); --on-ink: #0D1530; --on-ink-dim: #3B4670;
-  --focus: #C9D8FF; --stage: #0B1330; --stage-rgb: 11,19,48; --shadow: 0 8px 24px rgba(0,0,0,.28);
+  --pri: #A8E5D5; --on-pri: #102D31; --gc: var(--pri); --on-gc: var(--on-pri); --on-ink: #0D1530; --on-ink-dim: #3B4670;
+  --focus: #A8E5D5; --stage: #0B1330; --stage-rgb: 11,19,48; --shadow: 0 8px 24px rgba(0,0,0,.28);
   --app-bg: radial-gradient(120% 60% at 100% 0%, rgba(255,170,150,.16), transparent 60%), linear-gradient(160deg, #111B3D, #0D1530 55%, #151436);
 }
 :root[data-theme="light"] {
   --bg: #EEF2FB; --surface: rgba(255,255,255,.94); --card: #FFFFFF; --ink: #17204A; --ink-dim: #4A5478;
   --line: rgba(23,32,74,.22); --line2: rgba(23,32,74,.56);
   --f1: rgba(47,91,234,.05); --f2: rgba(47,91,234,.09); --f3: rgba(47,91,234,.16); --f4: rgba(23,32,74,.3);
-  --pri: #2A55D9; --on-pri: #FFFFFF; --gc: var(--pri); --on-gc: var(--on-pri); --on-ink: #FFFFFF; --on-ink-dim: #D5DCF5;
-  --focus: #1C3FB0; --stage: #1F2C63; --stage-rgb: 31,44,99; --shadow: 0 8px 24px rgba(42,85,217,.12);
+  --pri: #17625D; --on-pri: #FFFFFF; --gc: var(--pri); --on-gc: var(--on-pri); --on-ink: #FFFFFF; --on-ink-dim: #D5DCF5;
+  --focus: #17625D; --stage: #1F2C63; --stage-rgb: 31,44,99; --shadow: 0 8px 24px rgba(42,85,217,.12);
   --app-bg: radial-gradient(120% 55% at 100% 0%, rgba(255,186,170,.45), transparent 60%), radial-gradient(90% 50% at 0% 100%, rgba(196,180,255,.35), transparent 60%), linear-gradient(165deg, #E7EEFD, #EEF0FB 50%, #F2ECFA);
 }
 html, body { background: var(--bg); }
@@ -345,7 +339,7 @@ html, body { background: var(--bg); }
 .sheet.page .card { box-shadow: none; }
 /* one bright primary action, everything selected in the same blue */
 .go { background: var(--pri); color: var(--on-pri); }
-.chip[aria-checked="true"], .modes .chip[aria-checked="true"] { background: var(--pri); border-color: var(--pri); color: var(--on-pri); }
+.chip[aria-checked="true"] { background: var(--pri); border-color: var(--pri); color: var(--on-pri); }
 .langopt.rec { background: var(--pri); border-color: var(--pri); color: var(--on-pri); } .langopt.rec small { color: var(--on-pri); opacity: .85; }
 .row[aria-checked="true"] .sw { background: var(--pri); }
 .icon-btn { color: var(--ink); border-color: var(--line2); }
@@ -355,11 +349,11 @@ html, body { background: var(--bg); }
 @media (max-height: 700px) { .chip { min-height: 44px; } .go, .reset { height: 52px; } .reset { width: 52px; } }
 :focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
 /* exercise accents: pastel on the dark scene, deep versions on light surfaces (3:1 or better) */
-:root[data-theme="light"] .pk[data-mode="breathe"], :root[data-theme="light"] .modes .chip[data-mode="breathe"] { --a: #0E7490; }
-:root[data-theme="light"] .pk[data-mode="senses"], :root[data-theme="light"] .modes .chip[data-mode="senses"] { --a: #C2410C; }
-:root[data-theme="light"] .pk[data-mode="float"], :root[data-theme="light"] .modes .chip[data-mode="float"] { --a: #15803D; }
-:root[data-theme="light"] .pk[data-mode="scan"], :root[data-theme="light"] .modes .chip[data-mode="scan"] { --a: #6D28D9; }
-:root[data-theme="light"] .pk[data-mode="good"], :root[data-theme="light"] .modes .chip[data-mode="good"] { --a: #B45309; }
+:root[data-theme="light"] .pk[data-mode="breathe"] { --a: #0E7490; }
+:root[data-theme="light"] .pk[data-mode="senses"] { --a: #C2410C; }
+:root[data-theme="light"] .pk[data-mode="float"] { --a: #15803D; }
+:root[data-theme="light"] .pk[data-mode="scan"] { --a: #6D28D9; }
+:root[data-theme="light"] .pk[data-mode="good"] { --a: #B45309; }
 :root[data-theme="light"] .pki svg { stroke: #FFFFFF; }
 .pk { background: var(--card); }
 /* quick display settings on the first page */
@@ -369,15 +363,12 @@ html, body { background: var(--bg); }
 .disp svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
 .fsA[data-fs="m"] { font-size: 16px; } .fsA[data-fs="l"] { font-size: 20px; } .fsA[data-fs="xl"] { font-size: 24px; }
 .fsA { font-weight: 700; font-family: Georgia, serif; }
-/* large text: let the header wrap and the mode tabs go two-up so nothing is cut */
-:root[data-fs="xl"] .modes { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .chip { overflow-wrap: anywhere; line-height: 1.2; padding-block: 4px; }
 :root[data-fs="l"] .pk, :root[data-fs="xl"] .pk { grid-template-columns: 48px 1fr; } :root[data-fs="l"] .pkd, :root[data-fs="xl"] .pkd { grid-column: 2; justify-self: start; }
 :root[data-fs="l"] .pki, :root[data-fs="xl"] .pki { width: 48px; height: 48px; align-self: start; }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; } }
 :root[data-motion="reduce"] *, :root[data-motion="reduce"] *::before, :root[data-motion="reduce"] *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; }
-/* focus mode: while an exercise runs, the other exercises step aside */
-body.focus #modes { display: none; }
+/* Guided exercise exit */
 .gexit { display: none; justify-self: end; align-items: center; gap: 6px; padding: 0 14px; min-height: 44px; font-weight: 600; }
 .gexit svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; }
 body.focus .gexit { display: inline-flex; }
@@ -392,6 +383,142 @@ body.focus .gexit { display: inline-flex; }
 .sdot[aria-pressed="true"] { background: var(--pri); border-color: var(--pri); color: var(--on-pri); animation: sdpop .35s ease-out; }
 @keyframes sdpop { 0% { transform: scale(.8); box-shadow: 0 0 0 0 var(--pri); } 60% { transform: scale(1.12); } 100% { transform: scale(1); box-shadow: 0 0 0 10px transparent; } }
 :root[data-fs="xl"] .sdot { width: 60px; height: 60px; }
+/* Sleep sounds */
+.pk#pkSleep { --a: #9FB4FF; }
+:root[data-theme="light"] .pk#pkSleep { --a: #3B5BDB; }
+{ --a: #9FB4FF; }
+{ --a: #3B5BDB; }
+.slpanel { display: none; gap: 10px; }
+body.sleep .slpanel { display: grid; }
+body.sleep #bPanel, body.sleep #gPanel, body.sleep .stage .status, body.sleep .stage .readout { display: none !important; }
+body.sleep #eyebrow { visibility: hidden; }
+.slpanel h3 { margin: 4px 0 0; }
+.slpanel .note { margin: 0; font-size: calc(12.5px * var(--fs, 1)); color: var(--ink-dim); }
+.slmix { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 10px; align-items: center; font-size: calc(13px * var(--fs, 1)); color: var(--ink-dim); }
+.slmix[hidden] { display: none; }
+.sltime { margin: 0; text-align: center; font-size: calc(15px * var(--fs, 1)); color: var(--ink-dim); min-height: 1.4em; }
+/* Moonlit lake */
+.stage {
+  isolation: isolate;
+  overflow: hidden;
+  --stage-rgb: 9, 15, 34;
+}
+.status { top: 12px; }
+.readout { padding-bottom: 14px; }
+header { align-items: center; padding-bottom: 10px; }
+#appTitle { font-size: clamp(calc(1.25rem * var(--fs)), 3.6vw, calc(2.35rem * var(--fs))); }
+.icon-btn { border-color: var(--line); background: var(--f1); }
+.go { box-shadow: var(--shadow); }
+#welcome {
+  background: linear-gradient(rgba(9,15,34,.34), rgba(9,15,34,.72)),
+    url("images/moonlit-lake.jpg") 78% center / cover no-repeat var(--stage);
+}
+@media (max-width: 759px), (max-aspect-ratio: 5/4) {
+  .stage { margin-inline: max(10px, env(safe-area-inset-left)) max(10px, env(safe-area-inset-right)); border-radius: 22px; }
+  .panel { margin-top: 8px; }
+}
+@media (min-width: 760px) and (min-aspect-ratio: 5/4) {
+  .stage { box-shadow: var(--shadow); }
+  header { padding-inline: 30px; }
+  .panel { box-shadow: none; padding-inline: 30px; }
+}
+.topic-nav { flex-basis: 100%; grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 8px; }
+.topic-btn {
+  display: inline-flex; align-items: center; gap: 7px; width: auto;
+  padding-inline: 12px; color: var(--on-pri); background: var(--pri); border-color: var(--pri);
+  font-size: calc(13px * var(--fs)); font-weight: 600;
+}
+.topic-btn svg { width: 18px; height: 18px; flex: 0 0 auto; }
+.pcard .nm { color: var(--ink); }
+.pcard[aria-checked="true"] { border-color: var(--pattern-accent); box-shadow: inset 0 0 0 1px var(--pattern-accent); }
+:root[data-theme="light"] .pcard { --pattern-accent: color-mix(in srgb, var(--c) 62%, #101938); }
+:root:not([data-theme="light"]) .pcard { --pattern-accent: var(--c); }
+.phase { color: color-mix(in srgb, var(--phase) 78%, white); }
+@media (max-width: 460px) {
+  header { display: grid; grid-template-columns: minmax(0, 1fr) auto; }
+  .tools { gap: 8px; }
+  .panel { padding-top: 10px; }
+  .setup-in { gap: 8px; }
+}
+/* The exercise palette also lights the landscape. */
+.stage {
+  --scene-light: rgba(63, 116, 205, .18);
+  --scene-shade: rgba(8, 19, 43, .14);
+  --scene-position: 78% 58%;
+  --scene-art: url("images/moonlit-lake.jpg");
+  background:
+    linear-gradient(180deg, rgba(9,15,34,.76), transparent 31%, transparent 57%, rgba(9,15,34,.94)),
+    radial-gradient(ellipse at 50% 43%, var(--scene-light), transparent 73%),
+    linear-gradient(var(--scene-shade), var(--scene-shade)),
+    var(--scene-art) var(--scene-position) / cover no-repeat var(--stage);
+}
+.stage[data-topic="senses"] {
+  --scene-light: rgba(235, 155, 112, .37);
+  --scene-shade: rgba(83, 51, 50, .43);
+  --scene-position: 18% 78%;
+}
+.stage[data-topic="float"] {
+  --scene-light: rgba(72, 197, 162, .32);
+  --scene-shade: rgba(13, 63, 65, .45);
+  --scene-position: 35% 100%;
+}
+.stage[data-topic="scan"] {
+  --scene-art: repeating-radial-gradient(ellipse at 50% 46%, #241f43 0 28px, #2f2950 29px, #241f43 30px 48px);
+  --scene-light: rgba(161, 127, 232, .33);
+  --scene-shade: rgba(14, 11, 35, .2);
+}
+.stage[data-topic="good"] {
+  --scene-light: rgba(255, 169, 80, .40);
+  --scene-shade: rgba(79, 37, 68, .43);
+  --scene-position: 82% 70%;
+}
+.stage[data-topic="sleep"] {
+  --scene-light: rgba(109, 140, 219, .14);
+  --scene-shade: rgba(5, 9, 30, .48);
+  --scene-position: 93% 45%;
+}
+body.sleep #gl, body.sleep .fb { visibility: hidden; }
+
+/* Shared interaction states for exercise controls and the topic picker. */
+#appTitle { overflow-wrap: anywhere; }
+.pk { border-inline-start: 3px solid var(--a); }
+.pk:focus-visible, .topic-btn:focus-visible, .go:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+}
+.topic-btn:focus-visible, .go:focus-visible { outline-offset: 4px; }
+.status { padding-inline: 10px; }
+.readout {
+  background: linear-gradient(transparent, rgba(var(--stage-rgb), .88) 48%);
+}
+@media (max-width: 359px) {
+  header { grid-template-columns: 1fr; }
+  .tools { flex-wrap: wrap; }
+}
+.intro-audio { width: auto; padding-inline: 12px; font-size: calc(13px * var(--fs)); font-weight: 600; }
+.intro-audio[hidden] { display: none; }
+.intro-audio[aria-controls="readGuide"] { border-color: var(--line2); }
+.stage[data-breath-phase] .phase {
+  display: inline-block;
+  margin-top: 7px;
+  padding: 3px 14px;
+  border: 1px solid currentColor;
+  border-radius: 999px;
+  font-size: clamp(21px, 4.5vw, 30px);
+  background: #111a30;
+}
+.stage[data-breath-phase] .count { text-shadow: 0 2px 18px #080d1b; }
+#breathMeter {
+  appearance: none; display: block;
+  width: min(132px, 55%); height: 4px; margin: 8px auto 0;
+  border: 0; border-radius: 8px; background: #404b68; color: var(--phase);
+  overflow: hidden;
+}
+#breathMeter[hidden] { display: none; }
+#breathMeter::-webkit-progress-bar { background: #404b68; }
+#breathMeter::-webkit-progress-value { background: var(--phase); }
+#breathMeter::-moz-progress-bar { background: var(--phase); }
+#readGuideText { margin: 0; color: var(--ink); line-height: 1.75; font-size: calc(16px * var(--fs)); }
 </style>
 </head>
 <body>
@@ -413,6 +540,14 @@ body.focus .gexit { display: inline-flex; }
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg>
       </button>
     </div>
+    <div class="topic-nav">
+      <button class="icon-btn topic-btn" id="topicBtn" type="button" aria-haspopup="dialog" aria-controls="pick">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m11 6-6 6 6 6M5 12h14"/></svg>
+        <span data-i18n="topicLabel">กลับไปหน้าหลัก</span>
+      </button>
+      <button class="icon-btn intro-audio" id="introAudioBtn" type="button" lang="th" hidden>ฟังคำแนะนำ</button>
+      <button class="icon-btn intro-audio" id="readGuideBtn" type="button" aria-haspopup="dialog" aria-controls="readGuide" data-i18n="readGuide">อ่านคำแนะนำ</button>
+    </div>
   </header>
 
   <main class="stage" id="stage">
@@ -423,6 +558,7 @@ body.focus .gexit { display: inline-flex; }
     <div class="readout">
       <div class="count" id="count" aria-hidden="true">4·4·4·4</div>
       <p class="phase" id="phase">พร้อมเริ่มฝึก</p>
+      <progress id="breathMeter" value="1" max="1" aria-hidden="true" hidden></progress>
       <p class="hint" id="hint"></p>
     </div>
     <p class="sr" id="live" aria-live="polite"></p>
@@ -430,13 +566,6 @@ body.focus .gexit { display: inline-flex; }
 
   <section class="panel">
     <div class="panel-in">
-      <div class="seg modes" id="modes" role="radiogroup" data-i18n-aria="modeAria">
-        <button class="chip" type="button" role="radio" aria-checked="true" data-mode="breathe" data-i18n="mBreathe"></button>
-        <button class="chip" type="button" role="radio" aria-checked="false" data-mode="senses" data-i18n="mSenses"></button>
-        <button class="chip" type="button" role="radio" aria-checked="false" data-mode="float" data-i18n="mFloat"></button>
-        <button class="chip" type="button" role="radio" aria-checked="false" data-mode="scan" data-i18n="mScan"></button>
-        <button class="chip" type="button" role="radio" aria-checked="false" data-mode="good" data-i18n="mGood"></button>
-      </div>
       <div class="bpanel" id="bPanel">
       <div class="pills" id="pills" aria-hidden="true"></div>
       <div class="setup" id="setup">
@@ -488,6 +617,35 @@ body.focus .gexit { display: inline-flex; }
         <p class="gcount" id="gCount" aria-live="polite"></p>
         <div class="actions"><button class="ghost gback" id="gBack" type="button"></button><button class="go" id="gNext" type="button"></button></div>
         <p class="gnote" id="gNote"></p>
+      </div>
+      <div class="slpanel" id="sleepPanel">
+        <h3 id="slSndLbl"></h3>
+        <div class="seg c4" id="slSnd" role="radiogroup" aria-labelledby="slSndLbl">
+          <button class="chip" type="button" role="radio" aria-checked="false" data-noise="none"></button>
+          <button class="chip" type="button" role="radio" aria-checked="false" data-noise="white"></button>
+          <button class="chip" type="button" role="radio" aria-checked="false" data-noise="pink"></button>
+          <button class="chip" type="button" role="radio" aria-checked="true" data-noise="brown"></button>
+        </div>
+        <h3 id="slAmbLbl"></h3>
+        <div class="seg c3" id="slAmb" role="radiogroup" aria-labelledby="slAmbLbl">
+          <button class="chip" type="button" role="radio" aria-checked="true" data-amb2="none"></button>
+          <button class="chip" type="button" role="radio" aria-checked="false" data-amb2="rain"></button>
+          <button class="chip" type="button" role="radio" aria-checked="false" data-amb2="waves"></button>
+          <button class="chip" type="button" role="radio" aria-checked="false" data-amb2="wind"></button>
+          <button class="chip" type="button" role="radio" aria-checked="false" data-amb2="fire"></button>
+          <button class="chip" type="button" role="radio" aria-checked="false" data-amb2="stream"></button>
+        </div>
+        <div class="slmix" id="slMixBox"><span id="slMixN"></span><input class="vol" id="slMix" type="range" min="0" max="100" step="10" value="70"><span id="slMixA"></span></div>
+        <h3 id="slTimeLbl"></h3>
+        <div class="seg c4" id="slTime" role="radiogroup" aria-labelledby="slTimeLbl">
+          <button class="chip" type="button" role="radio" aria-checked="false" data-sl="15"></button>
+          <button class="chip" type="button" role="radio" aria-checked="true" data-sl="30"></button>
+          <button class="chip" type="button" role="radio" aria-checked="false" data-sl="60"></button>
+          <button class="chip" type="button" role="radio" aria-checked="false" data-sl="0"></button>
+        </div>
+        <p class="sltime" id="slLeft" aria-live="polite"></p>
+        <div class="actions"><button class="go" id="slGo" type="button"></button></div>
+        <p class="note" id="slNote"></p>
       </div>
     </div>
   </section>
@@ -542,10 +700,19 @@ body.focus .gexit { display: inline-flex; }
 
 <div class="sheet page" id="pick" data-lock hidden>
   <div class="card" tabindex="-1" role="dialog" aria-modal="true" aria-labelledby="pickTitle">
-    <p class="eyebrow">3 / 3</p>
+    <p class="eyebrow" id="pickStep">3 / 3</p>
     <h2 id="pickTitle" data-i18n="pickTitle"></h2>
     <p class="pksub" data-i18n="pickSub"></p>
-    <div class="pks"><button class="pk" type="button" data-mode="breathe"><span class="pki" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 9h11a3 3 0 1 0-3-3M4 15h14a3 3 0 1 1-3 3M4 12h7"/></svg></span><span class="pkt"><b data-i18n="mBreathe"></b><small data-i18n="pk_breathe"></small></span><span class="pkd" data-i18n="pd_breathe"></span></button><button class="pk" type="button" data-mode="senses"><span class="pki" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12z"/></svg></span><span class="pkt"><b data-i18n="mSenses"></b><small data-i18n="pk_senses"></small></span><span class="pkd" data-i18n="pd_senses"></span></button><button class="pk" type="button" data-mode="float"><span class="pki" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 19c0-8 5-13 14-14-1 9-6 14-14 14zM5 19l7-7"/></svg></span><span class="pkt"><b data-i18n="mFloat"></b><small data-i18n="pk_float"></small></span><span class="pkd" data-i18n="pd_float"></span></button><button class="pk" type="button" data-mode="scan"><span class="pki" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="5" r="2.2"/><path d="M12 8v7M8 11h8M9.5 21l2.5-6 2.5 6"/></svg></span><span class="pkt"><b data-i18n="mScan"></b><small data-i18n="pk_scan"></small></span><span class="pkd" data-i18n="pd_scan"></span></button><button class="pk" type="button" data-mode="good"><span class="pki" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3l2.4 5.6 6 .5-4.6 4 1.4 5.9L12 16l-5.2 3 1.4-5.9-4.6-4 6-.5z"/></svg></span><span class="pkt"><b data-i18n="mGood"></b><small data-i18n="pk_good"></small></span><span class="pkd" data-i18n="pd_good"></span></button></div>
+    <div class="pks"><button class="pk" type="button" data-mode="breathe"><span class="pki" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 9h11a3 3 0 1 0-3-3M4 15h14a3 3 0 1 1-3 3M4 12h7"/></svg></span><span class="pkt"><b data-i18n="mBreathe"></b><small data-i18n="pk_breathe"></small></span><span class="pkd" data-i18n="pd_breathe"></span></button><button class="pk" type="button" data-mode="senses"><span class="pki" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12z"/></svg></span><span class="pkt"><b data-i18n="mSenses"></b><small data-i18n="pk_senses"></small></span><span class="pkd" data-i18n="pd_senses"></span></button><button class="pk" type="button" data-mode="float"><span class="pki" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 19c0-8 5-13 14-14-1 9-6 14-14 14zM5 19l7-7"/></svg></span><span class="pkt"><b data-i18n="mFloat"></b><small data-i18n="pk_float"></small></span><span class="pkd" data-i18n="pd_float"></span></button><button class="pk" type="button" data-mode="scan"><span class="pki" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="5" r="2.2"/><path d="M12 8v7M8 11h8M9.5 21l2.5-6 2.5 6"/></svg></span><span class="pkt"><b data-i18n="mScan"></b><small data-i18n="pk_scan"></small></span><span class="pkd" data-i18n="pd_scan"></span></button><button class="pk" type="button" data-mode="good"><span class="pki" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3l2.4 5.6 6 .5-4.6 4 1.4 5.9L12 16l-5.2 3 1.4-5.9-4.6-4 6-.5z"/></svg></span><span class="pkt"><b data-i18n="mGood"></b><small data-i18n="pk_good"></small></span><span class="pkd" data-i18n="pd_good"></span></button><button class="pk" type="button" id="pkSleep"><span class="pki" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg></span><span class="pkt"><b id="pkSleepT"></b><small id="pkSleepD"></small></span><span class="pkd" id="pkSleepM"></span></button></div>
+    <button class="ghost" id="closePick" type="button" data-close data-i18n="close" hidden></button>
+  </div>
+</div>
+
+<div class="sheet" id="readGuide" hidden>
+  <div class="card" tabindex="-1" role="dialog" aria-modal="true" aria-labelledby="readGuideTitle">
+    <h2 id="readGuideTitle"></h2>
+    <p id="readGuideText"></p>
+    <button class="go" type="button" data-close data-i18n="close"></button>
   </div>
 </div>
 
@@ -568,7 +735,7 @@ body.focus .gexit { display: inline-flex; }
     </div>
     <div class="rows">
       <button class="row" id="rowMotion" type="button" role="switch" aria-checked="false"><span><b data-i18n="motionTitle"></b><small data-i18n="motionDesc"></small></span><span class="sw" aria-hidden="true"></span></button>
-      <button class="row" id="rowHaptic" type="button" role="switch" aria-checked="true"><span><b data-i18n="hapticTitle"></b><small data-i18n="hapticDesc"></small></span><span class="sw" aria-hidden="true"></span></button>
+      <button class="row" id="rowHaptic" type="button" role="switch" aria-checked="false"><span><b data-i18n="hapticTitle"></b><small data-i18n="hapticDesc"></small></span><span class="sw" aria-hidden="true"></span></button>
       <button class="row" id="rowSound" type="button" role="switch" aria-checked="false"><span><b data-i18n="soundTitle"></b><small data-i18n="soundDesc"></small></span><span class="sw" aria-hidden="true"></span></button>
       <button class="row" id="rowVoice" type="button" role="switch" aria-checked="false"><span><b data-i18n="voiceTitle"></b><small data-i18n="voiceDesc"></small></span><span class="sw" aria-hidden="true"></span></button>
       <button class="row" id="rowBell" type="button" role="switch" aria-checked="false"><span><b data-i18n="bellTitle"></b><small data-i18n="bellDesc"></small></span><span class="sw" aria-hidden="true"></span></button>
@@ -635,7 +802,7 @@ body.focus .gexit { display: inline-flex; }
       goalProg: function (a, g) { return 'วันนี้ ' + a + ' / ' + g + ' นาที'; }, goalDone: 'ถึงเป้าหมายวันนี้แล้ว',
       safety: 'หากมีโรคทางเดินหายใจหรือโรคหัวใจ ควรปรึกษาแพทย์ก่อนฝึก และหยุดทันทีเมื่อรู้สึกเวียนหัวหรือไม่สบาย',
       statsAria: 'สถิติการฝึก', settingsAria: 'ตั้งค่า', settingsTitle: 'ตั้งค่า',
-      hapticTitle: 'สั่นเตือน', hapticDesc: 'สั่นเบาๆ เมื่อเปลี่ยนจังหวะ (ใช้ได้บน Android และ iPhone บางรุ่น)',
+      hapticTitle: 'สั่นตามจังหวะหายใจ', hapticDesc: 'สั้น 1 ครั้งตอนหายใจเข้า · สั้น 2 ครั้งตอนค้าง · ยาว 1 ครั้งตอนหายใจออก (เมื่ออุปกรณ์รองรับ)',
       soundTitle: 'เสียงระฆัง', soundDesc: 'เสียงเบาๆ เมื่อเปลี่ยนจังหวะ',
       voiceTitle: 'เสียงบอกจังหวะ', voiceDesc: 'อ่านออกเสียงแต่ละขั้น เช่น "หายใจเข้า"', voiceNone: 'เครื่องนี้ไม่มีเสียงอ่านภาษาไทย จึงยังไม่ออกเสียง',
       statsTitle: 'สถิติการฝึก', today: 'วันนี้', streakLbl: 'ต่อเนื่อง', totalLbl: 'รวมทั้งหมด', last7: 'ย้อนหลัง 7 วัน',
@@ -688,7 +855,7 @@ body.focus .gexit { display: inline-flex; }
       goalProg: function (a, g) { return 'Today ' + a + ' / ' + g + ' min'; }, goalDone: 'Daily goal reached',
       safety: 'If you have a respiratory or heart condition, check with your doctor first, and stop right away if you feel dizzy or unwell.',
       statsAria: 'Practice stats', settingsAria: 'Settings', settingsTitle: 'Settings',
-      hapticTitle: 'Vibration', hapticDesc: 'A light tap at each change (Android and some iPhones)',
+      hapticTitle: 'Vibration', hapticDesc: 'One short pulse for in, two for hold, one longer pulse for out on supported devices',
       soundTitle: 'Chime', soundDesc: 'A soft tone at each change',
       voiceTitle: 'Voice guide', voiceDesc: 'Speaks each step, such as "Breathe in"', voiceNone: 'This device has no English voice, so nothing will be spoken.',
       statsTitle: 'Practice stats', today: 'Today', streakLbl: 'Streak', totalLbl: 'Total', last7: 'Last 7 days',
@@ -741,7 +908,7 @@ body.focus .gexit { display: inline-flex; }
       goalProg: function (a, g) { return '今天 ' + a + ' / ' + g + ' 分钟'; }, goalDone: '已达成今日目标',
       safety: '如有呼吸道或心脏疾病，请先咨询医生；感到头晕或不适请立即停止。',
       statsAria: '练习统计', settingsAria: '设置', settingsTitle: '设置',
-      hapticTitle: '震动', hapticDesc: '节奏切换时轻震（安卓和部分 iPhone）',
+      hapticTitle: '震动', hapticDesc: '设备支持时，吸气短震一次，屏息短震两次，呼气长震一次',
       soundTitle: '提示音', soundDesc: '节奏切换时的轻柔提示音',
       voiceTitle: '语音引导', voiceDesc: '朗读每一步，例如“吸气”', voiceNone: '此设备没有中文语音，因此不会朗读。',
       statsTitle: '练习统计', today: '今天', streakLbl: '连续', totalLbl: '累计', last7: '最近 7 天',
@@ -897,8 +1064,8 @@ body.focus .gexit { display: inline-flex; }
       gt_intro_p: 'นึกถึงเรื่องดีๆ 3 อย่างจากวันนี้ ในใจ',
       g_breath: 'หายใจเข้าช้าๆ แล้วหายใจออกยาวๆ 2-3 รอบ แล้วแตะเริ่ม',
       g_foot: 'ไม่ใช่การรักษา · ถ้ารู้สึกแย่มาก โทร <b>1323</b> (สายด่วนสุขภาพจิต 24 ชม.) หรือ <b>1669</b> · ไม่เก็บข้อมูล',
-      guideTitle: 'วิธีใช้', gotIt: 'เข้าใจแล้ว', begin: 'เริ่มใช้งาน', nextPg: 'ถัดไป', pickTitle: 'ตอนนี้อยากทำอะไร', pickSub: 'เลือก 1 อย่าง เปลี่ยนได้ทุกเมื่อจากปุ่มด้านล่าง', pk_breathe: 'ให้ใจสงบลง เมื่อเครียดหรือตื่นเต้น', pk_senses: 'ดึงใจกลับมาที่ตอนนี้ เมื่อกังวลหรือใจไม่นิ่ง', pk_float: 'ปล่อยความคิดวนๆ ที่ค้างอยู่ในหัว', pk_scan: 'คลายความตึงของร่างกาย ช่วยให้หลับง่าย', pk_good: 'เห็นเรื่องดีๆ ในวัน ให้ใจเบาขึ้น', pd_breathe: '1-5 นาที', pd_senses: '3 นาที', pd_float: '3-5 นาที', pd_scan: '3-5 นาที', pd_good: '3 นาที',
-      hStart: 'เริ่มใช้งาน', h1: 'เลือกแบบฝึกจากปุ่มด้านล่าง', h2: 'แตะ "เริ่ม" แล้วทำตามทีละขั้น', h3: 'ทุกอย่างนึกในใจ ไม่ต้องพิมพ์', h4: 'ปุ่ม TH เปลี่ยนภาษา · ปุ่ม ? เปิดหน้านี้',
+      guideTitle: 'วิธีใช้', gotIt: 'เข้าใจแล้ว', begin: 'เริ่มใช้งาน', nextPg: 'ถัดไป', pickTitle: 'ตอนนี้อยากทำอะไร', pickSub: 'เลือก 1 อย่าง', topicLabel: 'กลับไปหน้าหลัก', pk_breathe: 'ให้ใจสงบลง เมื่อเครียดหรือตื่นเต้น', pk_senses: 'ดึงใจกลับมาที่ตอนนี้ เมื่อกังวลหรือใจไม่นิ่ง', pk_float: 'ปล่อยความคิดวนๆ ที่ค้างอยู่ในหัว', pk_scan: 'คลายความตึงของร่างกาย ช่วยให้หลับง่าย', pk_good: 'เห็นเรื่องดีๆ ในวัน ให้ใจเบาขึ้น', pd_breathe: '1-5 นาที', pd_senses: '3 นาที', pd_float: '3-5 นาที', pd_scan: '3-5 นาที', pd_good: '3 นาที',
+      hStart: 'เริ่มใช้งาน', h1: 'แตะ “กลับไปหน้าหลัก” เพื่อเลือกหัวข้อ', h2: 'แตะ "เริ่ม" แล้วทำตามทีละขั้น', h3: 'ทุกอย่างนึกในใจ ไม่ต้องพิมพ์', h4: 'ปุ่ม TH เปลี่ยนภาษา · ปุ่ม ? เปิดหน้านี้',
       hEx: 'แบบฝึกมีอะไรบ้าง', x1: 'หายใจ: หายใจตามลูกแก้ว', x2: '5 สัมผัส: หาสิ่งรอบตัวด้วย 5 ประสาทสัมผัส', x3: 'ปล่อยความคิด: วางความคิดบนใบไม้ให้ลอยไป', x4: 'สแกนร่างกาย: ผ่อนคลายจากเท้าถึงศีรษะ', x5: 'ขอบคุณ 3 อย่าง: นึกถึงเรื่องดีวันนี้',
       hSafe: 'ความปลอดภัย', tip: 'เวียนหัว ให้หยุดแล้วหายใจตามปกติ', safety: 'มีโรคหัวใจหรือโรคทางเดินหายใจ ปรึกษาแพทย์ก่อน', z3: 'แอปนี้ไม่ใช่การรักษา และไม่เก็บข้อมูลใดๆ',
       installTitle: 'ติดตั้งบนมือถือ', in1: 'iPhone: ปุ่มแชร์ → "เพิ่มไปยังหน้าจอโฮม"', in2: 'Android: เมนู ⋮ → "ติดตั้งแอป"', in3: 'ติดตั้งแล้ว ใช้ได้แม้ไม่มีเน็ต'
@@ -917,8 +1084,8 @@ body.focus .gexit { display: inline-flex; }
       gt_intro_p: 'Recall three good things from today, in your mind.',
       g_breath: 'Breathe in slowly, breathe out long, 2-3 times. Then tap Start.',
       g_foot: 'Not a treatment · If you feel very distressed, call <b>1323</b> (Thai mental health hotline, 24h), <b>1669</b> or your local emergency number · No data stored',
-      guideTitle: 'How to use', gotIt: 'Got it', begin: 'Start', nextPg: 'Next', pickTitle: 'What do you need right now?', pickSub: 'Pick one. You can switch any time below.', pk_breathe: 'Calm down when stressed or tense', pk_senses: 'Come back to now when anxious', pk_float: 'Let go of looping thoughts', pk_scan: 'Release tension, ease into sleep', pk_good: 'Notice the good, feel lighter', pd_breathe: '1-5 min', pd_senses: '3 min', pd_float: '3-5 min', pd_scan: '3-5 min', pd_good: '3 min',
-      hStart: 'Getting started', h1: 'Pick an exercise with the buttons below', h2: 'Tap Start and follow one step at a time', h3: 'Everything happens in your mind, no typing', h4: 'EN button changes language · ? opens this page',
+      guideTitle: 'How to use', gotIt: 'Got it', begin: 'Start', nextPg: 'Next', pickTitle: 'What do you need right now?', pickSub: 'Choose one topic.', topicLabel: 'Back to home', pk_breathe: 'Calm down when stressed or tense', pk_senses: 'Come back to now when anxious', pk_float: 'Let go of looping thoughts', pk_scan: 'Release tension, ease into sleep', pk_good: 'Notice the good, feel lighter', pd_breathe: '1-5 min', pd_senses: '3 min', pd_float: '3-5 min', pd_scan: '3-5 min', pd_good: '3 min',
+      hStart: 'Getting started', h1: 'Tap Back to home to choose a topic', h2: 'Tap Start and follow one step at a time', h3: 'Everything happens in your mind, no typing', h4: 'EN button changes language · ? opens this page',
       hEx: 'The exercises', x1: 'Breathe: follow the orb', x2: '5 senses: find things around you with each sense', x3: 'Let it float: put thoughts on leaves', x4: 'Body scan: relax from feet to head', x5: '3 good things: recall good moments today',
       hSafe: 'Safety', tip: 'If you feel dizzy, stop and breathe normally', safety: 'Heart or breathing condition? Ask your doctor first', z3: 'This app is not a treatment and stores no data',
       installTitle: 'Install on your phone', in1: 'iPhone: Share → "Add to Home Screen"', in2: 'Android: ⋮ menu → "Install app"', in3: 'Once installed, it works offline'
@@ -937,14 +1104,50 @@ body.focus .gexit { display: inline-flex; }
       gt_intro_p: '在心里回想今天的三件好事。',
       g_breath: '慢慢吸气，长长呼气，重复 2-3 次，然后点开始。',
       g_foot: '不是治疗 · 非常难受时请拨打 <b>1323</b>（泰国心理健康热线，24 小时）、<b>1669</b> 或当地紧急电话 · 不保存数据',
-      guideTitle: '使用方法', gotIt: '明白了', begin: '开始使用', nextPg: '下一步', pickTitle: '你现在需要什么？', pickSub: '选一个，之后可随时在下方切换。', pk_breathe: '紧张时让心平静下来', pk_senses: '焦虑时回到当下', pk_float: '放下反复缠绕的念头', pk_scan: '放松身体，帮助入睡', pk_good: '看见好事，心更轻松', pd_breathe: '1-5 分钟', pd_senses: '3 分钟', pd_float: '3-5 分钟', pd_scan: '3-5 分钟', pd_good: '3 分钟',
-      hStart: '开始使用', h1: '用下方按钮选择练习', h2: '点“开始”，一步一步跟着做', h3: '一切都在心里进行，不用打字', h4: '中 按钮切换语言 · ? 打开本页',
+      guideTitle: '使用方法', gotIt: '明白了', begin: '开始使用', nextPg: '下一步', pickTitle: '你现在需要什么？', pickSub: '请选择一个主题。', topicLabel: '返回主页', pk_breathe: '紧张时让心平静下来', pk_senses: '焦虑时回到当下', pk_float: '放下反复缠绕的念头', pk_scan: '放松身体，帮助入睡', pk_good: '看见好事，心更轻松', pd_breathe: '1-5 分钟', pd_senses: '3 分钟', pd_float: '3-5 分钟', pd_scan: '3-5 分钟', pd_good: '3 分钟',
+      hStart: '开始使用', h1: '点“返回主页”选择主题', h2: '点“开始”，一步一步跟着做', h3: '一切都在心里进行，不用打字', h4: '中 按钮切换语言 · ? 打开本页',
       hEx: '有哪些练习', x1: '呼吸：跟着光球呼吸', x2: '五感：用五种感官找身边的东西', x3: '放下念头：把念头放上叶子', x4: '身体扫描：从脚到头放松', x5: '三件好事：回想今天的好事',
       hSafe: '安全须知', tip: '感到头晕请停下，恢复正常呼吸', safety: '有心脏或呼吸道疾病，请先咨询医生', z3: '本应用不是治疗，也不保存任何数据',
       installTitle: '安装到手机', in1: 'iPhone：分享 → “添加到主屏幕”', in2: '安卓：⋮ 菜单 → “安装应用”', in3: '安装后没有网络也能用'
     }
   };
   Object.keys(G3).forEach(function (l) { Object.keys(G3[l]).forEach(function (k) { I18N[l][k] = G3[l][k]; }); });
+  var READ_GUIDES = {
+  "th": {
+    "label": "อ่านคำแนะนำ",
+    "text": {
+      "breathe": "นั่งหรือนอนในท่าที่สบาย เลือกจังหวะที่เหมาะกับคุณ แล้วกดเริ่ม ดูคำบอกจังหวะและตัวนับถอยหลังบนหน้าจอ หายใจเท่าที่สบาย",
+      "senses": "ค่อย ๆ สังเกตสิ่งรอบตัวตามคำแนะนำบนหน้าจอ เริ่มจากมองหาสิ่งที่เห็นห้าอย่าง แล้วแตะวงกลมทีละวงเมื่อสังเกตได้หนึ่งอย่าง ถ้าขั้นไหนไม่สะดวก ให้กดถัดไปได้เลย",
+      "float": "เมื่อมีความคิดผุดขึ้นมา ลองนึกว่าวางความคิดนั้นลงบนใบไม้ แตะปุ่มปล่อยใบไม้ แล้วมองมันค่อย ๆ ลอยไปตามน้ำ ถ้าความคิดเดิมกลับมา ก็ปล่อยใบใหม่ได้",
+      "scan": "เริ่มจากสังเกตความรู้สึกที่เท้า แล้วค่อย ๆ ไล่ขึ้นไปตามส่วนของร่างกายที่หน้าจอแนะนำ เมื่อพร้อม ให้กดถัดไปตามจังหวะของตัวเอง",
+      "good": "ลองนึกถึงเรื่องดี ๆ หนึ่งอย่างในวันนี้ จะเป็นเรื่องเล็ก ๆ ก็ได้ เมื่อพร้อมแล้วให้กดถัดไป แล้วค่อยนึกถึงเรื่องที่สองและเรื่องที่สาม",
+      "sleep": "เลือกเสียงพื้นหลังที่ฟังสบาย ตั้งเวลาปิด แล้วกดเล่น เริ่มที่ระดับเสียงเบา ๆ และปรับได้ตามที่คุณสบาย"
+    }
+  },
+  "en": {
+    "label": "Read instructions",
+    "text": {
+      "breathe": "Sit or lie comfortably. Choose a rhythm and press Start. Follow the phase labels and countdown on screen, breathing only as comfortably as you can.",
+      "senses": "Notice five things you can see. Tap one circle for each thing you notice, then follow the rest of the prompts. Skip any step that does not work for you.",
+      "float": "When a thought comes up, imagine putting it on a leaf. Release the leaf and watch it float down the stream. You can release another leaf whenever you like.",
+      "scan": "Start by noticing how your feet feel. Follow the prompts upward through your body. Press Next whenever you are ready.",
+      "good": "Think of one good thing from today, however small. When you are ready, press Next and think of a second and then a third.",
+      "sleep": "Choose a background sound, set a timer, and press Play. Start at a low volume and adjust it to a comfortable level."
+    }
+  },
+  "zh": {
+    "label": "阅读说明",
+    "text": {
+      "breathe": "找一个舒服的姿势，选择合适的节奏，然后点开始。跟随屏幕上的提示和倒计时，保持呼吸舒适。",
+      "senses": "先找出五样你看得见的东西。每找到一样就点一个圆圈，再跟随屏幕提示继续。不方便完成的步骤可以跳过。",
+      "float": "当一个念头出现时，想象把它放在一片叶子上。点按钮放开叶子，看着它顺水漂走。念头回来时，可以再放一片叶子。",
+      "scan": "从脚开始，留意身体的感受，再按屏幕提示慢慢往上。准备好时，点下一步。",
+      "good": "想一件今天发生的好事，再小也可以。准备好后，点下一步，再想第二件和第三件。",
+      "sleep": "选择喜欢的背景声音，设置关闭时间，然后点播放。从较低的音量开始，再调到舒服的程度。"
+    }
+  }
+};
+  Object.keys(READ_GUIDES).forEach(function (l) { I18N[l].readGuide = READ_GUIDES[l].label; });
   var LANGS = ['th', 'en', 'zh'], LANG_CODE = { th: 'TH', en: 'EN', zh: '中' };
   var lang = 'th';
   function T(k) { var v = I18N[lang][k]; return v === undefined ? I18N.en[k] : v; }
@@ -962,7 +1165,7 @@ body.focus .gexit { display: inline-flex; }
   var PATTERNS = {
     box:   [['in', 4], ['hf', 4], ['out', 4], ['he', 4]],
     'long': [['in', 4], ['out', 6]],
-    equal: [['in', 5], ['out', 5]],
+
     sleep: [['in', 4], ['hf', 7], ['out', 8]],
     sigh:  [['in', 3, 0, 0.78], ['in2', 1], ['out', 7]],
     coh:   [['in', 6], ['out', 6]],
@@ -970,7 +1173,7 @@ body.focus .gexit { display: inline-flex; }
     custom: [['in', 4], ['hf', 4], ['out', 4]],
     quiet: [['sit', 1]]
   };
-  var ORDER = ['box', 'long', 'equal', 'sleep', 'sigh', 'coh', 'purse', 'custom', 'quiet'];
+  var ORDER = ['sleep', 'box', 'long'];   // other patterns stay defined but hidden (owner's choice)
   var custom = [4, 4, 4, 0], CRANGE = [[1, 10], [0, 10], [1, 12], [0, 10]];
   function setCustom() { PATTERNS.custom = [['in', custom[0]], ['hf', custom[1]], ['out', custom[2]], ['he', custom[3]]].filter(function (x) { return x[1] > 0; }); }
   var READY_SEC = 3, IDLE_COLOR = '#9FC7D1';
@@ -979,12 +1182,12 @@ body.focus .gexit { display: inline-flex; }
   var MINI_OP = { 'in': 1, in2: 0.8, hf: 0.6, out: 0.85, he: 0.4, sit: 0.7 };
   function lightNow() { return root.dataset.theme === 'light'; }
   function tcol(h) { if (!lightNow()) return h; var n = parseInt(h.slice(1), 16); return 'rgb(' + Math.round((n >> 16) * 0.5) + ',' + Math.round(((n >> 8) & 255) * 0.5) + ',' + Math.round((n & 255) * 0.5) + ')'; }
-  var SCENE_LOOK = { dark: [0x0B1330, 0x0A1029], light: [0x1F2C63, 0x1A2556] }, floorMat;   // the stage stays a dusk blue so light effects and text keep their contrast
+  var SCENE_LOOK = { dark: 0x0B1330, light: 0x1F2C63 };
   function applyLook() {
-    var r = theme === 'auto' ? (window.matchMedia && matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark') : theme;
+    var r = document.body.classList.contains('sleep') ? 'dark' : theme === 'auto' ? (window.matchMedia && matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark') : theme;
     root.dataset.theme = r; root.style.setProperty('--fs', FS[fsKey]); root.dataset.fs = fsKey; root.dataset.motion = RM ? 'reduce' : 'full';
     var tc = $('tc'); if (tc) tc.setAttribute('content', r === 'light' ? '#E7EEFD' : '#0D1530');
-    if (scene) { var sc = SCENE_LOOK[r]; scene.background.setHex(sc[0]); scene.fog.color.setHex(sc[0]); floorMat.color.setHex(sc[1]); fillLight.groundColor.setHex(sc[0]); }
+    if (scene) { var sc = SCENE_LOOK[r]; scene.fog.color.setHex(sc); fillLight.groundColor.setHex(sc); }
     if (motes) motes.visible = !RM;
   }
   function rgba(hex, a) { var n = parseInt(hex.slice(1), 16); return 'rgba(' + (n >> 16) + ',' + ((n >> 8) & 255) + ',' + (n & 255) + ',' + a + ')'; }
@@ -1008,11 +1211,11 @@ body.focus .gexit { display: inline-flex; }
   }
   function idleColor() { return PCOL[pattern] || IDLE_COLOR; }
 
-  var pattern = 'box', seq = [], starts = [], cycleSec = 16;
+  var pattern = 'sleep', seq = [], starts = [], cycleSec = 16;
   var state = 'idle';            // idle | ready | running | paused | done | rest
   var SOUNDS = ['rain', 'waves', 'stream', 'forest', 'night'], restSnd = 'rain', restLeft = 0, doneAt = 0;
   var duration = 120, t = 0, readyLeft = READY_SEC, lastPhase = -1;
-  var haptics = true, sound = false, voice = false, seen = false, bell = false, ambient = 'off', goal = 5, durB = 120, durQ = 600, theme = 'auto', fsKey = 'm', rmPref = null, FS = { m: 1, l: 1.2, xl: 1.4 };
+  var haptics = false, sound = false, voice = false, seen = false, bell = false, ambient = 'off', goal = 5, durB = 120, durQ = 600, theme = 'auto', fsKey = 'm', rmPref = null, FS = { m: 1, l: 1.2, xl: 1.4 };
 
   var store = {};
   // nothing is read from or written to the device: every visit starts fresh (project rule: store no data)
@@ -1201,7 +1404,7 @@ body.focus .gexit { display: inline-flex; }
     btnLang.setAttribute('aria-label', T('langBtnAria')(T('langName')));
     langBtns.forEach(function (b) { b.setAttribute('aria-checked', String(b.dataset.lang === lang)); });
     syncPatterns(); syncChips(); syncStartButton(); labelPills(); buildGuideList(); syncToggles();
-    $('hotline').innerHTML = T('g_foot'); gSync();
+    $('hotline').innerHTML = T('g_foot'); gSync(); if (window.syncSleep) syncSleep();
   }
 
   /* ---------- feedback: haptics + soft chime ---------- */
@@ -1492,7 +1695,7 @@ body.focus .gexit { display: inline-flex; }
   var C_SKIN = new THREE.Color(0x8fa6a6), C_CALM = new THREE.Color(0x7fc8c2), C_WARM = new THREE.Color(0xffb38a), C_GOLD = new THREE.Color(0xffc46b);
   var lamps, lampM = [];
   var cairn, stones = [], C_STONE = new THREE.Color(0x46696b);
-  var CAMS = { senses: [2.5, 0.7], breathe: [2.5, 0.7], float: [3.8, -0.6], scan: [2.3, 1.45], good: [2.6, 0.9] };
+  var CAMS = { senses: [2.5, 0.7], breathe: [2.5, 0.7], float: [4.45, 0.55], scan: [2.3, 1.45], good: [2.6, 0.9] };
   var stream, water, waterBase, leafGeo, leaves = [], spawnT = 0, LEAF_COLS = [0x5f7f2e, 0xa8741f, 0x8a4a1c, 0x4f7a32];
   var renderer, scene, camera, orb, orbMat, glowMat, blob, blobMat, keyLight, rimLight, fillLight, pointLight, ringMat, motes, moteMat, camDist = 8.2;
   var curColor = new THREE.Color(IDLE_COLOR), tgtColor = new THREE.Color(IDLE_COLOR);
@@ -1525,7 +1728,7 @@ body.focus .gexit { display: inline-flex; }
 
   function initGL() {
     try {
-      renderer = new THREE.WebGLRenderer({ canvas: canvas, antialias: true, powerPreference: 'high-performance' });
+      renderer = new THREE.WebGLRenderer({ canvas: canvas, alpha: true, antialias: true, powerPreference: 'high-performance' });
     } catch (e) { return false; }
     var BG = 0x0B1330;
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
@@ -1533,16 +1736,16 @@ body.focus .gexit { display: inline-flex; }
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
     renderer.toneMappingExposure = 1.0;
     renderer.shadowMap.enabled = true;
-    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+    renderer.shadowMap.type = THREE.PCFShadowMap;
 
     scene = new THREE.Scene();
-    scene.background = new THREE.Color(BG);
+    // The transparent canvas lets the lake artwork show through the 3D scene.
     scene.fog = new THREE.Fog(BG, 8, 17);
     scene.environment = buildEnv();
 
     camera = new THREE.PerspectiveCamera(38, 1, 0.1, 60);
 
-    floorMat = new THREE.MeshStandardMaterial({ color: 0x0A1029, roughness: 0.92, metalness: 0, envMapIntensity: 0.1 });
+    var floorMat = new THREE.ShadowMaterial({ opacity: 0.21, depthWrite: false });
     var floor = new THREE.Mesh(new THREE.CircleGeometry(14, 72), floorMat);
     floor.rotation.x = -Math.PI / 2; floor.receiveShadow = true; scene.add(floor);
 
@@ -1555,7 +1758,7 @@ body.focus .gexit { display: inline-flex; }
     var ringIn = new THREE.Mesh(new THREE.RingGeometry(0.9, 0.925, 96), ringMat);
     [ringOut, ringIn].forEach(function (r) { r.rotation.x = -Math.PI / 2; r.position.y = 0.012; scene.add(r); });
 
-    orbMat = new THREE.MeshPhysicalMaterial({ color: 0xb4d0d6, roughness: 0.16, metalness: 0, clearcoat: 1, clearcoatRoughness: 0.1,
+    orbMat = new THREE.MeshPhysicalMaterial({ color: 0xb4d0d6, roughness: 0.24, metalness: 0.06, clearcoat: 0.92, clearcoatRoughness: 0.18,
       emissive: new THREE.Color(IDLE_COLOR), emissiveIntensity: 0.28, envMapIntensity: 1.15 });
     orb = new THREE.Mesh(new THREE.SphereGeometry(1, 96, 64), orbMat);
     orb.castShadow = true; scene.add(orb);
@@ -1567,13 +1770,54 @@ body.focus .gexit { display: inline-flex; }
       side: THREE.BackSide, blending: THREE.AdditiveBlending, transparent: true, depthWrite: false
     });
     var glow = new THREE.Mesh(new THREE.SphereGeometry(1, 48, 32), glowMat);
-    glow.scale.setScalar(1.2); orb.add(glow);
+    glow.scale.setScalar(1.14); orb.add(glow);
 
     stream = new THREE.Group();
     var wg = new THREE.PlaneGeometry(34, 3.4, 136, 14); wg.rotateX(-Math.PI / 2);
     waterBase = wg.attributes.position.array.slice();
-    water = new THREE.Mesh(wg, new THREE.MeshPhysicalMaterial({ color: 0x0a2228, roughness: 0.2, metalness: 0.05, clearcoat: 0.7, clearcoatRoughness: 0.12, envMapIntensity: 0.45 }));
-    water.position.y = 0.09; water.receiveShadow = true; stream.add(water);   // above the floor so troughs never dip under it
+    water = new THREE.Mesh(wg, new THREE.ShaderMaterial({
+      uniforms: { flowTime: { value: 0 } },
+      transparent: true,
+      depthWrite: false,
+      vertexShader: [
+        'varying vec3 riverPosition;',
+        'varying vec3 riverNormal;',
+        'void main() {',
+        '  riverPosition = position;',
+        '  riverNormal = normal;',
+        '  gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);',
+        '}'
+      ].join('\n'),
+      fragmentShader: [
+        'uniform float flowTime;',
+        'varying vec3 riverPosition;',
+        'varying vec3 riverNormal;',
+        'void main() {',
+        '  float x = riverPosition.x;',
+        '  float z = riverPosition.z;',
+        '  float bank = abs(z - 0.19 * sin(x * 0.58));',
+        '  float edge = 1.42 + 0.10 * sin(x * 1.2);',
+        '  float coverage = 1.0 - smoothstep(edge - 0.15, edge + 0.08, bank);',
+        '  float movingX = x - flowTime * 0.46;',
+        '  float ripple = sin(z * 23.0 + 1.7 * sin(movingX * 2.3 + z * 3.8) - flowTime * 0.65);',
+        '  float brokenBands = smoothstep(0.17, 0.8, sin(movingX * 3.1 + z * 9.0) * 0.5 + 0.5);',
+        '  float gleam = smoothstep(0.62, 0.98, ripple) * brokenBands;',
+        '  float wash = 0.50 + 0.25 * sin(movingX * 1.4 + z * 4.7) + 0.2 * sin(z * 6.8 - movingX * 2.1);',
+        '  float center = 1.0 - smoothstep(0.25, 1.65, bank);',
+        '  vec3 deep = vec3(0.038, 0.16, 0.22);',
+        '  vec3 shallow = vec3(0.19, 0.51, 0.52);',
+        '  vec3 color = mix(deep, shallow, wash * 0.47 + center * 0.35);',
+        '  color += vec3(0.29, 0.47, 0.46) * gleam * (0.37 + center * 0.40);',
+        '  float bankLine = 1.0 - smoothstep(0.02, 0.25, abs(bank - edge + 0.17));',
+        '  color += vec3(0.29, 0.42, 0.39) * bankLine * (0.27 + brokenBands * 0.36);',
+        '  float reflectedLight = smoothstep(0.0, 0.13, riverNormal.z);',
+        '  color += vec3(0.06, 0.15, 0.17) * reflectedLight;',
+        '  gl_FragColor = vec4(color, coverage * 0.97);',
+        '}'
+      ].join('\n')
+    }));
+    water.position.y = 0.09;
+    stream.add(water);
     var sg = new THREE.SphereGeometry(1, 32, 20), sp = sg.attributes.position, v3 = new THREE.Vector3();
     for (var si = 0; si < sp.count; si++) {   // a little unevenness so bank rocks read as river stones
       v3.fromBufferAttribute(sp, si); var nn = 1 + 0.05 * Math.sin(v3.x * 5.1 + v3.z * 3.3) + 0.035 * Math.cos(v3.y * 7 + v3.x * 2);
@@ -1581,7 +1825,7 @@ body.focus .gexit { display: inline-flex; }
     }
     sg.computeVertexNormals();
     var rockMat = new THREE.MeshStandardMaterial({ color: 0x2a3f41, roughness: 0.75, envMapIntensity: 0.35 });
-    [[-3.4, 1.95, 0.55], [-1.3, -1.95, 0.42], [1.7, 2.0, 0.5], [3.6, -1.9, 0.6], [5.4, 1.9, 0.38], [-5.5, -1.85, 0.48], [0.2, 2.15, 0.3]].forEach(function (r, i) {
+    [[-3.4, 1.55, 0.55], [-1.3, -1.52, 0.42], [1.7, 1.50, 0.5], [3.6, -1.48, 0.6], [5.4, 1.42, 0.38], [-5.5, -1.50, 0.48], [0.2, 1.72, 0.3]].forEach(function (r, i) {
       var m = new THREE.Mesh(sg, rockMat); m.scale.set(r[2] * 0.95, r[2] * 0.4, r[2] * 0.65); m.position.set(r[0], r[2] * 0.14, r[1] * 1.05); m.rotation.y = i * 1.3;
       m.castShadow = m.receiveShadow = true; stream.add(m);
     });
@@ -1601,20 +1845,30 @@ body.focus .gexit { display: inline-flex; }
     part(bs, 0, -0.17, 0.07, 0.08, 0.11, 0.07, 0.21); part(bs, 0, 0.17, 0.07, 0.08, 0.11, 0.07, 0.21);
     part(bc, 1, -0.17, 0.7, 0, 0.11, 1.16, 0.11); part(bc, 1, 0.17, 0.7, 0, 0.11, 1.16, 0.11);
     part(bs, 2, 0, 1.36, 0, 0.34, 0.26, 0.22);
-    part(bc, 3, 0, 1.85, 0, 0.29, 0.72, 0.2);
+    part(bs, 3, 0, 1.82, 0, 0.35, 0.48, 0.225);
     part(bs, 4, 0, 2.18, 0, 0.42, 0.1, 0.18);
     part(bc, 4, -0.42, 1.72, 0, 0.075, 0.86, 0.075, 0.08); part(bc, 4, 0.42, 1.72, 0, 0.075, 0.86, 0.075, -0.08);
     part(bs, 4, -0.455, 1.24, 0, 0.08, 0.1, 0.06); part(bs, 4, 0.455, 1.24, 0, 0.08, 0.1, 0.06);
     part(bc, 5, 0, 2.3, 0, 0.07, 0.16, 0.07); part(bs, 5, 0, 2.55, 0, 0.19, 0.22, 0.2);
-    scanRing = new THREE.Mesh(new THREE.TorusGeometry(1, 0.03, 12, 96), new THREE.MeshBasicMaterial({ color: 0xffb38a, transparent: true, opacity: 0.85 }));
+    scanRing = new THREE.Mesh(new THREE.TorusGeometry(1, 0.026, 12, 96), new THREE.MeshBasicMaterial({ color: 0xc5a7ff, transparent: true, opacity: 0.85 }));
     scanRing.rotation.x = -Math.PI / 2; scanRing.position.y = 0.1; scanRing.scale.setScalar(0.5); body.add(scanRing);
     body.visible = false; scene.add(body);
 
     // three good things: three glass lanterns that light up one by one
     lamps = new THREE.Group();
     var lgeo = new THREE.SphereGeometry(0.3, 48, 32);
+    var lampTrim = new THREE.CylinderGeometry(0.135, 0.135, 0.055, 24);
+    var lampMetal = new THREE.MeshStandardMaterial({ color: 0x9b6441, roughness: 0.45, metalness: 0.45 });
+    var lampHandle = new THREE.TorusGeometry(0.082, 0.014, 8, 24);
     [[-1.05, 1.0, 0], [0, 1.4, 0.25], [1.05, 1.0, 0]].forEach(function (q, i) {
       var m = new THREE.Mesh(lgeo, new THREE.MeshPhysicalMaterial({ color: 0x33474a, roughness: 0.25, clearcoat: 1, envMapIntensity: 0.6, emissive: C_GOLD.clone(), emissiveIntensity: 0, toneMapped: false }));
+      m.scale.y = 1.2;
+      [-0.265, 0.265].forEach(function (y) {
+        var trim = new THREE.Mesh(lampTrim, lampMetal);
+        trim.position.y = y; m.add(trim);
+      });
+      var handle = new THREE.Mesh(lampHandle, lampMetal);
+      handle.position.y = 0.35; m.add(handle);
       m.position.set(q[0], q[1], q[2]); m.userData.y = q[1]; m.userData.cy = q[1]; m.castShadow = true; lamps.add(m); lampM.push(m);
     });
     lamps.visible = false; scene.add(lamps);
@@ -1623,7 +1877,7 @@ body.focus .gexit { display: inline-flex; }
     cairn = new THREE.Group();
     var cy = 0;
     [[1.25, 0.42], [1.02, 0.38], [0.82, 0.34], [0.64, 0.3], [0.48, 0.26]].forEach(function (d, i) {
-      var m = new THREE.Mesh(sg, new THREE.MeshStandardMaterial({ color: C_STONE.clone(), roughness: 0.55, envMapIntensity: 0.45, emissive: new THREE.Color(0) }));
+      var m = new THREE.Mesh(sg, new THREE.MeshStandardMaterial({ color: C_STONE.clone(), roughness: 0.7, envMapIntensity: 0.62, emissive: new THREE.Color(0) }));
       m.scale.set(d[0], d[1], d[0] * 0.86); cy += d[1] * (i ? 0.92 : 1); m.position.set(i % 2 ? 0.06 : -0.05, cy, i % 2 ? -0.04 : 0.03); cy += d[1] * 0.92;
       m.rotation.set(0.04 * (i % 2 ? 1 : -1), i * 0.9, 0.03 * (i % 3 - 1)); m.castShadow = m.receiveShadow = true; m.userData.y = m.position.y;
       cairn.add(m); stones.push(m);
@@ -1631,17 +1885,17 @@ body.focus .gexit { display: inline-flex; }
     cairn.scale.setScalar(0.7); cairn.visible = false; scene.add(cairn);
 
     keyLight = new THREE.DirectionalLight(0xfff1de, 1.6);
-    keyLight.position.set(-3.4, 7.5, 4.6);
+    keyLight.position.set(-4.2, 6.8, 3.8);
     keyLight.castShadow = true;
     var sm = renderer.capabilities.maxTextureSize >= 4096 ? 2048 : 1024;
     keyLight.shadow.mapSize.set(sm, sm);
     keyLight.shadow.camera.near = 2; keyLight.shadow.camera.far = 22;
     keyLight.shadow.camera.left = -3.6; keyLight.shadow.camera.right = 3.6; keyLight.shadow.camera.top = 3.6; keyLight.shadow.camera.bottom = -3.6;
-    keyLight.shadow.radius = 5; keyLight.shadow.bias = -0.0004; keyLight.shadow.normalBias = 0.02;
+    keyLight.shadow.radius = 3; keyLight.shadow.bias = -0.0004; keyLight.shadow.normalBias = 0.02;
     scene.add(keyLight);
 
-    rimLight = new THREE.DirectionalLight(0xffffff, 1.5); rimLight.position.set(4, 3, -7); scene.add(rimLight);
-    fillLight = new THREE.HemisphereLight(0xa9c2ff, 0x0b1330, 0.4); scene.add(fillLight);
+    rimLight = new THREE.DirectionalLight(0xffffff, 1.5); rimLight.position.set(3.5, 4.2, -5.5); scene.add(rimLight);
+    fillLight = new THREE.HemisphereLight(0xc5ddff, 0x16243b, 0.42); scene.add(fillLight);
     pointLight = new THREE.PointLight(0xffffff, 1, 6.5, 2); scene.add(pointLight);
 
     if (!RM) {
@@ -1682,7 +1936,7 @@ body.focus .gexit { display: inline-flex; }
     var gap = 0.3 + 0.28 * vs + bob;
 
     document.documentElement.style.setProperty('--fb-s', (0.62 + 0.5 * vs).toFixed(3));
-    if (!glOK) return;
+    if (!glOK || stage.dataset.topic === 'sleep') return;
 
     curColor.lerp(tgtColor, 1 - Math.exp(-dt * 3.2));
 
@@ -1691,20 +1945,21 @@ body.focus .gexit { display: inline-flex; }
     orb.scale.setScalar(R);
     orb.position.y = R + gap;
     tmp.copy(white).lerp(curColor, 0.22); orbMat.color.copy(tmp).multiplyScalar(0.95);
-    orbMat.emissive.copy(curColor); orbMat.emissiveIntensity = 0.2 + 0.32 * vs;
+    orbMat.emissive.copy(curColor); orbMat.emissiveIntensity = 0.14 + 0.28 * vs;
     glowMat.uniforms.uColor.value.copy(curColor); glowMat.uniforms.uK.value = 0.7 + 0.6 * vs;
 
-    blob.scale.setScalar(R * 3.3); blobMat.opacity = 0.72 - 0.32 * vs;
+    blob.scale.setScalar(R * 3.3); blobMat.opacity = 0.55 - 0.24 * vs;
     ringMat.color.copy(curColor); ringMat.opacity = 0.2 + 0.16 * vs;
 
     tmp.copy(white).lerp(curColor, 0.18); keyLight.color.copy(tmp).lerp(warm, 0.55);
-    keyLight.intensity = 1.35 + 0.35 * vs;
-    rimLight.color.copy(curColor); rimLight.intensity = 0.8 + 0.9 * vs;
+    keyLight.intensity = 1.22 + 0.32 * vs;
+    rimLight.color.copy(curColor); rimLight.intensity = 0.98 + 0.74 * vs;
     pointLight.color.copy(curColor); pointLight.position.set(0, orb.position.y, 0); pointLight.intensity = 0.4 + 0.75 * vs;
-    fillLight.intensity = 0.22 + 0.08 * vs;
+    fillLight.intensity = 0.40 + 0.08 * vs;
     }
 
-    if (motes) {
+    if (motes) motes.visible = !RM;
+    if (motes && !RM) {
       var p = motes.geometry.attributes.position, arr = p.array;
       for (var i = 0; i < arr.length; i += 3) { arr[i + 1] += dt * 0.12; if (arr[i + 1] > 5.2) arr[i + 1] = 0.2; }
       p.needsUpdate = true; moteMat.color.copy(curColor).lerp(white, 0.5); moteMat.opacity = 0.3 + 0.3 * vs;
@@ -1724,16 +1979,24 @@ body.focus .gexit { display: inline-flex; }
   }
   function announce(s) { elLive.textContent = s; }
 
+  var BREATH_PULSES = { in: [55], in2: [55], hf: [40, 65, 40], he: [40, 65, 40], out: [150] };
+  var breathMeter = $('breathMeter');
   function onPhaseChange(k) {
     var type = seq[k].type, M = TYPE[type];
     setPhaseColor(M.color);
     announce(T('p_' + type));
-    buzz(type === 'hf' || type === 'he' ? [18] : [30]);
+    if (BREATH_PULSES[type]) buzz(BREATH_PULSES[type]);
     chime(M.tone, type === 'hf' || type === 'he' ? 0.7 : 1.4);
     speak(T('p_' + type));
   }
 
   function render() {
+    if (mode !== 'breathe' || state !== 'running' || pattern === 'quiet') {
+      if (!breathMeter.hidden) {
+        breathMeter.hidden = true;
+        delete stage.dataset.breathPhase;
+      }
+    }
     if (mode !== 'breathe') { gReadout(); return; }
     var total = totalCycles(), q = pattern === 'quiet';
     if (state === 'idle') {
@@ -1750,7 +2013,13 @@ body.focus .gexit { display: inline-flex; }
       setText(elTime, '00:00'); setText(elCycle, String(total));
     } else {
       var L = locate(t), p = seq[L.k];
-      var n = Math.min(p.sec, Math.floor(L.inPhase + 1e-6) + 1);   // counts up 1, 2, 3 … to the phase length
+      var remaining = Math.min(p.sec - L.inPhase, duration - t);
+      var n = Math.max(1, Math.ceil(remaining));
+      if (state === 'running' && !q) {
+        if (stage.dataset.breathPhase !== p.type) stage.dataset.breathPhase = p.type;
+        breathMeter.hidden = false;
+        breathMeter.value = Math.max(0, remaining / p.sec);
+      }
       setText(elCount, state === 'paused' ? '||' : (q ? mmss(duration - t) : String(n)));
       setText(elPhase, state === 'paused' ? T('paused') : T('p_' + p.type));
       setText(elHint, state === 'paused' ? T('pausedHint') : T('h_' + p.type));
@@ -1865,20 +2134,32 @@ body.focus .gexit { display: inline-flex; }
   var sheets = Array.prototype.slice.call(document.querySelectorAll('.sheet')), appEl = $('app'), lastFocus = null, openEl = null;
   function openSheet(el) {
     if (openEl) return;
-    pauseNow(); lastFocus = document.activeElement; openEl = el; el.hidden = false;
+    stopIntroAudio(); pauseNow(); lastFocus = document.activeElement; openEl = el; el.hidden = false;
     try { appEl.inert = true; } catch (e) {}
     var c = el.querySelector('.card'); c.scrollTop = 0;
     try { c.focus({ preventScroll: true }); } catch (e) { c.focus(); }
   }
   function setGuideBtn(onb) { var b = $('closeGuide'); b.dataset.i18n = onb ? 'nextPg' : 'gotIt'; b.textContent = T(onb ? 'nextPg' : 'gotIt'); }
   function showGuideStep() { $('stepTag').hidden = false; $('sheet').classList.add('page'); setGuideBtn(true); openSheet($('sheet')); }
+  $('readGuideBtn').addEventListener('click', function () {
+    $('readGuideTitle').textContent = $('appTitle').textContent;
+    $('readGuideText').textContent = READ_GUIDES[lang].text[stage.dataset.topic];
+    openSheet($('readGuide'));
+  });
+  $('topicBtn').addEventListener('click', function () {
+    var picker = $('pick');
+    picker.removeAttribute('data-lock');
+    $('pickStep').hidden = true;
+    $('closePick').hidden = false;
+    openSheet(picker);
+  });
   function closeSheet() {
     if (!openEl) return;
     var el = openEl; openEl = null; el.hidden = true;
     try { appEl.inert = false; } catch (e) {}
     var onb = false;
     if (el.id === 'sheet') { $('stepTag').hidden = true; el.classList.remove('page'); setGuideBtn(false); if (!seen) { seen = true; onb = true; persist(); } }
-    if (onb) { openSheet($('pick')); return; }   // page 3: pick an exercise
+    if (onb) { $('pick').setAttribute('data-lock', ''); $('pickStep').hidden = false; $('closePick').hidden = true; openSheet($('pick')); return; }   // page 3: pick an exercise
     if (lastFocus && lastFocus.focus) lastFocus.focus();
   }
   sheets.forEach(function (el) {
@@ -1932,19 +2213,21 @@ body.focus .gexit { display: inline-flex; }
     lf.m.visible = true;
   }
   function floatVisuals(dt) {
-    var s = clockT;
+    var s = RM ? 0 : clockT;
+    water.material.uniforms.flowTime.value = s;
     if (!RM) {
       var a = water.geometry.attributes.position, arr = a.array;
       for (var i = 0; i < arr.length; i += 3) arr[i + 1] = waveH(waterBase[i], waterBase[i + 2], s);
       a.needsUpdate = true; water.geometry.computeVertexNormals();
     }
-    spawnT -= dt;
-    if (spawnT <= 0) { addLeaf(false, -9); spawnT = 6 + Math.random() * 4; }
+    if (!RM) spawnT -= dt;
+    if (!RM && spawnT <= 0) { addLeaf(false, -9); spawnT = 6 + Math.random() * 4; }
     leaves.forEach(function (l) {
       if (!l.on) return;
-      l.x += l.sp * dt; l.rot += l.spin * dt; l.pop = Math.min(1, l.pop + dt * 1.8);
+      if (!RM) { l.x += l.sp * dt; l.rot += l.spin * dt; }
+      l.pop = RM ? 1 : Math.min(1, l.pop + dt * 1.8);
       var k = 1 - Math.pow(1 - l.pop, 3);
-      l.m.position.set(l.x, 0.12 + (RM ? 0 : waveH(l.x, l.z, s)), l.z + Math.sin(s * 0.5 + l.x) * 0.06);
+      l.m.position.set(l.x, 0.148 + (RM ? 0 : waveH(l.x, l.z, s)), l.z + (RM ? 0 : Math.sin(s * 0.5 + l.x) * 0.06));
       l.m.rotation.set(0, l.rot, 0); l.m.scale.setScalar(l.s * k);
       if (l.x > 9.5) { l.on = false; l.m.visible = false; }
     });
@@ -2037,11 +2320,40 @@ body.focus .gexit { display: inline-flex; }
     announce(T('ss_sense')[gStep - 1] + ' ' + got + ' / ' + N);
     if (got >= N) { var st = gStep; setTimeout(function () { if (mode === 'senses' && gStep === st) gGo(st + 1); }, 650); }
   }
+  var introAudio = new Audio();
+  var introTopic;
+  var introSources = {"breathe":"audio/breathe.mp3","senses":"audio/senses.mp3","float":"audio/float.mp3","scan":"audio/scan.mp3","good":"audio/good.mp3","sleep":"audio/sleep.mp3"};
+  introAudio.preload = 'none';
+  function stopIntroAudio() {
+    introAudio.pause();
+    introAudio.currentTime = 0;
+  }
+  function syncIntroAudio() {
+    if (stage.dataset.topic !== introTopic || lang !== 'th') stopIntroAudio();
+    introTopic = stage.dataset.topic;
+    $('introAudioBtn').hidden = lang !== 'th';
+  }
+  ['play', 'pause', 'ended'].forEach(function (event) {
+    introAudio.addEventListener(event, function () {
+      $('introAudioBtn').textContent = introAudio.paused ? 'ฟังคำแนะนำ' : 'หยุดคำแนะนำ';
+    });
+  });
+  $('introAudioBtn').addEventListener('click', function () {
+    if (!introAudio.paused) { stopIntroAudio(); return; }
+    var source = introSources[introTopic];
+    if (introAudio.getAttribute('src') !== source) introAudio.src = source;
+    introAudio.play().catch(function (error) {
+      if (error.name !== 'AbortError') announce('เล่นเสียงคำแนะนำไม่ได้');
+    });
+  });
+  ['startBtn', 'gNext', 'slGo'].forEach(function (id) { $(id).addEventListener('click', stopIntroAudio, true); });
+  document.addEventListener('visibilitychange', function () { if (document.hidden) stopIntroAudio(); });
   function gSync() {
+    stage.dataset.topic = document.body.classList.contains('sleep') ? 'sleep' : mode;
+    syncIntroAudio();
     var g = mode !== 'breathe';
     document.body.classList.toggle('mode-guided', g);
     $('bPanel').hidden = g; $('gPanel').hidden = !g;
-    Array.prototype.forEach.call(document.querySelectorAll('#modes .chip'), function (c) { c.setAttribute('aria-checked', String(c.dataset.mode === mode)); });
     $('appTitle').textContent = g ? X('title') : T('title');
     syncFocus();
     if (!g) return;
@@ -2072,8 +2384,19 @@ body.focus .gexit { display: inline-flex; }
     if (m !== 'breathe') setPhaseColor(EX[m].col); else { setPhaseColor(idleColor()); syncPatterns(); }
     gSync(); announce(m !== 'breathe' ? X('title') : T('title'));
   }
-  Array.prototype.forEach.call(document.querySelectorAll('#pick .pk'), function (c) { c.addEventListener('click', function () { closeSheet(); setMode(c.dataset.mode); buzz([15]); var t = document.querySelector('#modes .chip[data-mode="' + c.dataset.mode + '"]'); if (t) t.focus({ preventScroll: true }); }); });
-  Array.prototype.forEach.call(document.querySelectorAll('#modes .chip'), function (c) { c.addEventListener('click', function () { setMode(c.dataset.mode); }); });
+  Array.prototype.forEach.call(document.querySelectorAll('#pick .pk[data-mode]'), function (button) {
+    button.addEventListener('click', function () {
+      closeSheet();
+      if (document.body.classList.contains('sleep')) {
+        document.body.classList.remove('sleep');
+        applyLook();
+      }
+      setMode(button.dataset.mode);
+      gSync();
+      buzz([15]);
+      $('topicBtn').focus({ preventScroll: true });
+    });
+  });
   $('gNext').addEventListener('click', function () { var n = EX[mode].n; if (gStep > n) floated = 0; gGo(gStep > n ? 1 : gStep + 1); });
   $('gExit').addEventListener('click', function () { gGo(0); });
   $('gBack').addEventListener('click', function () { if (gStep > EX[mode].n) setMode('breathe'); else gGo(gStep - 1); });
@@ -2111,6 +2434,157 @@ body.focus .gexit { display: inline-flex; }
     updateVisuals(dt);
     requestAnimationFrame(frame);
   }
+
+  /* ---------- sleep sounds: white / pink / brown noise played through an <audio> loop so it keeps going with the screen locked ---------- */
+  var SL = {
+    th: { pk: 'ฟังเสียงเบาๆ ผสมเสียงธรรมชาติ ช่วยให้หลับง่าย', pd: '15-60 นาที', mix: 'สัดส่วนเสียง',  tab: 'เสียงช่วยนอน', snd: 'เสียงพื้นหลัง', amb: 'เสียงบรรยากาศ (ผสมได้)', none: 'ไม่มี', rain: 'ฝน', waves: 'คลื่น', wind: 'ลม', fire: 'กองไฟ', stream: 'ลำธาร', white: 'White', pink: 'Pink', brown: 'Brown', time: 'ปิดเองใน', off: 'ไม่ปิด', min: function (m) { return m + ' นาที'; },
+      play: 'เล่นเสียง', stop: 'หยุด', left: function (s) { return 'ปิดในอีก ' + s; }, on: 'กำลังเล่น · ไม่ตั้งเวลาปิด',
+      note: 'Brown ทุ้มนุ่ม · Pink กลางๆ · White ใสแบบพัดลม · เลือกเสียงบรรยากาศเพิ่มเพื่อผสมกัน · เสียงจะค่อยๆ เบาลงในนาทีสุดท้ายก่อนปิด · ล็อกจอได้ เสียงยังเล่นต่อ · ปรับความดังด้วยปุ่มเสียงของเครื่อง' },
+    en: { pk: 'Soft noise and nature sounds to drift off', pd: '15-60 min', mix: 'Mix balance',  tab: 'Sleep sounds', snd: 'Noise', amb: 'Ambience (mix in)', none: 'None', rain: 'Rain', waves: 'Waves', wind: 'Wind', fire: 'Fire', stream: 'Stream', white: 'White', pink: 'Pink', brown: 'Brown', time: 'Stop after', off: 'Never', min: function (m) { return m + ' min'; },
+      play: 'Play', stop: 'Stop', left: function (s) { return 'Stops in ' + s; }, on: 'Playing · no timer',
+      note: 'Brown is deep and soft · Pink is in between · White is bright like a fan · Add an ambience to mix them · Fades out over the last minute · You can lock the screen · Use your phone’s volume buttons' },
+    zh: { pk: '柔和噪音和自然声，帮助入睡', pd: '15-60 分钟', mix: '混合比例',  tab: '助眠声音', snd: '底噪', amb: '环境声（可混合）', none: '无', rain: '雨', waves: '海浪', wind: '风', fire: '篝火', stream: '溪流', white: '白噪音', pink: '粉红噪音', brown: '棕色噪音', time: '定时关闭', off: '不关闭', min: function (m) { return m + ' 分钟'; },
+      play: '播放', stop: '停止', left: function (s) { return s + ' 后停止'; }, on: '正在播放 · 未定时',
+      note: '棕色低沉柔和 · 粉红居中 · 白噪音像风扇 · 可再选环境声混合 · 关闭前最后一分钟逐渐变小 · 可以锁屏，声音继续播放 · 用手机音量键调节' }
+  };
+  function S(k) { return (SL[lang] || SL.en)[k]; }
+  var FADE = 60, volOK = (function () { try { var t = new Audio(); t.volume = 0.5; return t.volume === 0.5; } catch (e) { return false; } })();   // iOS ignores element volume
+  var slMix = 70, slLoop = null, slTail = false, slKind = 'brown', slAmb = 'none', slMin = 30, slEl = null, slEnd = 0, slTick = 0, slFade = 0, slUrls = {};
+  // tiny RBJ biquad so sounds are rendered synchronously inside the tap (iOS needs play() in the gesture)
+  function bq(type, sr, f, q) {
+    var o = { x1: 0, x2: 0, y1: 0, y2: 0 };
+    o.set = function (f) { var w = 2 * Math.PI * f / sr, c = Math.cos(w), al = Math.sin(w) / (2 * q), a0 = 1 + al;
+      if (type === 'lp') { o.b0 = (1 - c) / 2 / a0; o.b1 = (1 - c) / a0; o.b2 = o.b0; }
+      else if (type === 'hp') { o.b0 = (1 + c) / 2 / a0; o.b1 = -(1 + c) / a0; o.b2 = o.b0; }
+      else { o.b0 = al / a0; o.b1 = 0; o.b2 = -al / a0; }
+      o.a1 = -2 * c / a0; o.a2 = (1 - al) / a0; };
+    o.run = function (x) { var y = o.b0 * x + o.b1 * o.x1 + o.b2 * o.x2 - o.a1 * o.y1 - o.a2 * o.y2; o.x2 = o.x1; o.x1 = x; o.y2 = o.y1; o.y1 = y; return y; };
+    o.set(f); return o;
+  }
+  function rms(x) { var t = 0; for (var i = 0; i < x.length; i++) t += x[i] * x[i]; return Math.sqrt(t / x.length) || 1; }
+  function noiseBed(kind, n) {
+    var x = new Float32Array(n), b0 = 0, b1 = 0, b2 = 0, b3 = 0, b4 = 0, b5 = 0, b6 = 0, last = 0;
+    for (var i = 0; i < n; i++) {
+      var w = Math.random() * 2 - 1;
+      if (kind === 'white') x[i] = w;
+      else if (kind === 'pink') {   // Paul Kellet's pink filter
+        b0 = 0.99886 * b0 + w * 0.0555179; b1 = 0.99332 * b1 + w * 0.0750759; b2 = 0.969 * b2 + w * 0.153852;
+        b3 = 0.8665 * b3 + w * 0.3104856; b4 = 0.55 * b4 + w * 0.5329522; b5 = -0.7616 * b5 - w * 0.016898;
+        x[i] = b0 + b1 + b2 + b3 + b4 + b5 + b6 + w * 0.5362; b6 = w * 0.115926;
+      } else { last = (last + 0.02 * w) / 1.02; x[i] = last; }
+    }
+    return x;
+  }
+  // nature beds; slow swells use whole cycles per 20 s so the loop point is smooth
+  function ambBed(kind, n, sr) {
+    var x = new Float32Array(n), i, w, t, br = 0, sm = 0, sm2 = 0, d = 0, dv = 0, P = 2 * Math.PI;
+    var f1 = bq('bp', sr, 2600, 0.5), f2 = bq('lp', sr, 400, 0.7), f3 = bq('bp', sr, 4200, 1.5), f4 = bq('bp', sr, 900, 0.8), f5 = bq('bp', sr, 1900, 1.4), f6 = bq('hp', sr, 1500, 0.7);
+    for (i = 0; i < n; i++) {
+      w = Math.random() * 2 - 1; t = i / sr; br = (br + 0.02 * w) / 1.02;
+      if (kind === 'rain') {
+        if (Math.random() < 40 / sr) { d = 0.4 + Math.random(); dv = Math.exp(-1 / (sr * (0.002 + Math.random() * 0.006))); }   // droplets
+        d *= dv; x[i] = f1.run(w) * 0.5 + f2.run(br) * 3 + f3.run(w * d) * 1.4;
+      } else if (kind === 'waves') {
+        var sw = 0.5 - 0.5 * Math.cos(P * t / 10), env = 0.15 + 0.85 * sw * sw;   // one wave every 10 s
+        x[i] = (f2.run(br) * 4 + f6.run(w) * 0.25 * sw * sw * sw) * env;
+      } else if (kind === 'wind') {
+        if (!(i & 63)) f4.set(450 + 250 * Math.sin(P * t / 20) + 120 * Math.sin(P * t / 4));
+        var g = 0.45 + 0.35 * Math.sin(P * t / 10) + 0.2 * Math.sin(P * t / 2.5 + 1);
+        x[i] = (f4.run(w) * 1.2 + f2.run(br) * 1.5) * g;
+      } else if (kind === 'fire') {
+        if (Math.random() < 12 / sr) { d = 0.5 + Math.random() * 1.5; dv = Math.exp(-1 / (sr * (0.0008 + Math.random() * 0.003))); }   // crackles
+        d *= dv; x[i] = f2.run(br) * 2.5 + f6.run(w * d) * 1.8 + f5.run(w * d * 0.5);
+      } else {   // stream: bubbly band noise moved by slow random envelopes
+        sm += (Math.abs(w) - sm) * (8 / sr); sm2 += (Math.random() - sm2) * (3 / sr);
+        x[i] = f4.run(w) * (0.4 + sm * 1.2) + f5.run(w) * sm2 * 0.9 + f2.run(br) * 1.2;
+      }
+    }
+    return x;
+  }
+  // ~20 s loop; beds are cached so moving the mix slider only re-mixes. The tail is crossfaded into the head so the loop has no click
+  var SR = 32000, LOOP = SR * 20, beds = {};
+  function bed(k, isAmb) { var id = (isAmb ? 'a:' : 'n:') + k; if (!beds[id]) { var x = isAmb ? ambBed(k, LOOP + SR, SR) : noiseBed(k, LOOP + SR); var g = 1 / rms(x); for (var i = 0; i < x.length; i++) x[i] *= g; beds[id] = x; } return beds[id]; }
+  function mixLoop(kind, ak, mix) {
+    var L = LOOP, F = SR, i, nz = kind !== 'none' ? bed(kind, false) : null, am = ak !== 'none' ? bed(ak, true) : null;
+    var th = (nz && am ? mix / 100 : am ? 1 : 0) * Math.PI / 2;   // equal-power balance: 0 = all noise, 100 = all ambience
+    var gn = 0.14 * Math.cos(th) * (kind === 'white' ? 0.7 : 1), ga = 0.14 * Math.sin(th), y = new Float32Array(L);
+    function at(j) { return (nz ? nz[j] * gn : 0) + (am ? am[j] * ga : 0); }
+    for (i = 0; i < L; i++) { var v = i < F ? at(i) * Math.sqrt(i / F) + at(L + i) * Math.sqrt(1 - i / F) : at(i); y[i] = Math.tanh(v); }   // tanh soft-limits crackles
+    return y;
+  }
+  function wavUrl(y) {
+    var N = y.length, buf = new ArrayBuffer(44 + N * 2), v = new DataView(buf), i;
+    function str(o, t) { for (var k = 0; k < t.length; k++) v.setUint8(o + k, t.charCodeAt(k)); }
+    str(0, 'RIFF'); v.setUint32(4, 36 + N * 2, true); str(8, 'WAVEfmt '); v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 1, true);
+    v.setUint32(24, SR, true); v.setUint32(28, SR * 2, true); v.setUint16(32, 2, true); v.setUint16(34, 16, true); str(36, 'data'); v.setUint32(40, N * 2, true);
+    for (i = 0; i < N; i++) v.setInt16(44 + i * 2, Math.max(-1, Math.min(1, y[i])) * 32767, true);
+    return URL.createObjectURL(new Blob([buf], { type: 'audio/wav' }));
+  }
+  function fmt(s) { var m = Math.floor(s / 60), r = s % 60; return (m < 10 ? '0' : '') + m + ':' + (r < 10 ? '0' : '') + r; }
+  function slCheck() {
+    var on = !!(slEl && !slEl.paused);
+    if (on && slEnd && Date.now() >= slEnd) { slStop(); return; }
+    var rem = slEnd ? (slEnd - Date.now()) / 1000 : Infinity;
+    if (on && rem < FADE) {   // ease out over the last minute so the timer never cuts off suddenly
+      if (volOK) slEl.volume = Math.max(0, Math.min(1, rem / FADE)) * Math.max(0, Math.min(1, rem / FADE));
+      else if (!slTail && slLoop) {   // iOS: swap to a pre-faded clip that starts where the loop is now
+        slTail = true; var N = Math.ceil(rem * SR), t = new Float32Array(N), p0 = Math.floor(slEl.currentTime * SR) % slLoop.length;
+        for (var j = 0; j < N; j++) { var f = 1 - j / N; t[j] = slLoop[(p0 + j) % slLoop.length] * f * f; }
+        slEl.loop = false; slEl.src = wavUrl(t); var pr = slEl.play(); if (pr && pr.catch) pr.catch(function () {});
+      }
+    }
+    $('slLeft').textContent = !on ? '' : slEnd ? S('left')(fmt(Math.ceil((slEnd - Date.now()) / 1000))) : S('on');
+  }
+  function slPlay() {
+    if (!slEl) { slEl = new Audio(); slEl.loop = true; slEl.addEventListener('timeupdate', slCheck); slEl.addEventListener('ended', function () { slStop(); }); slEl.addEventListener('pause', function () { clearInterval(slTick); syncSleep(); }); }
+    if (slKind === 'none' && slAmb === 'none') slKind = 'brown';
+    var key = slKind + '|' + slAmb + '|' + slMix, pos = slEl.currentTime || 0, wasOn = !slEl.paused;
+    if (!slUrls[key]) { Object.keys(slUrls).forEach(function (k) { if (k.slice(-1) !== 'y') URL.revokeObjectURL(slUrls[k]); }); slUrls = {}; slLoop = mixLoop(slKind, slAmb, slMix); slUrls[key] = wavUrl(slLoop); slUrls[key + 'y'] = slLoop; } else slLoop = slUrls[key + 'y'];
+    if (slEl.src !== slUrls[key] || slTail) { slEl.src = slUrls[key]; if (wasOn && !slTail) try { slEl.currentTime = pos % 20; } catch (e) {} }
+    slTail = false; slEl.loop = true;
+    clearInterval(slFade); slEl.volume = 1;
+    slEnd = slMin ? Date.now() + slMin * 60000 : 0;
+    var pr = slEl.play(); if (pr && pr.catch) pr.catch(function () {});
+    clearInterval(slTick); slTick = setInterval(slCheck, 1000);
+    if ('mediaSession' in navigator && window.MediaMetadata) {
+      navigator.mediaSession.metadata = new MediaMetadata({ title: [slKind, slAmb].filter(function (k) { return k !== 'none'; }).map(S).join(' + '), artist: S('tab') });
+      try { navigator.mediaSession.setActionHandler('pause', slStop); navigator.mediaSession.setActionHandler('play', slPlay); } catch (e) {}
+    }
+    syncSleep();
+  }
+  function slStop() {
+    clearInterval(slTick); slTick = 0; slEnd = 0; if (!slEl) return;
+    var e = slEl, k = 0, v0 = e.volume;
+    clearInterval(slFade); slFade = setInterval(function () { k++; try { e.volume = Math.max(0, v0 * (1 - k / 20)); } catch (x) {} if (k >= 20) { clearInterval(slFade); e.pause(); } }, 100);   // fade where volume is settable (not iOS)
+    syncSleep();
+  }
+  function syncSleep() {
+    var playing = !!(slEl && !slEl.paused && slTick);
+    $('pkSleepT').textContent = S('tab'); $('pkSleepD').textContent = S('pk'); $('pkSleepM').textContent = S('pd');
+    $('slSndLbl').textContent = S('snd'); $('slAmbLbl').textContent = S('amb');
+    Array.prototype.forEach.call(document.querySelectorAll('#slAmb .chip'), function (c) { c.textContent = S(c.dataset.amb2); c.setAttribute('aria-checked', String(c.dataset.amb2 === slAmb)); }); $('slTimeLbl').textContent = S('time'); $('slNote').textContent = S('note');
+    Array.prototype.forEach.call(document.querySelectorAll('#slSnd .chip'), function (c) { c.textContent = S(c.dataset.noise); c.setAttribute('aria-checked', String(c.dataset.noise === slKind)); });
+    Array.prototype.forEach.call(document.querySelectorAll('#slTime .chip'), function (c) { var m = +c.dataset.sl; c.textContent = m ? S('min')(m) : S('off'); c.setAttribute('aria-checked', String(m === slMin)); });
+    $('slGo').textContent = playing ? S('stop') : S('play');
+    $('slMixBox').hidden = slKind === 'none' || slAmb === 'none'; $('slMixN').textContent = S(slKind); $('slMixA').textContent = S(slAmb); $('slMix').setAttribute('aria-label', S('mix'));
+    if (document.body.classList.contains('sleep')) $('appTitle').textContent = S('tab');
+    slCheck();
+  }
+  window.syncSleep = syncSleep;
+  $('pkSleep').addEventListener('click', function () {
+    closeSheet();
+    if (state !== 'idle' && state !== 'done') { if (amb) stopAmb(1); toIdle(); }
+    document.body.classList.add('sleep'); stage.dataset.topic = 'sleep'; syncIntroAudio(); applyLook();
+    syncSleep(); announce(S('tab'));
+    buzz([15]);
+    $('topicBtn').focus({ preventScroll: true });
+  });
+  Array.prototype.forEach.call(document.querySelectorAll('#slSnd .chip'), function (c) { c.addEventListener('click', function () { slKind = c.dataset.noise; if (slKind === 'none' && slAmb === 'none') slAmb = 'rain'; if (slEl && !slEl.paused && slTick) slPlay(); else syncSleep(); }); });
+  Array.prototype.forEach.call(document.querySelectorAll('#slAmb .chip'), function (c) { c.addEventListener('click', function () { slAmb = c.dataset.amb2; if (slKind === 'none' && slAmb === 'none') slKind = 'brown'; if (slEl && !slEl.paused && slTick) slPlay(); else syncSleep(); }); });
+  Array.prototype.forEach.call(document.querySelectorAll('#slTime .chip'), function (c) { c.addEventListener('click', function () { slMin = +c.dataset.sl; if (slEl && !slEl.paused && slTick) slPlay(); else syncSleep(); }); });
+  $('slMix').addEventListener('change', function () { slMix = +this.value; if (slEl && !slEl.paused && slTick) slPlay(); });   // on release: re-mixing on every step would stutter
+  $('slGo').addEventListener('click', function () { if (slEl && !slEl.paused && slTick) slStop(); else slPlay(); });
+  document.addEventListener('visibilitychange', function () { if (!document.hidden) slCheck(); });
 
   applyLook(); buildSeq(); buildPills(); syncToggles(); setPhaseColor(idleColor());
   applyLang();

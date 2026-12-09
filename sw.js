@@ -1,6 +1,7 @@
 // Offline cache. Bump CACHE when you change any file so installed apps pick up the update.
-const CACHE = 'pai-jai-v17';
-const SHELL = ['./', 'index.html', 'manifest.webmanifest', 'vendor/three.min.js',
+const CACHE = 'pai-jai-v29';
+const SHELL = ['./', 'index.html', 'manifest.webmanifest', 'vendor/three.min.js', 'images/moonlit-lake.jpg',
+  'audio/breathe.mp3', 'audio/senses.mp3', 'audio/float.mp3', 'audio/scan.mp3', 'audio/good.mp3', 'audio/sleep.mp3',
   'icons/icon-192.png', 'icons/icon-512.png', 'icons/icon-maskable-512.png', 'icons/apple-touch-icon.png'];
 
 self.addEventListener('install', (e) => {

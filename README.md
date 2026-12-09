@@ -1,34 +1,22 @@
-# ploy-jai (ปล่อยใจ)
+# ปล่อยใจ (PWA): หายใจ, 5 สัมผัส, ปล่อยความคิด, สแกนร่างกาย, ขอบคุณ 3 อย่าง
 
-Free calming web app with guided breathing, 5 senses grounding, letting thoughts float, body scan and gratitude, with soft 3D visuals. Thai, English and Chinese. No data stored, works offline.
+โฟลเดอร์นี้พร้อมวางบน GitHub Pages ได้เลย ไม่ต้องติดตั้งหรือ build อะไรเพิ่ม
 
-**Open it:** https://keng14.github.io/ploy-jai/
+## วางบน GitHub Pages
+1. สร้าง repository ใหม่ เช่น `mindful-breathing` แล้วอัปโหลดไฟล์ทั้งหมดในโฟลเดอร์นี้ไว้ที่ราก (ให้ `index.html` อยู่ชั้นนอกสุด)
+2. ไปที่ Settings → Pages เลือก Branch `main` และโฟลเดอร์ `/ (root)` แล้วกด Save
+3. รอประมาณ 1 นาที แล้วเปิด `https://<ชื่อผู้ใช้>.github.io/mindful-breathing/` ด้วย HTTPS
 
-## Exercises
-- **Breathe / หายใจ**: follow the glowing orb, several breathing patterns
-- **5 senses / 5 สัมผัส**: find things around you with each sense to come back to now
-- **Let it float / ปล่อยความคิด**: put each thought on a leaf and watch it drift down the stream
-- **Body scan / สแกนร่างกาย**: relax from feet to head
-- **3 good things / ขอบคุณ 3 อย่าง**: recall three good things from today
+## ติดตั้งลงหน้าจอโฮม
+- iPhone (Safari): แตะปุ่มแชร์ แล้วเลือก "เพิ่มไปยังหน้าจอโฮม"
+- Android (Chrome): เมนู ⋮ แล้วเลือก "ติดตั้งแอป" (หรือกดปุ่ม "ติดตั้งเลย" ในหน้าวิธีใช้)
 
-## Display and accessibility
-- Light, dark or automatic theme, and text size A / A+ / A++, on the first page and in Settings.
-- Text and controls meet WCAG AA contrast in both themes; touch targets are at least 44px; visible focus; respects reduced motion.
-- These choices are not saved: they reset when the app is reopened.
+เปิดครั้งแรกตอนออนไลน์หนึ่งครั้งเพื่อให้เครื่องเก็บไฟล์ไว้ หลังจากนั้นใช้ออฟไลน์ได้
 
-## Sound
-Tap the speaker button at the top to turn sound on (off by default). Each exercise gets its own soft background (warm pad, forest, stream, wind) plus small effects for steps, leaves and finishing. Volume is in Settings. Everything is synthesised with the Web Audio API, so there are no audio files and it works offline.
+## อัปเดตแอป
+แก้ไฟล์แล้วเปลี่ยนเลขใน `CACHE = 'pai-jai-v29'` ในไฟล์ `sw.js` (เช่นเป็น v30) เพื่อให้แอปที่ติดตั้งแล้วดึงเวอร์ชันใหม่
 
-## Privacy and offline
-- Stores nothing: no accounts, no history, no localStorage.
-- Makes no network requests (system fonts, bundled Three.js in `vendor/`).
-- Installable PWA. Open it once online, then it works offline.
-
-## Install on your phone
-- iPhone (Safari): Share, then "Add to Home Screen"
-- Android (Chrome): menu ⋮, then "Install app"
-
-## Updating
-Change the files, then bump `CACHE` in `sw.js` (for example `pai-jai-v17` to `pai-jai-v18`) so installed apps pick up the new version.
-
-Not a treatment. If you feel very distressed, call 1323 (Thai mental health hotline, 24h), 1669, or your local emergency number.
+## ที่ควรรู้
+- ใช้ฟอนต์ของเครื่อง ไม่โหลดอะไรจากอินเทอร์เน็ต และไม่เก็บข้อมูลใดๆ ในเครื่อง
+- กันจอดับ (Wake Lock) ใช้ได้บน Chrome/Android และ Safari iOS 16.4 ขึ้นไป
+- การสั่นบน iPhone เป็นแบบลองใช้ (iOS 17.4 ขึ้นไป) ยังไม่ได้ยืนยันบนเครื่องจริง
