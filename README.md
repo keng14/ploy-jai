@@ -1,22 +1,45 @@
-# ปล่อยใจ (PWA): หายใจ, 5 สัมผัส, ปล่อยความคิด, สแกนร่างกาย, ขอบคุณ 3 อย่าง
+# ปล่อยใจ · Pai Jai
 
-โฟลเดอร์นี้พร้อมวางบน GitHub Pages ได้เลย ไม่ต้องติดตั้งหรือ build อะไรเพิ่ม
+ปล่อยใจเป็นเว็บแอปสำหรับพักใจและผ่อนคลายก่อนนอน ฝึกหายใจ สำรวจสิ่งรอบตัวผ่าน 5 สัมผัส ปล่อยความคิดไปกับใบไม้ สแกนร่างกาย หรือทบทวน 3 เรื่องดี ๆ ของวัน ทุกกิจกรรมทำได้ตามจังหวะของตัวเอง
 
-## วางบน GitHub Pages
-1. สร้าง repository ใหม่ เช่น `mindful-breathing` แล้วอัปโหลดไฟล์ทั้งหมดในโฟลเดอร์นี้ไว้ที่ราก (ให้ `index.html` อยู่ชั้นนอกสุด)
-2. ไปที่ Settings → Pages เลือก Branch `main` และโฟลเดอร์ `/ (root)` แล้วกด Save
-3. รอประมาณ 1 นาที แล้วเปิด `https://<ชื่อผู้ใช้>.github.io/mindful-breathing/` ด้วย HTTPS
+Pai Jai is a mobile-friendly mindfulness and sleep app. Take a quiet moment with guided breathing, five-senses grounding, letting thoughts float by, a body scan, or reflecting on three good things.
 
-## ติดตั้งลงหน้าจอโฮม
-- iPhone (Safari): แตะปุ่มแชร์ แล้วเลือก "เพิ่มไปยังหน้าจอโฮม"
-- Android (Chrome): เมนู ⋮ แล้วเลือก "ติดตั้งแอป" (หรือกดปุ่ม "ติดตั้งเลย" ในหน้าวิธีใช้)
+## ฟีเจอร์ · Features
 
-เปิดครั้งแรกตอนออนไลน์หนึ่งครั้งเพื่อให้เครื่องเก็บไฟล์ไว้ หลังจากนั้นใช้ออฟไลน์ได้
+- คำแนะนำบนจอภาษาไทย อังกฤษ และจีน พร้อมเสียงบรรยายภาษาไทยและอังกฤษ  
+  On-screen instructions in Thai, English, and Chinese, with Thai and English narration.
+- สัญญาณหายใจแบบข้อความและตัวนับถอยหลัง พร้อมตัวเลือกสั่นบนอุปกรณ์ที่รองรับ  
+  Text cues, a breathing countdown, and optional vibration on supported devices.
+- เสียงธรรมชาติ 7 แบบ ผสมกับ White, Pink หรือ Brown Noise ได้ พร้อมตั้งเวลาปิด  
+  Seven nature sounds with optional white, pink, or brown noise and a sleep timer.
+- ติดตั้งเป็น PWA ได้ และใช้งานออฟไลน์หลังเปิดผ่าน HTTPS และโหลดไฟล์ครบในครั้งแรก  
+  Installable as a PWA, with offline use after the first successful load over HTTPS.
 
-## อัปเดตแอป
-แก้ไฟล์แล้วเปลี่ยนเลขใน `CACHE = 'pai-jai-v35'` ในไฟล์ `sw.js` (เช่นเป็น v36) เพื่อให้แอปที่ติดตั้งแล้วดึงเวอร์ชันใหม่
+## เผยแพร่บน GitHub Pages · Deploy to GitHub Pages
 
-## ที่ควรรู้
-- ใช้ฟอนต์ของเครื่อง ไม่โหลดอะไรจากอินเทอร์เน็ต และไม่เก็บข้อมูลใดๆ ในเครื่อง
-- กันจอดับ (Wake Lock) ใช้ได้บน Chrome/Android และ Safari iOS 16.4 ขึ้นไป
-- การสั่นบน iPhone เป็นแบบลองใช้ (iOS 17.4 ขึ้นไป) ยังไม่ได้ยืนยันบนเครื่องจริง
+1. แตกไฟล์ ZIP แล้วอัปโหลดไฟล์และโฟลเดอร์ทั้งหมดข้างในไปยังรากของ repository บน branch `main` ให้ `index.html` และ `sw.js` อยู่ชั้นนอกสุด  
+   Extract the ZIP and upload its contents to the root of the repository on `main`. Keep `index.html` and `sw.js` at the top level.
+2. ไปที่ **Settings → Pages** แล้วเลือก **Deploy from a branch**, **main**, **/(root)** และกด **Save**  
+   Open **Settings → Pages**, choose **Deploy from a branch**, select **main** and **/(root)**, then save.
+3. เมื่อเผยแพร่สำเร็จ เปิด URL ที่ GitHub แสดงในหน้า **Pages**  
+   Once deployment completes, open the URL shown in **Pages**.
+
+[คู่มือ GitHub Pages · GitHub Docs](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site)
+
+## เปิดบนมือถือ · Install on mobile
+
+- **iPhone (Safari)** · เปิดเมนูแชร์ แล้วเลือก **เพิ่มไปยังหน้าจอโฮม** (Add to Home Screen)
+- **Android (Chrome)** · เปิดเมนู ⋮ แล้วเลือก **ติดตั้งแอป** หรือ **เพิ่มไปยังหน้าจอหลัก** ตามที่เบราว์เซอร์แสดง
+
+## โครงสร้างไฟล์ · Project structure
+
+| ไฟล์หรือโฟลเดอร์ | หน้าที่ |
+| --- | --- |
+| `index.html` | ตัวแอปและ UI / App and interface |
+| `manifest.webmanifest` | ข้อมูลการติดตั้ง PWA / PWA metadata |
+| `sw.js` | แคชสำหรับใช้งานออฟไลน์ / Offline cache |
+| `audio/`, `images/`, `icons/` | เสียง ภาพฉาก และไอคอน / Audio, backgrounds, and icons |
+| `vendor/` | ไลบรารี Three.js สำหรับฉาก 3D / Three.js library for the 3D scenes |
+
+เมื่อแก้แอปหรือเปลี่ยนสื่อ ให้เพิ่มเวอร์ชัน `CACHE` ใน `sw.js` ก่อนเผยแพร่ เพื่อให้เบราว์เซอร์โหลดไฟล์ชุดใหม่  
+After changing the app or its assets, bump `CACHE` in `sw.js` before publishing so browsers pick up the new files.
